@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,49 +9,172 @@
 
 <style>
 
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter, Arial, sans-serif;
+}
+
 body{
-    margin:0;
-    font-family:Arial, sans-serif;
-    background:#0F172A;
-    color:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
+background:linear-gradient(135deg,#0F172A,#172554,#0F172A);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
 }
 
 .container{
-    text-align:center;
+width:100%;
+max-width:1200px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:40px;
+gap:60px;
+}
+
+.left{
+flex:1;
 }
 
 .logo{
-    font-size:60px;
-    font-weight:bold;
-    color:#2563EB;
+font-size:72px;
+font-weight:800;
+color:#2563EB;
+margin-bottom:10px;
 }
 
-.subtitle{
-    color:#94A3B8;
-    margin-top:10px;
+.signature{
+color:#94A3B8;
+font-size:20px;
+margin-bottom:30px;
 }
 
-.card{
-    margin-top:40px;
-    background:white;
-    color:#0F172A;
-    padding:30px;
-    border-radius:15px;
-    width:350px;
+.catchphrase{
+font-size:52px;
+font-weight:700;
+line-height:1.1;
+margin-bottom:25px;
+}
+
+.description{
+font-size:20px;
+line-height:1.6;
+color:#CBD5E1;
+max-width:600px;
+}
+
+.features{
+margin-top:40px;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.feature{
+background:rgba(255,255,255,.08);
+padding:12px 18px;
+border-radius:12px;
+font-size:15px;
+}
+
+.login-card{
+width:420px;
+background:white;
+color:#0F172A;
+padding:35px;
+border-radius:24px;
+box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+.login-card h2{
+margin-bottom:10px;
+}
+
+.login-card p{
+color:#64748B;
+margin-bottom:25px;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border:1px solid #CBD5E1;
+border-radius:10px;
+font-size:15px;
 }
 
 button{
-    background:#2563EB;
-    border:none;
-    color:white;
-    padding:12px 20px;
-    border-radius:10px;
-    margin-top:20px;
-    cursor:pointer;
+width:100%;
+padding:14px;
+background:#2563EB;
+border:none;
+border-radius:10px;
+color:white;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1D4ED8;
+}
+
+.secondary{
+margin-top:12px;
+background:#E2E8F0;
+color:#0F172A;
+}
+
+.footer{
+margin-top:20px;
+text-align:center;
+font-size:13px;
+color:#94A3B8;
+}
+
+@media(max-width:900px){
+
+body{
+height:auto;
+padding:20px;
+}
+
+.container{
+flex-direction:column;
+}
+
+.logo{
+font-size:48px;
+text-align:center;
+}
+
+.signature{
+text-align:center;
+}
+
+.catchphrase{
+font-size:36px;
+text-align:center;
+}
+
+.description{
+text-align:center;
+}
+
+.features{
+justify-content:center;
+}
+
+.login-card{
+width:100%;
+max-width:450px;
+}
+
 }
 
 </style>
@@ -61,31 +185,79 @@ button{
 
 <div class="container">
 
+<div class="left">
+
 <div class="logo">
 ARENA MANAGER
 </div>
 
-<div class="subtitle">
+<div class="signature">
 by GSERV
 </div>
 
-<div class="card">
+<div class="catchphrase">
+La compétition prend vie.
+</div>
 
-<h2>Bienvenue Thomas 👋</h2>
+<div class="description">
+
+Gérez vos compétitions, vos clubs, vos licenciés et vos classements depuis une plateforme moderne conçue pour les fédérations sportives.
+
+</div>
+
+<div class="features">
+
+<div class="feature">
+🏆 Tournois
+</div>
+
+<div class="feature">
+👤 Licenciés
+</div>
+
+<div class="feature">
+📈 Classements
+</div>
+
+<div class="feature">
+🏛 Clubs
+</div>
+
+<div class="feature">
+🎯 Arbitrage
+</div>
+
+<div class="feature">
+📱 Mobile
+</div>
+
+</div>
+
+</div>
+
+<div class="login-card">
+
+<h2>Connexion</h2>
 
 <p>
-Premier prototype Arena Manager
+Accédez à votre espace Arena Manager.
 </p>
 
-<p>
-🏆 Open Test
-</p>
+<input type="email" placeholder="Adresse email">
 
-<p>
-👥 4 joueurs
-</p>
+<input type="password" placeholder="Mot de passe">
 
-<button>Accéder à l'application</button>
+<button>
+Se connecter
+</button>
+
+<button class="secondary">
+Créer un compte
+</button>
+
+<div class="footer">
+Arena Manager © GSERV
+</div>
 
 </div>
 
