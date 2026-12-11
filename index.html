@@ -4,7 +4,7 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Arena Manager by GSERV</title>
 
@@ -20,14 +20,16 @@ font-family:'Inter',sans-serif;
 }
 
 body{
-
 background:
-radial-gradient(circle at top,#1E3A8A 0%,#0F172A 55%);
+linear-gradient(
+135deg,
+#081126 0%,
+#0F172A 40%,
+#132B63 100%
+);
 
 color:white;
-
 min-height:100vh;
-
 overflow-x:hidden;
 }
 
@@ -40,30 +42,25 @@ align-items:center;
 padding:30px 80px;
 }
 
-.logo{
+.logo img{
 
-font-size:28px;
-font-weight:800;
-
-color:#3B82F6;
-}
-
-.logo span{
-
-color:white;
+height:80px;
+width:auto;
 }
 
 .menu{
 
 display:flex;
-gap:30px;
+gap:35px;
 }
 
 .menu a{
 
-color:#CBD5E1;
 text-decoration:none;
+color:#CBD5E1;
+
 font-size:15px;
+font-weight:500;
 }
 
 .hero{
@@ -71,20 +68,15 @@ font-size:15px;
 max-width:1400px;
 margin:auto;
 
-display:flex;
-align-items:center;
-justify-content:space-between;
+padding:80px;
 
-padding:60px 80px;
+display:grid;
+grid-template-columns:1.2fr 0.8fr;
 gap:80px;
+align-items:center;
 }
 
-.left{
-
-max-width:700px;
-}
-
-.tag{
+.badge{
 
 display:inline-block;
 
@@ -92,9 +84,9 @@ padding:10px 18px;
 
 border-radius:50px;
 
-background:rgba(59,130,246,.15);
+background:rgba(37,99,235,.15);
 
-border:1px solid rgba(59,130,246,.3);
+border:1px solid rgba(37,99,235,.3);
 
 color:#60A5FA;
 
@@ -105,16 +97,15 @@ margin-bottom:25px;
 
 h1{
 
-font-size:68px;
+font-size:72px;
+line-height:1.05;
 
 font-weight:800;
 
-line-height:1.1;
-
-margin-bottom:20px;
+margin-bottom:25px;
 }
 
-.highlight{
+.blue{
 
 color:#3B82F6;
 }
@@ -122,12 +113,13 @@ color:#3B82F6;
 .description{
 
 font-size:22px;
+line-height:1.8;
 
 color:#CBD5E1;
 
-line-height:1.7;
+margin-bottom:35px;
 
-margin-bottom:40px;
+max-width:700px;
 }
 
 .stats{
@@ -141,30 +133,28 @@ flex-wrap:wrap;
 margin-bottom:40px;
 }
 
-.card{
+.stat{
 
-background:rgba(255,255,255,.06);
+background:rgba(255,255,255,0.07);
 
-backdrop-filter:blur(8px);
+padding:22px;
 
-padding:18px 24px;
-
-border-radius:16px;
+border-radius:18px;
 
 min-width:180px;
 }
 
-.card .number{
+.number{
 
-font-size:34px;
-
-font-weight:700;
+font-size:38px;
+font-weight:800;
 }
 
-.card .label{
+.label{
+
+margin-top:6px;
 
 color:#94A3B8;
-
 font-size:14px;
 }
 
@@ -172,91 +162,79 @@ font-size:14px;
 
 display:flex;
 flex-wrap:wrap;
-
 gap:15px;
 }
 
 .feature{
 
-background:rgba(255,255,255,.08);
+background:rgba(255,255,255,0.08);
 
 padding:12px 18px;
 
 border-radius:12px;
-
-color:white;
 }
 
-.login{
+.login-card{
 
 background:white;
-
-width:420px;
-
-padding:40px;
-
-border-radius:28px;
-
 color:#0F172A;
+
+padding:35px;
+
+border-radius:24px;
 
 box-shadow:0 40px 80px rgba(0,0,0,.35);
 }
 
-.login h2{
+.login-card h2{
 
 margin-bottom:10px;
 }
 
-.login p{
-
-color:#64748B;
+.login-card p{
 
 margin-bottom:25px;
+
+color:#64748B;
 }
 
 input{
 
 width:100%;
+padding:14px;
 
 margin-bottom:14px;
-
-padding:15px;
 
 border-radius:10px;
 
 border:1px solid #CBD5E1;
-
-font-size:15px;
 }
 
 button{
 
 width:100%;
-
 padding:15px;
 
 border:none;
 
 border-radius:10px;
 
-cursor:pointer;
-
 font-weight:700;
+
+cursor:pointer;
 }
 
-.main-btn{
+.login{
 
 background:#2563EB;
-
 color:white;
 }
 
-.secondary-btn{
+.demo{
 
 margin-top:12px;
 
 background:#E2E8F0;
-
 color:#0F172A;
 }
 
@@ -266,11 +244,56 @@ margin-top:25px;
 
 padding-top:20px;
 
-border-top:1px solid #E2E8F0;
-
-font-size:14px;
+border-top:1px solid #CBD5E1;
 
 color:#64748B;
+
+font-size:14px;
+}
+
+.section{
+
+max-width:1400px;
+margin:auto;
+
+padding:40px 80px 80px;
+}
+
+.section h3{
+
+font-size:36px;
+
+margin-bottom:40px;
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:20px;
+}
+
+.card{
+
+background:rgba(255,255,255,.06);
+
+padding:30px;
+
+border-radius:20px;
+}
+
+.card h4{
+
+margin-bottom:15px;
+}
+
+.card p{
+
+line-height:1.7;
+
+color:#CBD5E1;
 }
 
 footer{
@@ -280,8 +303,6 @@ padding:40px;
 text-align:center;
 
 color:#94A3B8;
-
-font-size:14px;
 }
 
 @media(max-width:1000px){
@@ -293,25 +314,24 @@ padding:20px;
 
 .hero{
 
-flex-direction:column;
-
 padding:30px;
+
+grid-template-columns:1fr;
 }
 
 h1{
 
-font-size:48px;
-}
-
-.login{
-
-width:100%;
-max-width:500px;
+font-size:52px;
 }
 
 .menu{
 
 display:none;
+}
+
+.section{
+
+padding:30px;
 }
 
 }
@@ -326,28 +346,16 @@ display:none;
 
 <div class="logo">
 
-<img
-src="assets/Designer.png"
-alt="Arena Manager"
-style="
-max-width:550px;
-width:100%;
-height:auto;
-display:block;
-">
+<img src="assets/Designer.png">
 
 </div>
 
 <div class="menu">
 
 <a href="#">Fonctionnalités</a>
-
 <a href="#">Compétitions</a>
-
 <a href="#">Classements</a>
-
 <a href="#">Clubs</a>
-
 <a href="#">Connexion</a>
 
 </div>
@@ -356,9 +364,9 @@ display:block;
 
 <section class="hero">
 
-<div class="left">
+<div>
 
-<div class="tag">
+<div class="badge">
 
 🏆 Plateforme fédérale sportive nouvelle génération
 
@@ -366,33 +374,31 @@ display:block;
 
 <h1>
 
-La compétition <span class="highlight">prend vie.</span>
+La compétition <span class="blue">prend vie.</span>
 
 </h1>
 
 <div class="description">
 
-Arena Manager est une plateforme moderne permettant la gestion des compétitions, des licenciés, des clubs et des classements sportifs.
-
-Pensée pour les fédérations, ligues, comités et organisateurs.
+Gérez facilement vos compétitions, vos licenciés, vos clubs et vos classements depuis une plateforme unique conçue pour toutes les fédérations sportives.
 
 </div>
 
 <div class="stats">
 
-<div class="card">
+<div class="stat">
 <div class="number">120</div>
 <div class="label">Licenciés</div>
 </div>
 
-<div class="card">
+<div class="stat">
 <div class="number">20</div>
 <div class="label">Clubs</div>
 </div>
 
-<div class="card">
+<div class="stat">
 <div class="number">1</div>
-<div class="label">Partenaire fédéral</div>
+<div class="label">Partenaire officiel</div>
 </div>
 
 </div>
@@ -400,22 +406,17 @@ Pensée pour les fédérations, ligues, comités et organisateurs.
 <div class="features">
 
 <div class="feature">🏆 Tournois</div>
-
-<div class="feature">📈 Classements</div>
-
 <div class="feature">👤 Licenciés</div>
-
 <div class="feature">🏛 Clubs</div>
-
+<div class="feature">📈 Classements</div>
 <div class="feature">🎯 Arbitrage</div>
-
 <div class="feature">📱 Mobile</div>
 
 </div>
 
 </div>
 
-<div class="login">
+<div class="login-card">
 
 <h2>Connexion</h2>
 
@@ -429,21 +430,61 @@ Accédez à votre espace Arena Manager.
 
 <input type="password" placeholder="Mot de passe">
 
-<button class="main-btn">
+<button class="login">
 
 Se connecter
 
 </button>
 
-<button class="secondary-btn">
+<button class="demo">
 
-Créer un compte
+Voir la démonstration
 
 </button>
 
 <div class="partner">
 
 🤝 Partenaire : Comité Manche Darts
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h3>Pourquoi Arena Manager ?</h3>
+
+<div class="cards">
+
+<div class="card">
+
+<h4>Gestion des compétitions</h4>
+
+<p>
+Création automatique des poules, tableaux finaux, classements et génération des matchs.
+</p>
+
+</div>
+
+<div class="card">
+
+<h4>Gestion des licenciés</h4>
+
+<p>
+Historique complet, statistiques, classement national et suivi des performances.
+</p>
+
+</div>
+
+<div class="card">
+
+<h4>Multi-fédérations</h4>
+
+<p>
+Une seule plateforme pour plusieurs disciplines sportives et plusieurs fédérations.
+</p>
 
 </div>
 
