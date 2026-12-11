@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Dashboard Joueur - Arena Manager</title>
+<title>Dashboard Joueur</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -27,10 +26,10 @@ background:#F1F5F9;
 
 position:fixed;
 
+width:260px;
+
 left:0;
 top:0;
-
-width:260px;
 
 height:100vh;
 
@@ -43,21 +42,16 @@ color:white;
 
 .sidebar img{
 
-width:180px;
+width:190px;
 
 margin-bottom:40px;
 }
 
-.sidebar ul{
-
-list-style:none;
-}
-
 .sidebar li{
 
-padding:15px 0;
+list-style:none;
 
-font-size:16px;
+padding:15px 0;
 }
 
 .main{
@@ -67,19 +61,12 @@ margin-left:260px;
 padding:40px;
 }
 
-.header{
-
-display:flex;
-justify-content:space-between;
-align-items:center;
-
-margin-bottom:40px;
-}
-
 .title{
 
-font-size:32px;
+font-size:34px;
 font-weight:800;
+
+margin-bottom:30px;
 }
 
 .cards{
@@ -99,34 +86,25 @@ background:white;
 
 padding:25px;
 
-border-radius:16px;
-
-box-shadow:0 2px 10px rgba(0,0,0,.05);
+border-radius:18px;
 }
 
 .number{
 
-font-size:34px;
+font-size:38px;
 
 font-weight:800;
 
 color:#2563EB;
 }
 
-.label{
-
-margin-top:6px;
-
-color:#64748B;
-}
-
-.big-card{
+.big{
 
 background:white;
 
 padding:30px;
 
-border-radius:16px;
+border-radius:18px;
 
 margin-bottom:20px;
 }
@@ -137,23 +115,11 @@ background:#2563EB;
 
 color:white;
 
-padding:20px;
+padding:25px;
 
 border-radius:12px;
 
 margin-top:20px;
-}
-
-.results{
-
-margin-top:20px;
-}
-
-.result{
-
-padding:15px;
-
-border-bottom:1px solid #E5E7EB;
 }
 
 </style>
@@ -174,11 +140,9 @@ border-bottom:1px solid #E5E7EB;
 
 <li>📈 Classements</li>
 
-<li>👤 Mon Profil</li>
+<li>👤 Profil</li>
 
 <li>🏛 Clubs</li>
-
-<li>🏅 Hall of Fame</li>
 
 <li>⚙ Paramètres</li>
 
@@ -188,23 +152,9 @@ border-bottom:1px solid #E5E7EB;
 
 <div class="main">
 
-<div class="header">
-
-<div>
-
 <div class="title">
 
 Bonjour Thomas 👋
-
-</div>
-
-<div>
-
-Bienvenue sur Arena Manager
-
-</div>
-
-</div>
 
 </div>
 
@@ -214,11 +164,7 @@ Bienvenue sur Arena Manager
 
 <div class="number">#12</div>
 
-<div class="label">
-
 Classement National
-
-</div>
 
 </div>
 
@@ -226,11 +172,7 @@ Classement National
 
 <div class="number">1542</div>
 
-<div class="label">
-
 Points Saison
-
-</div>
 
 </div>
 
@@ -238,11 +180,7 @@ Points Saison
 
 <div class="number">18</div>
 
-<div class="label">
-
 Tournois Joués
-
-</div>
 
 </div>
 
@@ -250,19 +188,15 @@ Tournois Joués
 
 <div class="number">84</div>
 
-<div class="label">
-
 Matchs Gagnés
 
 </div>
 
 </div>
 
-</div>
+<div class="big">
 
-<div class="big-card">
-
-<h2>🏆 Prochaine Compétition</h2>
+<h2>🏆 Prochaine compétition</h2>
 
 <div class="event">
 
@@ -284,37 +218,21 @@ Open de Normandie
 
 </div>
 
-<div class="big-card">
+<div class="big">
 
-<h2>📚 Historique Récent</h2>
+<h2>Historique récent</h2>
 
-<div class="results">
-
-<div class="result">
+<br>
 
 🥇 Open Bretagne
 
-</div>
-
-<div class="result">
+<br><br>
 
 🥈 Masters Caen
 
-</div>
-
-<div class="result">
+<br><br>
 
 🥉 Coupe Normandie
-
-</div>
-
-<div class="result">
-
-🏅 Open Rouen
-
-</div>
-
-</div>
 
 </div>
 
