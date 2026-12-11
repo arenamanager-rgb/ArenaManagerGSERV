@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Arena Manager by GSERV</title>
 
@@ -20,51 +18,70 @@ font-family:'Inter',sans-serif;
 }
 
 body{
-
 height:100vh;
-
 overflow:hidden;
 
 background:
 radial-gradient(circle at center,
-#1e3a8a 0%,
+#1f3b8f 0%,
 #0f172a 45%,
 #020617 100%);
 
 color:white;
 }
 
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+width:1200px;
+height:1200px;
+
+background-image:url("assets/Designer (1).png");
+
+background-repeat:no-repeat;
+background-position:center;
+background-size:contain;
+
+opacity:0.04;
+
+pointer-events:none;
+}
+
 nav{
 
 display:flex;
-
 justify-content:space-between;
-
 align-items:center;
 
 padding:30px 80px;
+
+position:relative;
+z-index:5;
 }
 
 .logo img{
-
-height:110px;
+height:180px;
 }
 
 nav ul{
 
-display:flex;
-
-gap:35px;
-
 list-style:none;
+display:flex;
+gap:35px;
 }
 
 nav a{
 
-color:#cbd5e1;
-
+color:white;
 text-decoration:none;
-
 font-weight:500;
 }
 
@@ -73,42 +90,33 @@ font-weight:500;
 height:calc(100vh - 140px);
 
 display:grid;
+grid-template-columns:1.2fr .8fr;
 
-grid-template-columns:1.1fr 0.9fr;
+gap:60px;
+
+max-width:1500px;
+
+margin:auto;
 
 align-items:center;
 
 padding:0 80px;
 
-max-width:1600px;
-
-margin:auto;
-
-gap:60px;
-}
-
-.left{
-
-display:flex;
-
-flex-direction:column;
-
-justify-content:center;
+position:relative;
+z-index:5;
 }
 
 .tag{
 
 display:inline-block;
 
-width:fit-content;
-
-padding:10px 20px;
+padding:10px 18px;
 
 border-radius:50px;
 
 background:rgba(37,99,235,.15);
 
-border:1px solid rgba(37,99,235,.35);
+border:1px solid rgba(37,99,235,.3);
 
 color:#60A5FA;
 
@@ -118,10 +126,9 @@ margin-bottom:25px;
 h1{
 
 font-size:72px;
+font-weight:900;
 
 line-height:1.05;
-
-font-weight:900;
 
 margin-bottom:25px;
 }
@@ -135,11 +142,11 @@ color:#3B82F6;
 
 font-size:22px;
 
-line-height:1.7;
+line-height:1.8;
+
+max-width:700px;
 
 color:#CBD5E1;
-
-max-width:750px;
 
 margin-bottom:35px;
 }
@@ -163,21 +170,18 @@ border-radius:18px;
 
 min-width:180px;
 
-backdrop-filter:blur(8px);
+backdrop-filter:blur(10px);
 }
 
 .number{
 
 font-size:42px;
-
 font-weight:800;
 }
 
 .label{
 
-margin-top:5px;
-
-font-size:14px;
+margin-top:6px;
 
 color:#94A3B8;
 }
@@ -185,50 +189,30 @@ color:#94A3B8;
 .buttons{
 
 display:flex;
-
 gap:15px;
 }
 
 .primary{
 
 background:#2563EB;
-
-color:white;
-
 padding:16px 30px;
-
 border-radius:12px;
-
+color:white;
 text-decoration:none;
-
 font-weight:700;
 }
 
 .secondary{
 
-background:rgba(255,255,255,.08);
-
-color:white;
-
+background:rgba(255,255,255,.1);
 padding:16px 30px;
-
 border-radius:12px;
-
+color:white;
 text-decoration:none;
-
 font-weight:700;
 }
 
-.right{
-
-display:flex;
-
-justify-content:center;
-}
-
 .login-card{
-
-width:460px;
 
 background:white;
 
@@ -258,7 +242,6 @@ color:#64748B;
 input{
 
 width:100%;
-
 padding:15px;
 
 margin-bottom:15px;
@@ -279,103 +262,28 @@ border:none;
 border-radius:10px;
 
 font-weight:700;
-
 cursor:pointer;
 }
 
 .login-btn{
 
 background:#2563EB;
-
 color:white;
-}
-
-.demo-btn{
-
-background:#E2E8F0;
-
-color:#0F172A;
-
-margin-top:10px;
 }
 
 .partner{
 
-margin-top:25px;
+margin-top:20px;
 
 padding-top:20px;
 
 border-top:1px solid #E5E7EB;
-
-color:#64748B;
 }
 
 .partner strong{
 
 display:block;
-
-margin-top:5px;
-
-color:#0F172A;
-}
-
-.features{
-
-margin-top:20px;
-
-display:grid;
-
-grid-template-columns:repeat(2,1fr);
-
-gap:12px;
-}
-
-.feature{
-
-background:#F8FAFC;
-
-padding:12px;
-
-border-radius:10px;
-
-font-size:14px;
-}
-
-@media(max-width:1200px){
-
-body{
-
-overflow:auto;
-}
-
-.hero{
-
-grid-template-columns:1fr;
-
-padding:30px;
-height:auto;
-}
-
-nav{
-
-padding:20px;
-}
-
-h1{
-
-font-size:52px;
-}
-
-.logo img{
-
-height:80px;
-}
-
-.stats{
-
-flex-wrap:wrap;
-}
-
+margin-top:6px;
 }
 
 </style>
@@ -387,30 +295,22 @@ flex-wrap:wrap;
 <nav>
 
 <div class="logo">
-
-<img src="assets/Designer.png" alt="Arena Manager">
-
+<img src="assets/Designer.png">
 </div>
 
 <ul>
-
 <li><a href="#">Fonctionnalités</a></li>
-
 <li><a href="#">Compétitions</a></li>
-
 <li><a href="#">Classements</a></li>
-
 <li><a href="#">Clubs</a></li>
-
 <li><a href="#">Connexion</a></li>
-
 </ul>
 
 </nav>
 
 <section class="hero">
 
-<div class="left">
+<div>
 
 <div class="tag">
 
@@ -420,65 +320,54 @@ flex-wrap:wrap;
 
 <h1>
 
-La plateforme qui<br>
-
+La plateforme qui
 <span class="blue">simplifie le sport.</span>
 
 </h1>
 
 <div class="description">
 
-Gérez facilement les compétitions, les licenciés, les clubs, les classements et l'historique sportif au sein d'une plateforme unique pensée pour les fédérations, les ligues et les organisateurs.
+Compétitions, licenciés, clubs, classements et historique sportif.
+Une seule plateforme conçue pour les fédérations, les ligues et les organisateurs.
 
 </div>
 
 <div class="stats">
 
 <div class="stat">
-
 <div class="number">120</div>
-
 <div class="label">Licenciés</div>
-
 </div>
 
 <div class="stat">
-
 <div class="number">20</div>
-
 <div class="label">Clubs</div>
-
 </div>
 
 <div class="stat">
-
 <div class="number">1</div>
-
 <div class="label">Partenaire</div>
-
 </div>
 
 </div>
 
 <div class="buttons">
 
-<a href="#" class="primary">
+<a href="dashboard.html" class="primary">
 
 Découvrir Arena Manager
 
 </a>
 
-<a href="#" class="secondary">
+<a href="dashboard.html" class="secondary">
 
 Voir la démo
 
-<a href="dashboard.html">
+</a>
 
 </div>
 
 </div>
-
-<div class="right">
 
 <div class="login-card">
 
@@ -486,7 +375,7 @@ Voir la démo
 
 <p>
 
-Accédez à votre espace personnel.
+Accédez à votre espace Arena Manager.
 
 </p>
 
@@ -500,31 +389,11 @@ Se connecter
 
 </button>
 
-<button class="demo-btn">
-
-Créer un compte
-
-</button>
-
 <div class="partner">
 
 🤝 Partenaire officiel
 
 <strong>Comité Manche Darts</strong>
-
-</div>
-
-<div class="features">
-
-<div class="feature">🏆 Tournois</div>
-
-<div class="feature">👤 Licenciés</div>
-
-<div class="feature">📈 Classements</div>
-
-<div class="feature">🏛 Clubs</div>
-
-</div>
 
 </div>
 
