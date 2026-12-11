@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -18,31 +19,35 @@ font-family:'Inter',sans-serif;
 }
 
 body{
-height:100vh;
-overflow:hidden;
 
 background:
 radial-gradient(circle at center,
-#1f3b8f 0%,
+#233f8d 0%,
 #0f172a 45%,
 #020617 100%);
 
+height:100vh;
+
+overflow:hidden;
+
 color:white;
+
+position:relative;
 }
 
 body::before{
 
 content:"";
 
-position:fixed;
+position:absolute;
 
 top:50%;
 left:50%;
 
 transform:translate(-50%,-50%);
 
-width:1200px;
-height:1200px;
+width:650px;
+height:650px;
 
 background-image:url("assets/Designer (1).png");
 
@@ -50,7 +55,7 @@ background-repeat:no-repeat;
 background-position:center;
 background-size:contain;
 
-opacity:0.04;
+opacity:0.05;
 
 pointer-events:none;
 }
@@ -61,52 +66,53 @@ display:flex;
 justify-content:space-between;
 align-items:center;
 
-padding:15px 80px;
-}
+padding:20px 60px;
 
 position:relative;
 z-index:5;
 }
 
 .logo img{
-height:220px;
+
+height:95px;
+width:auto;
 }
 
-  .logo{
-
-margin-top:-20px;
-}
-  
 nav ul{
 
-list-style:none;
 display:flex;
+
 gap:35px;
+
+list-style:none;
 }
 
 nav a{
 
-color:white;
+color:#E2E8F0;
+
 text-decoration:none;
+
 font-weight:500;
 }
 
 .hero{
 
-display:grid;
-
-grid-template-columns:1.2fr .8fr;
-
-gap:60px;
-
-max-width:1500px;
+max-width:1450px;
 
 margin:auto;
 
-align-items:start;
+height:calc(100vh - 130px);
 
-padding:10px 80px 0px 80px;
-}
+display:grid;
+
+grid-template-columns:1.1fr 0.9fr;
+
+align-items:center;
+
+gap:50px;
+
+padding:0 60px;
 
 position:relative;
 z-index:5;
@@ -118,25 +124,26 @@ display:inline-block;
 
 padding:10px 18px;
 
-border-radius:50px;
-
 background:rgba(37,99,235,.15);
 
-border:1px solid rgba(37,99,235,.3);
+border:1px solid rgba(37,99,235,.35);
+
+border-radius:50px;
 
 color:#60A5FA;
 
-margin-bottom:25px;
+margin-bottom:20px;
 }
 
 h1{
 
-font-size:72px;
+font-size:64px;
+
+line-height:1;
+
 font-weight:900;
 
-line-height:1.05;
-
-margin-bottom:25px;
+margin-bottom:24px;
 }
 
 .blue{
@@ -146,75 +153,87 @@ color:#3B82F6;
 
 .description{
 
-font-size:22px;
+font-size:21px;
 
 line-height:1.8;
 
-max-width:700px;
-
 color:#CBD5E1;
 
-margin-bottom:35px;
+max-width:650px;
+
+margin-bottom:30px;
 }
 
 .stats{
 
 display:flex;
 
-gap:18px;
+gap:16px;
 
-margin-bottom:35px;
+margin-bottom:30px;
 }
 
 .stat{
 
 background:rgba(255,255,255,.06);
 
-padding:22px;
+padding:18px 22px;
 
-border-radius:18px;
+border-radius:16px;
 
-min-width:180px;
-
-backdrop-filter:blur(10px);
+min-width:170px;
 }
 
 .number{
 
-font-size:42px;
+font-size:38px;
+
 font-weight:800;
 }
 
 .label{
 
-margin-top:6px;
+margin-top:5px;
 
 color:#94A3B8;
+
+font-size:14px;
 }
 
 .buttons{
 
 display:flex;
+
 gap:15px;
 }
 
 .primary{
 
 background:#2563EB;
-padding:16px 30px;
+
+padding:15px 28px;
+
 border-radius:12px;
+
 color:white;
+
 text-decoration:none;
+
 font-weight:700;
 }
 
 .secondary{
 
-background:rgba(255,255,255,.1);
-padding:16px 30px;
+background:rgba(255,255,255,.10);
+
+padding:15px 28px;
+
 border-radius:12px;
+
 color:white;
+
 text-decoration:none;
+
 font-weight:700;
 }
 
@@ -224,11 +243,13 @@ background:white;
 
 color:#0f172a;
 
-padding:35px;
+padding:30px;
 
-border-radius:30px;
+border-radius:26px;
 
-box-shadow:0 50px 80px rgba(0,0,0,.35);
+box-shadow:0 40px 80px rgba(0,0,0,.35);
+
+max-width:460px;
 }
 
 .login-card h2{
@@ -240,7 +261,7 @@ margin-bottom:10px;
 
 .login-card p{
 
-margin-bottom:25px;
+margin-bottom:20px;
 
 color:#64748B;
 }
@@ -248,13 +269,14 @@ color:#64748B;
 input{
 
 width:100%;
-padding:15px;
 
-margin-bottom:15px;
+padding:15px;
 
 border-radius:10px;
 
 border:1px solid #CBD5E1;
+
+margin-bottom:14px;
 }
 
 button{
@@ -268,18 +290,20 @@ border:none;
 border-radius:10px;
 
 font-weight:700;
+
 cursor:pointer;
 }
 
-.login-btn{
+.connexion{
 
 background:#2563EB;
+
 color:white;
 }
 
 .partner{
 
-margin-top:20px;
+margin-top:25px;
 
 padding-top:20px;
 
@@ -289,7 +313,63 @@ border-top:1px solid #E5E7EB;
 .partner strong{
 
 display:block;
-margin-top:6px;
+
+margin-top:5px;
+}
+
+.features{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:12px;
+
+margin-top:20px;
+}
+
+.feature{
+
+background:#F8FAFC;
+
+padding:12px;
+
+border-radius:10px;
+
+font-size:14px;
+}
+
+@media(max-width:1200px){
+
+body{
+
+overflow:auto;
+}
+
+.hero{
+
+grid-template-columns:1fr;
+
+height:auto;
+
+padding:30px;
+}
+
+nav{
+
+padding:20px;
+}
+
+nav ul{
+
+display:none;
+}
+
+h1{
+
+font-size:48px;
+}
+
 }
 
 </style>
@@ -301,15 +381,23 @@ margin-top:6px;
 <nav>
 
 <div class="logo">
-<img src="assets/Designer (1).png">
+
+<img src="assets/Designer.png" alt="Arena Manager">
+
 </div>
 
 <ul>
+
 <li><a href="#">Fonctionnalités</a></li>
+
 <li><a href="#">Compétitions</a></li>
+
 <li><a href="#">Classements</a></li>
+
 <li><a href="#">Clubs</a></li>
+
 <li><a href="#">Connexion</a></li>
+
 </ul>
 
 </nav>
@@ -319,40 +407,49 @@ margin-top:6px;
 <div>
 
 <div class="tag">
-
 🏆 Plateforme fédérale sportive nouvelle génération
-
 </div>
 
 <h1>
 
-La plateforme qui
-<span class="blue">simplifie le sport.</span>
+Compétitions.<br>
+
+<span class="blue">Classements.</span><br>
+
+Licenciés.
 
 </h1>
 
 <div class="description">
 
-Compétitions, licenciés, clubs, classements et historique sportif.
-Une seule plateforme conçue pour les fédérations, les ligues et les organisateurs.
+Arena Manager centralise la gestion des compétitions, des clubs, des licenciés et des classements sportifs dans une plateforme unique pensée pour les fédérations et les organisateurs.
 
 </div>
 
 <div class="stats">
 
 <div class="stat">
+
 <div class="number">120</div>
+
 <div class="label">Licenciés</div>
+
 </div>
 
 <div class="stat">
+
 <div class="number">20</div>
+
 <div class="label">Clubs</div>
+
 </div>
 
 <div class="stat">
+
 <div class="number">1</div>
+
 <div class="label">Partenaire</div>
+
 </div>
 
 </div>
@@ -360,15 +457,11 @@ Une seule plateforme conçue pour les fédérations, les ligues et les organisat
 <div class="buttons">
 
 <a href="dashboard.html" class="primary">
-
 Découvrir Arena Manager
-
 </a>
 
 <a href="dashboard.html" class="secondary">
-
-Voir la démo
-
+Voir la démonstration
 </a>
 
 </div>
@@ -389,7 +482,7 @@ Accédez à votre espace Arena Manager.
 
 <input type="password" placeholder="Mot de passe">
 
-<button class="login-btn">
+<button class="connexion">
 
 Se connecter
 
@@ -400,6 +493,18 @@ Se connecter
 🤝 Partenaire officiel
 
 <strong>Comité Manche Darts</strong>
+
+</div>
+
+<div class="features">
+
+<div class="feature">🏆 Tournois</div>
+
+<div class="feature">👤 Licenciés</div>
+
+<div class="feature">📈 Classements</div>
+
+<div class="feature">🏛 Clubs</div>
 
 </div>
 
