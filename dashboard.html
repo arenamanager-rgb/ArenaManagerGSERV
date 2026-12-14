@@ -6,9 +6,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Arena Manager — Compétitions</title>
+<title>Arena Manager — Gestion de Compétitions</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
@@ -16,45 +18,55 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:'Inter',sans-serif;
 }
 
 :root{
+--bg-page:#F8FAFC;
+--bg-surface:#FFFFFF;
+--bg-subtle:#F1F5F9;
 --navy:#0F172A;
---navy-2:#1E293B;
---blue:#2563EB;
---blue-hover:#1D4ED8;
---blue-soft:#EFF6FF;
---bg:#F8FAFC;
---card:#FFFFFF;
---line:#E2E8F0;
---ink:#0F172A;
---sub:#64748B;
---ok:#16A34A;
---err:#DC2626;
+--primary:#2563EB;
+--primary-hover:#1D4ED8;
+--primary-soft:#EFF6FF;
+--primary-border:#BFDBFE;
+--border:#E2E8F0;
+--text-main:#0F172A;
+--text-muted:#64748B;
+--success:#16A34A;
+--success-bg:#F0FDF4;
+--danger:#DC2626;
+--danger-bg:#FEF2F2;
+--shadow-sm:0 1px 3px rgba(15,23,42,0.04), 0 1px 2px rgba(15,23,42,0.03);
+--shadow-md:0 4px 16px rgba(15,23,42,0.06);
 }
 
 body{
-background:var(--bg);
-color:var(--ink);
-line-height:1.45;
+background:var(--bg-page);
+color:var(--text-main);
+font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+line-height:1.5;
+-webkit-font-smoothing:antialiased;
 }
 
-/* SIDEBAR */
+h1, h2, h3, .brand-name, .stat-value{
+font-family:'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* SIDEBAR CLAIRE ET ÉPURÉE */
 .sidebar{
 position:fixed;
 left:0;
 top:0;
-width:250px;
+width:260px;
 height:100vh;
-background:var(--navy);
-color:#fff;
-padding:24px 18px;
+background:var(--bg-surface);
+border-right:1px solid var(--border);
+padding:26px 20px;
 display:flex;
 flex-direction:column;
 justify-content:space-between;
-z-index:20;
-transition:transform 0.2s ease;
+z-index:30;
+transition:transform 0.22s ease;
 }
 
 body.tv-mode .sidebar{
@@ -63,7 +75,7 @@ transform:translateX(-100%);
 
 body.tv-mode .main{
 margin-left:0;
-max-width:1360px;
+max-width:1400px;
 margin-inline:auto;
 }
 
@@ -71,117 +83,128 @@ margin-inline:auto;
 display:flex;
 align-items:center;
 gap:12px;
-padding-bottom:20px;
-margin-bottom:18px;
-border-bottom:1px solid rgba(255,255,255,0.1);
+padding-bottom:22px;
+margin-bottom:20px;
+border-bottom:1px solid var(--border);
 }
 
 .brand img{
-width:40px;
-height:40px;
+width:42px;
+height:42px;
 object-fit:contain;
-border-radius:10px;
-background:rgba(255,255,255,0.08);
-padding:4px;
+border-radius:12px;
+background:var(--navy);
+padding:5px;
 }
 
 .brand-name{
-font-size:15px;
+font-size:16px;
 font-weight:800;
+color:var(--text-main);
+letter-spacing:-0.02em;
 }
 
 .brand-tag{
-font-size:11px;
-color:#94A3B8;
+font-size:12px;
+font-weight:500;
+color:var(--text-muted);
 }
 
-.menu{
+.nav-menu{
 list-style:none;
 display:flex;
 flex-direction:column;
 gap:6px;
 }
 
-.menu li{
+.nav-item{
+display:flex;
+align-items:center;
+gap:12px;
 padding:11px 14px;
-border-radius:10px;
+border-radius:12px;
 font-size:14px;
-font-weight:500;
-color:#CBD5E1;
-cursor:pointer;
-transition:background 0.15s ease, color 0.15s ease;
-}
-
-.menu li:hover{
-background:rgba(255,255,255,0.08);
-color:#fff;
-}
-
-.menu li.active{
-background:var(--blue);
-color:#fff;
 font-weight:600;
+color:var(--text-muted);
+cursor:pointer;
+transition:all 0.15s ease;
 }
 
-.sidebar-note{
+.nav-item:hover{
+background:var(--bg-subtle);
+color:var(--text-main);
+}
+
+.nav-item.active{
+background:var(--primary-soft);
+color:var(--primary);
+}
+
+.sidebar-footer{
+padding-top:16px;
+border-top:1px solid var(--border);
 font-size:12px;
-color:#64748B;
+color:var(--text-muted);
 }
 
-/* MAIN */
+/* MAIN AREA */
 .main{
-margin-left:250px;
-padding:28px 34px 48px;
-transition:margin-left 0.2s ease;
+margin-left:260px;
+padding:32px 38px 56px;
+transition:margin-left 0.22s ease;
 }
 
-.top{
+.topbar{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:16px;
 flex-wrap:wrap;
-margin-bottom:22px;
+margin-bottom:28px;
 }
 
-.top h1{
-font-size:26px;
+.topbar h1{
+font-size:28px;
 font-weight:800;
-letter-spacing:-0.02em;
+letter-spacing:-0.025em;
+color:var(--text-main);
 }
 
-.top p{
-font-size:13.5px;
-color:var(--sub);
-margin-top:2px;
+.topbar p{
+font-size:14px;
+color:var(--text-muted);
+margin-top:3px;
 }
 
-.actions{
+.header-actions{
 display:flex;
 align-items:center;
 gap:10px;
 flex-wrap:wrap;
 }
 
-.pill{
-background:var(--card);
-border:1px solid var(--line);
+.user-pill{
+background:var(--bg-surface);
+border:1px solid var(--border);
+color:var(--text-main);
 padding:8px 14px;
 border-radius:999px;
 font-size:13px;
 font-weight:600;
+box-shadow:var(--shadow-sm);
 }
 
 .btn{
 border:none;
 border-radius:10px;
-font-size:13px;
-font-weight:700;
+font-family:'Inter', sans-serif;
+font-size:13.5px;
+font-weight:600;
 cursor:pointer;
 display:inline-flex;
 align-items:center;
 justify-content:center;
-gap:6px;
+gap:7px;
 transition:all 0.15s ease;
 }
 
@@ -191,43 +214,45 @@ cursor:not-allowed;
 }
 
 .btn-white{
-background:var(--card);
-color:var(--ink);
-border:1px solid var(--line);
-padding:9px 13px;
+background:var(--bg-surface);
+color:var(--text-main);
+border:1px solid var(--border);
+padding:9px 14px;
+box-shadow:var(--shadow-sm);
 }
 
 .btn-white:hover{
-background:#F1F5F9;
+background:var(--bg-subtle);
 }
 
 .btn-dark{
-background:var(--navy-2);
-color:#fff;
-padding:9px 14px;
+background:var(--navy);
+color:#FFFFFF;
+padding:9px 15px;
 }
 
 .btn-dark:hover{
-background:var(--navy);
+background:#1E293B;
 }
 
 .btn-primary{
-background:var(--blue);
-color:#fff;
-padding:11px 16px;
+background:var(--primary);
+color:#FFFFFF;
+padding:11px 18px;
 font-size:14px;
 width:100%;
+box-shadow:0 2px 6px rgba(37,99,235,0.22);
 }
 
 .btn-primary:hover{
-background:var(--blue-hover);
+background:var(--primary-hover);
 }
 
 .btn-soft{
-background:var(--blue-soft);
-color:var(--blue-hover);
-border:1px solid #BFDBFE;
-padding:10px 14px;
+background:var(--primary-soft);
+color:var(--primary);
+border:1px solid var(--primary-border);
+padding:10px 15px;
 width:100%;
 }
 
@@ -235,277 +260,319 @@ width:100%;
 background:#DBEAFE;
 }
 
-.btn-red{
-background:#FEF2F2;
-color:var(--err);
+.btn-danger{
+background:var(--danger-bg);
+color:var(--danger);
 border:1px solid #FECACA;
-padding:9px 13px;
+padding:9px 14px;
 }
 
-.btn-red:hover{
+.btn-danger:hover{
 background:#FEE2E2;
 }
 
 .btn-ok{
-background:var(--ok);
-color:#fff;
+background:var(--success);
+color:#FFFFFF;
 padding:8px 13px;
-font-size:12px;
+font-size:12.5px;
+}
+
+.btn-ok:hover{
+background:#15803D;
 }
 
 .banner{
-background:#FEF2F2;
+background:var(--danger-bg);
 border:1px solid #FECACA;
 color:#991B1B;
-padding:13px 16px;
-border-radius:12px;
-font-size:13.5px;
-margin-bottom:20px;
+padding:14px 18px;
+border-radius:14px;
+font-size:14px;
+margin-bottom:24px;
 display:none;
 }
 
 .banner a{
-color:var(--blue-hover);
+color:var(--primary);
 font-weight:700;
 text-decoration:underline;
 }
 
-/* STATS */
-.stats{
+/* KPI STATS */
+.stats-grid{
 display:grid;
 grid-template-columns:repeat(4,1fr);
-gap:16px;
-margin-bottom:22px;
+gap:18px;
+margin-bottom:28px;
 }
 
-.stat{
-background:var(--card);
-border:1px solid var(--line);
+.stat-card{
+background:var(--bg-surface);
+border:1px solid var(--border);
 border-radius:16px;
-padding:18px 20px;
-box-shadow:0 2px 8px rgba(15,23,42,0.03);
+padding:20px 22px;
+box-shadow:var(--shadow-sm);
 }
 
-.stat-k{
-font-size:12px;
+.stat-label{
+font-size:12.5px;
 font-weight:600;
-color:var(--sub);
+color:var(--text-muted);
 }
 
-.stat-v{
-font-size:28px;
+.stat-value{
+font-size:30px;
 font-weight:800;
 margin-top:6px;
+letter-spacing:-0.02em;
 white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
 }
 
-.stat.blue .stat-v{
-color:var(--blue);
+.stat-card.highlight .stat-value{
+color:var(--primary);
 }
 
-/* CARDS */
+/* SECTIONS / CARDS */
 .card{
-background:var(--card);
-border:1px solid var(--line);
-border-radius:16px;
-padding:24px;
-margin-bottom:20px;
-box-shadow:0 2px 8px rgba(15,23,42,0.03);
+background:var(--bg-surface);
+border:1px solid var(--border);
+border-radius:18px;
+padding:26px 28px;
+margin-bottom:24px;
+box-shadow:var(--shadow-sm);
 }
 
-.card-head{
-margin-bottom:18px;
+.card-header{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:14px;
+flex-wrap:wrap;
+margin-bottom:22px;
 }
 
-.card-head h2{
-font-size:18px;
+.card-header h2{
+font-size:19px;
 font-weight:800;
+letter-spacing:-0.015em;
 }
 
-.card-head p{
-font-size:13px;
-color:var(--sub);
-margin-top:2px;
+.card-header p{
+font-size:13.5px;
+color:var(--text-muted);
+margin-top:3px;
 }
 
-.two{
+.grid-2{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:20px;
+gap:22px;
 }
 
-.box{
-background:var(--bg);
-border:1px solid var(--line);
+.sub-box{
+background:var(--bg-page);
+border:1px solid var(--border);
 border-radius:14px;
-padding:18px;
+padding:20px;
 }
 
-.box h3{
+.sub-box h3{
 font-size:15px;
 font-weight:700;
-margin-bottom:12px;
+margin-bottom:14px;
+color:var(--text-main);
 }
 
 .row-2{
 display:grid;
 grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.row-3{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
 gap:10px;
 }
 
-.lbl{
+.field-label{
 display:block;
-font-size:12px;
+font-size:12.5px;
 font-weight:600;
-color:var(--sub);
-margin-bottom:4px;
+color:var(--text-muted);
+margin-bottom:5px;
 }
 
-.in, .sel{
+.input, .select{
 width:100%;
-padding:10px 12px;
+padding:10px 13px;
 border-radius:10px;
 border:1px solid #CBD5E1;
-background:#fff;
-color:var(--ink);
+background:var(--bg-surface);
+color:var(--text-main);
+font-family:'Inter', sans-serif;
 font-size:14px;
-margin-bottom:10px;
+margin-bottom:12px;
 outline:none;
+transition:border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.in:focus, .sel:focus{
-border-color:var(--blue);
+.input:focus, .select:focus{
+border-color:var(--primary);
 box-shadow:0 0 0 3px rgba(37,99,235,0.12);
 }
 
-.sep{
+.divider{
 height:1px;
-background:var(--line);
-margin:16px 0;
+background:var(--border);
+margin:18px 0;
 }
 
-.msg{
+.toast{
 margin-top:12px;
-padding:10px 12px;
+padding:11px 14px;
 border-radius:10px;
-font-size:13px;
+font-size:13.5px;
+font-weight:500;
 display:none;
 word-break:break-word;
 }
 
-.msg.ok{
+.toast.ok{
 display:block;
-background:var(--blue-soft);
-color:var(--blue-hover);
-border:1px solid #BFDBFE;
+background:var(--success-bg);
+color:#15803D;
+border:1px solid #BBF7D0;
 }
 
-.msg.err{
+.toast.err{
 display:block;
-background:#FEF2F2;
-color:var(--err);
+background:var(--danger-bg);
+color:var(--danger);
 border:1px solid #FECACA;
 }
 
-.list{
-max-height:240px;
+/* LISTES ET BADGES */
+.roster-list{
+max-height:260px;
 overflow-y:auto;
-margin-top:12px;
+margin-top:14px;
 display:flex;
 flex-direction:column;
 gap:8px;
 }
 
-.item{
+.roster-item{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:10px;
-background:#fff;
-border:1px solid var(--line);
-padding:10px 12px;
+background:var(--bg-surface);
+border:1px solid var(--border);
+padding:10px 14px;
 border-radius:10px;
-font-size:13.5px;
+font-size:14px;
 }
 
-.tag{
-background:var(--blue-soft);
-color:var(--blue-hover);
-padding:3px 9px;
+.badge-code{
+background:var(--primary-soft);
+color:var(--primary);
+padding:3px 10px;
 border-radius:999px;
-font-size:11px;
+font-size:11.5px;
 font-weight:700;
 white-space:nowrap;
 }
 
-.match{
+/* MATCHS */
+.match-card{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:12px;
 flex-wrap:wrap;
-background:var(--bg);
-border:1px solid var(--line);
+background:var(--bg-page);
+border:1px solid var(--border);
 border-radius:12px;
-padding:12px 14px;
+padding:13px 16px;
 margin-bottom:10px;
 }
 
-.match-t{
-font-size:11px;
+.match-meta{
+font-size:11.5px;
 font-weight:700;
-color:var(--sub);
+color:var(--text-muted);
 text-transform:uppercase;
+letter-spacing:0.03em;
 }
 
-.match-p{
-font-size:14px;
+.match-players{
+font-size:14.5px;
 font-weight:700;
 margin-top:2px;
 }
 
-.scores{
+.score-controls{
 display:flex;
 align-items:center;
 gap:8px;
 }
 
-.sc{
-width:54px;
+.score-input{
+width:56px;
 padding:7px;
 border-radius:8px;
 border:1px solid #CBD5E1;
-background:#fff;
+background:var(--bg-surface);
 text-align:center;
 font-weight:700;
+font-size:14px;
 }
 
+/* TABLEAUX */
 table{
 width:100%;
 border-collapse:collapse;
-font-size:13.5px;
+font-size:14px;
 }
 
 th{
 text-align:left;
-font-size:11px;
+font-size:11.5px;
 font-weight:700;
 text-transform:uppercase;
-color:var(--sub);
-padding:10px;
-border-bottom:1px solid var(--line);
+letter-spacing:0.04em;
+color:var(--text-muted);
+padding:11px 12px;
+border-bottom:1px solid var(--border);
 }
 
 td{
-padding:11px 10px;
-border-bottom:1px solid #F1F5F9;
+padding:12px;
+border-bottom:1px solid var(--bg-subtle);
 }
 
 .muted{
+font-size:14px;
+color:var(--text-muted);
+}
+
+.invite-box{
+background:var(--primary-soft);
+border:1px solid var(--primary-border);
+border-radius:12px;
+padding:14px 16px;
+margin-top:12px;
 font-size:13.5px;
-color:var(--sub);
+}
+
+.invite-link-row{
+display:flex;
+gap:8px;
+margin-top:8px;
 }
 
 @media(max-width:1080px){
@@ -513,30 +580,32 @@ color:var(--sub);
 position:static;
 width:100%;
 height:auto;
+border-right:none;
+border-bottom:1px solid var(--border);
 flex-direction:row;
 align-items:center;
-padding:14px 18px;
+padding:14px 20px;
 }
 .brand{
 border-bottom:none;
 margin-bottom:0;
 padding-bottom:0;
 }
-.menu{
+.nav-menu{
 flex-direction:row;
 flex-wrap:wrap;
 }
-.sidebar-note{
+.sidebar-footer{
 display:none;
 }
 .main{
 margin-left:0;
-padding:18px;
+padding:20px;
 }
-.stats{
+.stats-grid{
 grid-template-columns:repeat(2,1fr);
 }
-.two, .row-2{
+.grid-2, .row-2, .row-3{
 grid-template-columns:1fr;
 }
 }
@@ -557,104 +626,107 @@ grid-template-columns:1fr;
 </div>
 </div>
 
-<ul class="menu">
-<li class="active" data-go="sec-comp">🏆 Compétition</li>
-<li data-go="sec-comp">👥 Inscriptions</li>
-<li data-go="sec-matches">⚡ Matchs</li>
-<li data-go="sec-rank">📈 Classement</li>
+<ul class="nav-menu">
+<li class="nav-item active" data-go="sec-comp">🏆 Compétition</li>
+<li class="nav-item" data-go="sec-comp">👥 Inscriptions</li>
+<li class="nav-item" data-go="sec-matches">⚡ Matchs &amp; Scores</li>
+<li class="nav-item" data-go="sec-rank">📈 Classement</li>
+<li class="nav-item" data-go="sec-players-admin">🎯 Joueurs &amp; Accès</li>
 </ul>
 </div>
 
-<div class="sidebar-note">Gestion compétitions</div>
+<div class="sidebar-footer">Plateforme de gestion sportive</div>
 </aside>
 
 <main class="main">
 
-<header class="top">
+<header class="topbar">
 <div>
 <h1>Arena Manager</h1>
-<p>Gestion de compétition, inscriptions joueurs et suivi des résultats</p>
+<p>Pilotage des compétitions, gestion des joueurs et suivi des résultats en direct</p>
 </div>
 
-<div class="actions">
-<span id="session-badge" class="pill">Vérification...</span>
+<div class="header-actions">
+<span id="session-badge" class="user-pill">Vérification...</span>
 <button type="button" id="refresh-btn" class="btn btn-white">↻ Actualiser</button>
 <button type="button" id="tv-btn" class="btn btn-dark">⛶ Affichage</button>
-<button type="button" id="logout-btn" class="btn btn-red">Déconnexion</button>
+<button type="button" id="logout-btn" class="btn btn-danger">Déconnexion</button>
 </div>
 </header>
 
 <div id="banner" class="banner"></div>
 
-<section class="stats">
-<div class="stat blue">
-<div class="stat-k">Joueurs inscrits</div>
-<div class="stat-v" id="k-players">0</div>
+<section class="stats-grid">
+<div class="stat-card highlight">
+<div class="stat-label">Joueurs inscrits</div>
+<div class="stat-value" id="k-players">0</div>
 </div>
-<div class="stat">
-<div class="stat-k">Matchs joués</div>
-<div class="stat-v" id="k-matches">0 / 0</div>
+<div class="stat-card">
+<div class="stat-label">Matchs joués</div>
+<div class="stat-value" id="k-matches">0 / 0</div>
 </div>
-<div class="stat">
-<div class="stat-k">Leader</div>
-<div class="stat-v" id="k-leader">—</div>
+<div class="stat-card">
+<div class="stat-label">Leader provisoire</div>
+<div class="stat-value" id="k-leader">—</div>
 </div>
-<div class="stat">
-<div class="stat-k">Statut</div>
-<div class="stat-v" id="k-status">Prêt</div>
+<div class="stat-card">
+<div class="stat-label">Statut</div>
+<div class="stat-value" id="k-status">Prêt</div>
 </div>
 </section>
 
 <section id="sec-comp" class="card">
-<div class="card-head">
+<div class="card-header">
+<div>
 <h2>Compétition &amp; Inscriptions</h2>
-<p>Créez ou choisissez une compétition, puis ajoutez vos joueurs (licenciés ou non licenciés)</p>
+<p>Sélectionnez une épreuve, inscrivez un joueur existant ou ajoutez un joueur non licencié sur place</p>
+</div>
 </div>
 
-<div class="two">
+<div class="grid-2">
 
-<div class="box">
-<h3>Compétition &amp; Joueur non licencié</h3>
+<div class="sub-box">
+<h3>1. Compétition &amp; Ajout joueur non licencié</h3>
 
-<label class="lbl" for="comp-select">Compétition</label>
-<select id="comp-select" class="sel">
+<label class="field-label" for="comp-select">Compétition active</label>
+<select id="comp-select" class="select">
 <option value="">Chargement...</option>
 </select>
 
 <div class="row-2">
-<input type="text" id="new-comp-name" class="in" placeholder="Nom compétition (ex: Open 501)">
-<input type="number" id="new-comp-boards" class="in" placeholder="Cibles" min="1" max="32" value="4">
+<input type="text" id="new-comp-name" class="input" placeholder="Nom compétition (ex: Open 501)">
+<input type="number" id="new-comp-boards" class="input" placeholder="Cibles" min="1" max="32" value="4">
 </div>
 
 <button type="button" id="create-comp-btn" class="btn btn-soft">+ Créer la compétition</button>
 
-<div class="sep"></div>
+<div class="divider"></div>
 
 <form id="guest-form">
 <div class="row-2">
-<input type="text" id="g-first" class="in" placeholder="Prénom *" required>
-<input type="text" id="g-last" class="in" placeholder="NOM *" required>
+<input type="text" id="g-first" class="input" placeholder="Prénom *" required>
+<input type="text" id="g-last" class="input" placeholder="NOM *" required>
 </div>
-<input type="text" id="g-nick" class="in" placeholder="Pseudo / Club (facultatif)">
+<input type="text" id="g-nick" class="input" placeholder="Pseudo / Club (facultatif)">
 <button type="submit" id="add-guest-btn" class="btn btn-primary">+ Ajouter joueur non licencié &amp; inscrire</button>
 </form>
 
-<div id="msg" class="msg"></div>
+<div id="msg" class="toast"></div>
 </div>
 
-<div class="box">
-<h3>Joueurs inscrits (<span id="reg-count">0</span>)</h3>
+<div class="sub-box">
+<h3>2. Joueurs inscrits (<span id="reg-count">0</span>)</h3>
 
 <div class="row-2" style="grid-template-columns:1fr auto;">
-<select id="existing-select" class="sel" style="margin-bottom:0;">
+<select id="existing-select" class="select" style="margin-bottom:0;">
 <option value="">— Joueur déjà en base —</option>
 </select>
-<button type="button" id="add-existing-btn" class="btn btn-dark" style="margin-bottom:10px;">Inscrire</button>
+<button type="button" id="add-existing-btn" class="btn btn-dark" style="margin-bottom:12px;">Inscrire</button>
 </div>
 
 <button type="button" id="gen-matches-btn" class="btn btn-primary">⚡ Générer les matchs</button>
 
-<div id="roster" class="list">
+<div id="roster" class="roster-list">
 <p class="muted">Aucun joueur inscrit.</p>
 </div>
 </div>
@@ -662,12 +734,14 @@ grid-template-columns:1fr;
 </div>
 </section>
 
-<div class="two">
+<div class="grid-2">
 
 <section id="sec-matches" class="card">
-<div class="card-head">
+<div class="card-header">
+<div>
 <h2>Matchs &amp; Scores</h2>
 <p>Saisie des scores en direct</p>
+</div>
 </div>
 <div id="matches">
 <p class="muted">Générez les matchs pour saisir les scores.</p>
@@ -675,9 +749,11 @@ grid-template-columns:1fr;
 </section>
 
 <section id="sec-rank" class="card">
-<div class="card-head">
+<div class="card-header">
+<div>
 <h2>Classement</h2>
 <p>Calculé automatiquement</p>
+</div>
 </div>
 <table>
 <thead>
@@ -697,6 +773,86 @@ grid-template-columns:1fr;
 
 </div>
 
+<section id="sec-players-admin" class="card">
+<div class="card-header">
+<div>
+<h2>Gestion des Joueurs, Statistiques &amp; Accès</h2>
+<p>Créez la fiche complète d'un ami (points, classements, e-mail) et partagez-lui son lien d'accès</p>
+</div>
+</div>
+
+<div class="grid-2">
+
+<div class="sub-box">
+<h3>Créer / Mettre à jour une fiche joueur</h3>
+<form id="full-player-form">
+<div class="row-2">
+<div>
+<label class="field-label">Prénom *</label>
+<input type="text" id="fp-first" class="input" placeholder="Ex: Lucas" required>
+</div>
+<div>
+<label class="field-label">NOM *</label>
+<input type="text" id="fp-last" class="input" placeholder="Ex: MARTIN" required>
+</div>
+</div>
+
+<div class="row-2">
+<div>
+<label class="field-label">E-mail (pour son accès joueur)</label>
+<input type="email" id="fp-email" class="input" placeholder="ami@email.com">
+</div>
+<div>
+<label class="field-label">Identifiant Arena (ex: AM-00000003)</label>
+<input type="text" id="fp-arena-id" class="input" placeholder="Auto si vide">
+</div>
+</div>
+
+<div class="row-3">
+<div>
+<label class="field-label">Points saison</label>
+<input type="number" id="fp-points" class="input" value="0" min="0">
+</div>
+<div>
+<label class="field-label">Rang Régional</label>
+<input type="number" id="fp-reg-rank" class="input" placeholder="Ex: 15" min="1">
+</div>
+<div>
+<label class="field-label">Rang National</label>
+<input type="number" id="fp-nat-rank" class="input" placeholder="Ex: 120" min="1">
+</div>
+</div>
+
+<button type="submit" id="save-full-player-btn" class="btn btn-primary">Enregistrer la fiche &amp; ses statistiques</button>
+</form>
+<div id="fp-msg" class="toast"></div>
+</div>
+
+<div class="sub-box">
+<h3>Donner un accès joueur à un ami</h3>
+<p class="muted" style="margin-bottom:10px;">
+1. Enregistrez sa fiche à gauche avec son adresse e-mail.<br>
+2. Envoyez-lui le lien d'inscription ci-dessous : dès qu'il crée son compte avec ce même e-mail, son profil est automatiquement relié à ses statistiques.
+</p>
+
+<div class="invite-box">
+<strong>Lien d'accès à envoyer à ton ami :</strong>
+<div class="invite-link-row">
+<input type="text" id="invite-link-input" class="input" style="margin-bottom:0;" readonly>
+<button type="button" id="copy-link-btn" class="btn btn-dark">Copier</button>
+</div>
+</div>
+
+<div class="divider"></div>
+<h3>Joueurs enregistrés &amp; Stats</h3>
+<div id="catalog-list" class="roster-list" style="max-height:190px;">
+<p class="muted">Chargement...</p>
+</div>
+</div>
+
+</div>
+</section>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -710,6 +866,7 @@ grid-template-columns:1fr;
   const refreshBtn = document.getElementById("refresh-btn");
   const banner = document.getElementById("banner");
   const msg = document.getElementById("msg");
+  const fpMsg = document.getElementById("fp-msg");
 
   const compSelect = document.getElementById("comp-select");
   const newCompName = document.getElementById("new-comp-name");
@@ -720,6 +877,11 @@ grid-template-columns:1fr;
   const existingSelect = document.getElementById("existing-select");
   const addExistingBtn = document.getElementById("add-existing-btn");
   const genMatchesBtn = document.getElementById("gen-matches-btn");
+
+  const fullPlayerForm = document.getElementById("full-player-form");
+  const inviteLinkInput = document.getElementById("invite-link-input");
+  const copyLinkBtn = document.getElementById("copy-link-btn");
+  const catalogListEl = document.getElementById("catalog-list");
 
   const rosterEl = document.getElementById("roster");
   const regCountEl = document.getElementById("reg-count");
@@ -732,9 +894,21 @@ grid-template-columns:1fr;
   let registrations = [];
   let matches = [];
 
-  document.querySelectorAll(".menu li").forEach((li) => {
+  inviteLinkInput.value = window.location.origin + "/index.html";
+
+  copyLinkBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(inviteLinkInput.value);
+      copyLinkBtn.textContent = "Copié !";
+      setTimeout(() => { copyLinkBtn.textContent = "Copier"; }, 2000);
+    } catch (_) {
+      inviteLinkInput.select();
+    }
+  });
+
+  document.querySelectorAll(".nav-item").forEach((li) => {
     li.addEventListener("click", () => {
-      document.querySelectorAll(".menu li").forEach((x) => x.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach((x) => x.classList.remove("active"));
       li.classList.add("active");
       const target = document.getElementById(li.getAttribute("data-go"));
       if (target) target.scrollIntoView({ behavior: "smooth" });
@@ -743,7 +917,12 @@ grid-template-columns:1fr;
 
   function showMsg(text, isError = false) {
     msg.textContent = text;
-    msg.className = "msg " + (isError ? "err" : "ok");
+    msg.className = "toast " + (isError ? "err" : "ok");
+  }
+
+  function showFpMsg(text, isError = false) {
+    fpMsg.textContent = text;
+    fpMsg.className = "toast " + (isError ? "err" : "ok");
   }
 
   function showBanner(text) {
@@ -778,17 +957,42 @@ grid-template-columns:1fr;
 
   async function loadPlayers() {
     if (!sb) return;
-    const { data } = await sb.from("players").select("id, first_name, last_name, arena_id").order("last_name", { ascending: true });
-    if (!data) return;
+    const { data, error } = await sb
+      .from("players")
+      .select("id, first_name, last_name, arena_id, email, ranking_points, regional_rank, national_rank")
+      .order("last_name", { ascending: true });
+
+    if (error || !data) return;
+
     playersMap = {};
     data.forEach((p) => { playersMap[p.id] = p; });
+
     existingSelect.innerHTML = `<option value="">— Joueur déjà en base (${data.length}) —</option>` +
       data.map((p) => `<option value="${p.id}">${`${p.first_name || ""} ${p.last_name || ""}`.trim()}${p.arena_id ? " • " + p.arena_id : ""}</option>`).join("");
+
+    catalogListEl.innerHTML = data.map((p) => {
+      const full = `${p.first_name || ""} ${p.last_name || ""}`.trim();
+      const pts = p.ranking_points ?? 0;
+      const mail = p.email ? ` • ${p.email}` : "";
+      return `
+        <div class="roster-item">
+          <div>
+            <strong>${full}</strong>
+            <div style="font-size:12px;color:#64748B;">${pts} pts${mail}</div>
+          </div>
+          <span class="badge-code">${p.arena_id || "JOUEUR"}</span>
+        </div>
+      `;
+    }).join("") || `<p class="muted">Aucun joueur enregistré.</p>`;
   }
 
   async function loadCompetitions(selectedId = null) {
     if (!sb) return;
-    const { data, error } = await sb.from("competitions").select("id, name, competition_date, status").order("created_at", { ascending: false });
+    const { data, error } = await sb
+      .from("competitions")
+      .select("id, name, competition_date, status")
+      .order("created_at", { ascending: false });
+
     if (error) {
       compSelect.innerHTML = `<option value="">Erreur chargement</option>`;
       showMsg("Erreur : " + error.message, true);
@@ -809,17 +1013,19 @@ grid-template-columns:1fr;
 
   async function loadTournament(compId) {
     if (!sb || !compId) return;
+    await loadPlayers();
+
     const { data: regs, error } = await sb
       .from("registrations")
-      .select("id, player_id, status, players(id, first_name, last_name, arena_id)")
+      .select("id, player_id, status")
       .eq("competition_id", compId)
       .order("created_at", { ascending: true });
+
     if (error) {
       showMsg("Erreur inscrits : " + error.message, true);
       return;
     }
     registrations = regs || [];
-    registrations.forEach((r) => { if (r.players) playersMap[r.player_id] = r.players; });
 
     const { data: mData } = await sb.from("matches").select("*").eq("competition_id", compId);
     matches = mData || [];
@@ -836,9 +1042,9 @@ grid-template-columns:1fr;
       return;
     }
     rosterEl.innerHTML = registrations.map((r, i) => {
-      const p = r.players || playersMap[r.player_id] || {};
+      const p = playersMap[r.player_id] || {};
       const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
-      return `<div class="item"><span><strong>${i + 1}.</strong> ${name}</span><span class="tag">${p.arena_id || "INVITÉ"}</span></div>`;
+      return `<div class="roster-item"><span><strong>${i + 1}.</strong> ${name}</span><span class="badge-code">${p.arena_id || "INVITÉ"}</span></div>`;
     }).join("");
   }
 
@@ -885,15 +1091,15 @@ grid-template-columns:1fr;
         else { table[p1Id].pts += 1; table[p2Id].pts += 1; }
       }
       return `
-        <div class="match" data-id="${m.id}">
+        <div class="match-card" data-id="${m.id}">
           <div>
-            <div class="match-t">Match ${i + 1}</div>
-            <div class="match-p">${pName(p1Id)} <span style="color:#64748B;font-weight:500;">vs</span> ${pName(p2Id)}</div>
+            <div class="match-meta">Match ${i + 1}</div>
+            <div class="match-players">${pName(p1Id)} <span style="color:#64748B;font-weight:500;">vs</span> ${pName(p2Id)}</div>
           </div>
-          <div class="scores">
-            <input type="number" min="0" max="99" class="sc s1" value="${s1}">
+          <div class="score-controls">
+            <input type="number" min="0" max="99" class="score-input s1" value="${s1}">
             <span>:</span>
-            <input type="number" min="0" max="99" class="sc s2" value="${s2}">
+            <input type="number" min="0" max="99" class="score-input s2" value="${s2}">
             <button type="button" class="btn btn-ok save-s" data-id="${m.id}">OK</button>
           </div>
         </div>
@@ -903,7 +1109,7 @@ grid-template-columns:1fr;
     document.querySelectorAll(".save-s").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const id = btn.getAttribute("data-id");
-        const row = btn.closest(".match");
+        const row = btn.closest(".match-card");
         const v1 = Number(row.querySelector(".s1").value || 0);
         const v2 = Number(row.querySelector(".s2").value || 0);
         btn.disabled = true;
@@ -978,10 +1184,48 @@ grid-template-columns:1fr;
 
       guestForm.reset();
       showMsg(`${fullFirst} ${last} (${code}) inscrit.`);
-      await loadPlayers();
       await loadTournament(compId);
     } catch (err) {
       showMsg("Erreur ajout joueur : " + (err.message || err), true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  fullPlayerForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const first = document.getElementById("fp-first").value.trim();
+    const last = document.getElementById("fp-last").value.trim().toUpperCase();
+    const email = document.getElementById("fp-email").value.trim().toLowerCase() || null;
+    const customArenaId = document.getElementById("fp-arena-id").value.trim();
+    const points = Number(document.getElementById("fp-points").value || 0);
+    const regRankVal = document.getElementById("fp-reg-rank").value;
+    const natRankVal = document.getElementById("fp-nat-rank").value;
+
+    const btn = document.getElementById("save-full-player-btn");
+    btn.disabled = true;
+    try {
+      const arenaId = customArenaId || ("AM-" + Math.floor(10000000 + Math.random() * 90000000));
+      const payload = {
+        arena_id: arenaId,
+        first_name: first,
+        last_name: last,
+        email,
+        active: true,
+        ranking_points: points,
+        regional_rank: regRankVal ? Number(regRankVal) : null,
+        national_rank: natRankVal ? Number(natRankVal) : null
+      };
+
+      const { error } = await sb.from("players").insert([payload]);
+      if (error) throw error;
+
+      fullPlayerForm.reset();
+      document.getElementById("fp-points").value = "0";
+      showFpMsg(`Fiche de ${first} ${last} (${arenaId}) enregistrée avec ses statistiques.`);
+      await loadPlayers();
+    } catch (err) {
+      showFpMsg("Erreur enregistrement joueur : " + (err.message || err), true);
     } finally {
       btn.disabled = false;
     }
