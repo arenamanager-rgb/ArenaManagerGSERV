@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Réinitialisation du mot de passe — Arena Manager</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:radial-gradient(circle at center, #233f8d 0%, #0f172a 45%, #020617 100%);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:24px;
+color:#0F172A;
+}
+
+.reset-card{
+background:white;
+width:100%;
+max-width:460px;
+padding:32px;
+border-radius:24px;
+box-shadow:0 35px 70px rgba(0,0,0,0.35);
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:20px;
+text-decoration:none;
+color:#0F172A;
+font-weight:800;
+font-size:18px;
+}
+
+.brand img{
+height:42px;
+width:auto;
+}
+
+h1{
+font-size:28px;
+margin-bottom:8px;
+color:#0F172A;
+}
+
+p{
+color:#64748B;
+font-size:14px;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:14px 15px;
+border-radius:10px;
+border:1px solid #CBD5E1;
+margin-bottom:12px;
+font-size:15px;
+color:#0F172A;
+}
+
+button.submit-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+background:#2563EB;
+color:white;
+font-weight:700;
+font-size:15px;
+cursor:pointer;
+}
+
+.msg{
+margin-top:14px;
+padding:12px;
+border-radius:10px;
+font-size:13px;
+display:none;
+}
+
+.msg.error{
+display:block;
+background:#FEF2F2;
+color:#DC2626;
+border:1px solid #DC2626;
+}
+
+.msg.success{
+display:block;
+background:#EFF6FF;
+color:#0F172A;
+border:1px solid #2563EB;
+}
+
+.back-link{
+display:inline-block;
+margin-top:18px;
+color:#2563EB;
+font-size:14px;
+font-weight:600;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="reset-card">
+
+<a class="brand" href="index.html">
+<img src="assets/logo-icon.png" alt="Arena Manager">
+<span>Arena Manager by GSERV</span>
+</a>
+
+<h1>Nouveau mot de passe</h1>
+
+<p>
+Saisissez votre nouveau mot de passe après avoir ouvert le lien reçu par e-mail.
+</p>
+
+<form id="reset-form">
+
+<input type="password" id="new-password" placeholder="Nouveau mot de passe (6 caractères min.)" required minlength="6">
+
+<input type="password" id="confirm-password" placeholder="Confirmer le mot de passe" required minlength="6">
+
+<button type="submit" id="reset-btn" class="submit-btn">
+Enregistrer le mot de passe
+</button>
+
+</form>
+
+<div id="reset-msg" class="msg"></div>
+
+<a class="back-link" href="index.html">← Retour à la connexion</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script type="module">
+  import { updateNewPassword } from "./auth.js";
+  import { DASHBOARD_REDIRECT_URL } from "./supabase-config.js";
+
+  const form = document.getElementById("reset-form");
+  const newPasswordInput = document.getElementById("new-password");
+  const confirmPasswordInput = document.getElementById("confirm-password");
+  const submitBtn = document.getElementById("reset-btn");
+  const msgBox = document.getElementById("reset-msg");
+
+  function showMsg(text, isError = false) {
+    msgBox.textContent = text;
+    msgBox.className = "msg " + (isError ? "error" : "success");
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msgBox.textContent = "";
+    msgBox.className = "msg";
+
+    if (newPasswordInput.value !== confirmPasswordInput.value) {
+      showMsg("Les deux mots de passe ne correspondent pas.", true);
+      return;
+    }
+
+    submitBtn.disabled = true;
+
+    try {
+      await updateNewPassword(newPasswordInput.value);
+      showMsg("Mot de passe mis à jour ! Redirection vers le tableau de bord...");
+      setTimeout(() => {
+        window.location.href = DASHBOARD_REDIRECT_URL;
+      }, 1200);
+    } catch (err) {
+      showMsg(
+        err.message || "Lien invalide ou expiré. Refaites une demande depuis la page de connexion.",
+        true
+      );
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+
+</html>
