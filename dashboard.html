@@ -1,3 +1,6 @@
+
+
+Le lun. 14 déc. 2026 à 17:39, TomTom La Gouj' <thomas.goujon.t@gmail.com> a écrit :
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -6,9 +9,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Arena Manager - Live Tournoi</title>
+<title>Arena Manager — Pilotage Compétition</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
@@ -19,21 +22,41 @@ box-sizing:border-box;
 font-family:'Inter',sans-serif;
 }
 
-body{
-background:#F1F5F9;
-color:#0F172A;
+:root{
+--navy:#0F172A;
+--navy-soft:#1E293B;
+--blue:#2563EB;
+--blue-dark:#1D4ED8;
+--blue-tint:#EFF6FF;
+--bg:#F4F6F9;
+--surface:#FFFFFF;
+--border:#DCE3EC;
+--text:#0F172A;
+--muted:#64748B;
+--green:#16A34A;
+--red:#DC2626;
 }
 
+body{
+background:var(--bg);
+color:var(--text);
+line-height:1.45;
+}
+
+/* SIDEBAR */
 .sidebar{
 position:fixed;
 left:0;
 top:0;
-width:260px;
+width:248px;
 height:100vh;
-background:#0F172A;
-padding:25px;
+background:var(--navy);
+padding:22px 18px;
 color:white;
-z-index:20;
+z-index:30;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
 transition:transform 0.2s ease;
 }
 
@@ -43,177 +66,329 @@ transform:translateX(-100%);
 
 body.tv-mode .main{
 margin-left:0;
-max-width:1400px;
+max-width:1380px;
 margin-inline:auto;
 }
 
-.sidebar img{
-width:185px;
-margin-bottom:35px;
+.brand-box{
+display:flex;
+align-items:center;
+gap:11px;
+padding-bottom:18px;
+margin-bottom:16px;
+border-bottom:1px solid rgba(255,255,255,0.1);
 }
 
-.sidebar ul{
-list-style:none;
+.brand-box img{
+width:38px;
+height:38px;
+object-fit:contain;
+border-radius:8px;
+background:rgba(255,255,255,0.06);
+padding:4px;
 }
 
-.sidebar li{
-padding:15px 0;
-cursor:pointer;
+.brand-title{
 font-size:15px;
+font-weight:800;
+letter-spacing:-0.01em;
 }
 
-.sidebar li:hover{
-color:#60A5FA;
+.brand-sub{
+font-size:11px;
+color:#94A3B8;
 }
 
+.nav-list{
+list-style:none;
+display:flex;
+flex-direction:column;
+gap:4px;
+}
+
+.nav-item{
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px 13px;
+border-radius:8px;
+font-size:13.5px;
+font-weight:500;
+color:#CBD5E1;
+cursor:pointer;
+transition:background 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover{
+background:rgba(255,255,255,0.07);
+color:white;
+}
+
+.nav-item.active{
+background:var(--blue);
+color:white;
+font-weight:600;
+}
+
+.sidebar-footer{
+font-size:11.5px;
+color:#64748B;
+padding-top:12px;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* MAIN */
 .main{
-margin-left:260px;
-padding:30px;
+margin-left:248px;
+padding:24px 30px 44px;
 transition:margin-left 0.2s ease;
 }
 
-.header{
+.topbar{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:16px;
 flex-wrap:wrap;
-margin-bottom:20px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:12px;
+padding:16px 20px;
+margin-bottom:18px;
 }
 
-.title{
-font-size:32px;
+.page-title{
+font-size:22px;
 font-weight:800;
+letter-spacing:-0.02em;
+color:var(--text);
 }
 
-.subtitle{
-margin-top:4px;
-color:#64748B;
-font-size:14px;
+.page-sub{
+font-size:13px;
+color:var(--muted);
+margin-top:2px;
 }
 
-.session-box{
+.header-actions{
 display:flex;
 align-items:center;
-gap:10px;
+gap:8px;
 flex-wrap:wrap;
 }
 
-.session-badge{
-background:white;
-color:#0F172A;
-padding:9px 14px;
-border-radius:10px;
-font-size:13px;
+.user-pill{
+background:var(--bg);
+border:1px solid var(--border);
+color:var(--text);
+padding:7px 12px;
+border-radius:8px;
+font-size:12.5px;
 font-weight:600;
-border:1px solid #CBD5E1;
 }
 
-.btn-tv{
-background:#1E293B;
-color:white;
+.btn{
 border:none;
-padding:10px 14px;
-border-radius:10px;
-font-size:13px;
+border-radius:8px;
+font-size:12.5px;
 font-weight:700;
 cursor:pointer;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+transition:background 0.15s ease, opacity 0.15s ease;
 }
 
-.logout-btn{
-background:#DC2626;
+.btn:disabled{
+opacity:0.55;
+cursor:not-allowed;
+}
+
+.btn-ghost{
+background:var(--surface);
+color:var(--text);
+border:1px solid var(--border);
+padding:8px 12px;
+}
+
+.btn-ghost:hover{
+background:#F8FAFC;
+}
+
+.btn-navy{
+background:var(--navy-soft);
 color:white;
-border:none;
-padding:10px 14px;
-border-radius:10px;
-font-size:13px;
-font-weight:700;
-cursor:pointer;
+padding:8px 13px;
 }
 
-.error-notice{
+.btn-navy:hover{
+background:var(--navy);
+}
+
+.btn-blue{
+background:var(--blue);
+color:white;
+padding:10px 15px;
+font-size:13.5px;
+width:100%;
+}
+
+.btn-blue:hover{
+background:var(--blue-dark);
+}
+
+.btn-outline-blue{
+background:var(--blue-tint);
+color:var(--blue-dark);
+border:1px solid #BFDBFE;
+padding:9px 13px;
+width:100%;
+}
+
+.btn-outline-blue:hover{
+background:#DBEAFE;
+}
+
+.btn-danger{
 background:#FEF2F2;
-color:#DC2626;
-border:1px solid #DC2626;
-padding:14px 16px;
-border-radius:12px;
-font-size:14px;
-margin-bottom:20px;
+color:var(--red);
+border:1px solid #FECACA;
+padding:8px 12px;
+}
+
+.btn-danger:hover{
+background:#FEE2E2;
+}
+
+.btn-save{
+background:var(--green);
+color:white;
+padding:7px 12px;
+font-size:12px;
+}
+
+.btn-save:hover{
+background:#15803D;
+}
+
+/* ALERT */
+.alert-banner{
+background:#FEF2F2;
+border:1px solid #FECACA;
+color:#991B1B;
+padding:12px 16px;
+border-radius:10px;
+font-size:13px;
+margin-bottom:18px;
 display:none;
 }
 
-.error-notice a{
-color:#0F172A;
+.alert-banner a{
+color:var(--blue-dark);
 font-weight:700;
 text-decoration:underline;
 }
 
-.kpi-bar{
+/* SUMMARY STRIP */
+.summary-grid{
 display:grid;
 grid-template-columns:repeat(4,1fr);
-gap:16px;
-margin-bottom:20px;
+gap:14px;
+margin-bottom:18px;
 }
 
-.kpi{
-background:white;
-padding:20px;
-border-radius:16px;
-box-shadow:0 2px 10px rgba(0,0,0,0.05);
+.summary-card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:12px;
+padding:15px 18px;
 }
 
-.kpi-val{
-font-size:32px;
+.summary-label{
+font-size:11.5px;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:0.04em;
+color:var(--muted);
+}
+
+.summary-value{
+font-size:24px;
 font-weight:800;
-color:#2563EB;
-}
-
-.kpi-lbl{
+color:var(--text);
 margin-top:4px;
-color:#64748B;
-font-size:13px;
-font-weight:500;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
 }
 
-.panel{
-background:white;
-padding:24px;
-border-radius:18px;
-margin-bottom:20px;
-box-shadow:0 2px 10px rgba(0,0,0,0.05);
+.summary-card.accent .summary-value{
+color:var(--blue);
 }
 
-.panel-head{
+/* SECTIONS & CARDS */
+.card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:12px;
+padding:20px 22px;
+margin-bottom:18px;
+}
+
+.card-header{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:12px;
 flex-wrap:wrap;
+padding-bottom:14px;
 margin-bottom:16px;
+border-bottom:1px solid var(--border);
 }
 
-.panel-head h2{
-font-size:20px;
+.card-title{
+font-size:16px;
 font-weight:800;
+color:var(--text);
 }
 
-.two-cols{
+.card-sub{
+font-size:12.5px;
+color:var(--muted);
+margin-top:2px;
+}
+
+.grid-2{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:20px;
+gap:18px;
 }
 
-.box{
+.sub-panel{
 background:#F8FAFC;
-border:1px solid #E2E8F0;
-border-radius:14px;
-padding:18px;
+border:1px solid var(--border);
+border-radius:10px;
+padding:16px;
 }
 
-.box h3{
-font-size:16px;
+.sub-title{
+font-size:13.5px;
 font-weight:700;
-margin-bottom:12px;
+color:var(--text);
+margin-bottom:10px;
+}
+
+.field-group{
+margin-bottom:10px;
+}
+
+.field-label{
+display:block;
+font-size:12px;
+font-weight:600;
+color:var(--muted);
+margin-bottom:4px;
 }
 
 .row-2{
@@ -222,163 +397,196 @@ grid-template-columns:1fr 1fr;
 gap:10px;
 }
 
-.inp, .sel{
+.input, .select{
 width:100%;
-padding:11px 13px;
-border-radius:10px;
-border:1px solid #CBD5E1;
-background:white;
-color:#0F172A;
-font-size:14px;
-margin-bottom:10px;
-}
-
-.btn-blue{
-background:#2563EB;
-color:white;
-border:none;
-padding:11px 16px;
-border-radius:10px;
-font-size:14px;
-font-weight:700;
-cursor:pointer;
-width:100%;
-}
-
-.btn-dark{
-background:#0F172A;
-color:white;
-border:none;
-padding:10px 14px;
-border-radius:10px;
-font-size:13px;
-font-weight:700;
-cursor:pointer;
-white-space:nowrap;
-}
-
-.btn-green{
-background:#16A34A;
-color:white;
-border:none;
-padding:8px 12px;
+padding:9px 12px;
 border-radius:8px;
-font-size:12px;
-font-weight:700;
-cursor:pointer;
+border:1px solid #CBD5E1;
+background:var(--surface);
+color:var(--text);
+font-size:13.5px;
+outline:none;
 }
 
-.msg-box{
-margin-top:10px;
-padding:10px 12px;
-border-radius:10px;
-font-size:13px;
+.input:focus, .select:focus{
+border-color:var(--blue);
+box-shadow:0 0 0 3px rgba(37,99,235,0.12);
+}
+
+.divider{
+height:1px;
+background:var(--border);
+margin:15px 0;
+}
+
+.toast{
+margin-top:11px;
+padding:9px 12px;
+border-radius:8px;
+font-size:12.5px;
+font-weight:500;
 display:none;
 word-break:break-word;
 }
 
-.msg-box.ok{
+.toast.ok{
 display:block;
-background:#EFF6FF;
-color:#0F172A;
-border:1px solid #2563EB;
+background:var(--blue-tint);
+color:var(--blue-dark);
+border:1px solid #BFDBFE;
 }
 
-.msg-box.err{
+.toast.err{
 display:block;
 background:#FEF2F2;
-color:#DC2626;
-border:1px solid #DC2626;
+color:var(--red);
+border:1px solid #FECACA;
 }
 
-.scroll-list{
-max-height:300px;
+/* ROSTER LIST */
+.roster-box{
+max-height:230px;
 overflow-y:auto;
-margin-top:8px;
+margin-top:12px;
+display:flex;
+flex-direction:column;
+gap:7px;
 }
 
-.list-row{
+.roster-item{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:10px;
-padding:10px 12px;
-background:white;
-border:1px solid #E2E8F0;
-border-radius:10px;
-margin-bottom:8px;
-font-size:14px;
+background:var(--surface);
+border:1px solid var(--border);
+padding:8px 12px;
+border-radius:8px;
+font-size:13px;
 }
 
-.tag{
-background:#DBEAFE;
-color:#1D4ED8;
-padding:3px 9px;
+.badge-guest{
+background:var(--blue-tint);
+color:var(--blue-dark);
+padding:2px 8px;
 border-radius:999px;
 font-size:11px;
 font-weight:700;
 white-space:nowrap;
 }
 
-.match-card{
+/* MATCHES */
+.match-item{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:12px;
 flex-wrap:wrap;
-padding:12px 14px;
 background:#F8FAFC;
-border:1px solid #E2E8F0;
-border-radius:12px;
-margin-bottom:10px;
+border:1px solid var(--border);
+border-radius:10px;
+padding:11px 13px;
+margin-bottom:9px;
 }
 
-.score-inputs{
-display:flex;
-align-items:center;
-gap:8px;
-}
-
-.score-num{
-width:56px;
-padding:7px;
-border-radius:8px;
-border:1px solid #CBD5E1;
-text-align:center;
+.match-meta{
+font-size:11px;
 font-weight:700;
-font-size:14px;
-}
-
-table.standings{
-width:100%;
-border-collapse:collapse;
-margin-top:8px;
-font-size:14px;
-}
-
-table.standings th, table.standings td{
-padding:10px 12px;
-text-align:left;
-border-bottom:1px solid #E2E8F0;
-}
-
-table.standings th{
-color:#64748B;
-font-size:12px;
+color:var(--muted);
 text-transform:uppercase;
 }
 
-@media(max-width:1100px){
+.match-vs{
+font-size:13.5px;
+font-weight:700;
+color:var(--text);
+margin-top:2px;
+}
+
+.score-group{
+display:flex;
+align-items:center;
+gap:7px;
+}
+
+.score-input{
+width:52px;
+padding:6px;
+border-radius:7px;
+border:1px solid #CBD5E1;
+background:var(--surface);
+text-align:center;
+font-weight:700;
+font-size:13.5px;
+}
+
+/* TABLE */
+.table-wrap{
+overflow-x:auto;
+}
+
+table.table{
+width:100%;
+border-collapse:collapse;
+font-size:13px;
+}
+
+table.table th{
+text-align:left;
+font-size:11px;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:0.04em;
+color:var(--muted);
+padding:9px 10px;
+border-bottom:1px solid var(--border);
+background:#F8FAFC;
+}
+
+table.table td{
+padding:10px;
+border-bottom:1px solid #EEF2F6;
+}
+
+table.table tr:first-child td{
+font-weight:700;
+}
+
+.empty-state{
+font-size:13px;
+color:var(--muted);
+padding:6px 0;
+}
+
+@media(max-width:1080px){
 .sidebar{
 position:static;
 width:100%;
 height:auto;
+flex-direction:row;
+align-items:center;
+padding:14px 18px;
+}
+.brand-box{
+border-bottom:none;
+margin-bottom:0;
+padding-bottom:0;
+}
+.nav-list{
+flex-direction:row;
+flex-wrap:wrap;
+}
+.sidebar-footer{
+display:none;
 }
 .main{
 margin-left:0;
-padding:18px;
+padding:16px;
 }
-.kpi-bar, .two-cols, .row-2{
+.summary-grid{
+grid-template-columns:repeat(2,1fr);
+}
+.grid-2, .row-2{
 grid-template-columns:1fr;
 }
 }
@@ -389,132 +597,158 @@ grid-template-columns:1fr;
 
 <body>
 
-<div class="sidebar">
+<aside class="sidebar">
+<div>
+<div class="brand-box">
 <img src="assets/logo-icon.png" alt="Arena Manager">
-<ul>
-<li>🎯 Soirée Bar (Live)</li>
-<li>🏆 Compétitions</li>
-<li>👥 Joueurs</li>
-<li>📊 Classement Live</li>
+<div>
+<div class="brand-title">Arena Manager</div>
+<div class="brand-sub">by GSERV</div>
+</div>
+</div>
+
+<ul class="nav-list">
+<li class="nav-item active" data-target="sec-setup">🎯 Compétition</li>
+<li class="nav-item" data-target="sec-setup">👥 Joueurs &amp; Invités</li>
+<li class="nav-item" data-target="sec-matches">⚡ Matchs &amp; Scores</li>
+<li class="nav-item" data-target="sec-standings">🏆 Classement</li>
 </ul>
 </div>
 
-<div class="main">
+<div class="sidebar-footer">
+Plateforme gestion compétitions
+</div>
+</aside>
 
-<div class="header">
+<main class="main">
+
+<header class="topbar">
 <div>
-<div class="title">Arena Manager — Soirée Bar</div>
-<div class="subtitle">Gestion tournoi en temps réel (joueurs licenciés et non licenciés)</div>
+<h1 class="page-title">Pilotage Compétition</h1>
+<p class="page-sub">Inscription des joueurs, suivi des matchs et classement en direct</p>
 </div>
 
-<div class="session-box">
-<span id="session-badge" class="session-badge">Vérification...</span>
-<button type="button" id="tv-mode-btn" class="btn-tv">⛶ Mode Affichage</button>
-<button type="button" id="logout-btn" class="logout-btn">Déconnexion</button>
+<div class="header-actions">
+<span id="session-badge" class="user-pill">Vérification...</span>
+<button type="button" id="refresh-btn" class="btn btn-ghost">↻ Actualiser</button>
+<button type="button" id="tv-btn" class="btn btn-navy">⛶ Plein écran</button>
+<button type="button" id="logout-btn" class="btn btn-danger">Déconnexion</button>
+</div>
+</header>
+
+<div id="alert-banner" class="alert-banner"></div>
+
+<section class="summary-grid">
+<div class="summary-card accent">
+<div class="summary-label">Joueurs inscrits</div>
+<div class="summary-value" id="kpi-players">0</div>
+</div>
+<div class="summary-card">
+<div class="summary-label">Matchs terminés</div>
+<div class="summary-value" id="kpi-matches">0 / 0</div>
+</div>
+<div class="summary-card">
+<div class="summary-label">Leader provisoire</div>
+<div class="summary-value" id="kpi-leader">—</div>
+</div>
+<div class="summary-card">
+<div class="summary-label">État</div>
+<div class="summary-value" id="kpi-status">Prêt</div>
+</div>
+</section>
+
+<section id="sec-setup" class="card">
+<div class="card-header">
+<div>
+<h2 class="card-title">Compétition &amp; Inscriptions</h2>
+<p class="card-sub">Sélectionnez une épreuve, ajoutez un joueur non licencié ou inscrivez un joueur existant</p>
 </div>
 </div>
 
-<div id="error-notice" class="error-notice"></div>
+<div class="grid-2">
 
-<div class="kpi-bar">
-<div class="kpi">
-<div class="kpi-val" id="kpi-players">0</div>
-<div class="kpi-lbl">Joueurs inscrits</div>
-</div>
-<div class="kpi">
-<div class="kpi-val" id="kpi-matches-done">0 / 0</div>
-<div class="kpi-lbl">Matchs joués</div>
-</div>
-<div class="kpi">
-<div class="kpi-val" id="kpi-leader">—</div>
-<div class="kpi-lbl">Leader provisoire</div>
-</div>
-<div class="kpi">
-<div class="kpi-val" id="kpi-status">Prêt</div>
-<div class="kpi-lbl">État du tournoi</div>
-</div>
-</div>
+<div class="sub-panel">
+<div class="sub-title">Épreuve &amp; Ajout manuel joueur</div>
 
-<div class="panel">
-<div class="panel-head">
-<h2>1. Tournoi &amp; Inscription Express (Sur place / Non licenciés)</h2>
-<button type="button" id="refresh-all-btn" class="btn-dark">↻ Actualiser</button>
-</div>
-
-<div class="two-cols">
-
-<div class="box">
-<h3>Tournoi actif ou création rapide</h3>
-
-<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Sélectionner un tournoi</label>
-<select id="comp-select" class="sel">
-<option value="">Chargement...</option>
+<div class="field-group">
+<label class="field-label" for="comp-select">Compétition active</label>
+<select id="comp-select" class="select">
+<option value="">Chargement des compétitions...</option>
 </select>
-
-<div class="row-2">
-<input type="text" id="new-comp-name" class="inp" style="margin-bottom:0;" placeholder="Nom du tournoi (ex: Tournoi du Bar)">
-<input type="number" id="new-comp-boards" class="inp" style="margin-bottom:0;" placeholder="Nb cibles (ex: 4)" min="1" max="32" value="4">
 </div>
 
-<button type="button" id="create-comp-btn" class="btn-dark" style="width:100%;margin-top:10px;">
-+ Créer ce tournoi maintenant
+<div class="row-2 field-group">
+<input type="text" id="new-comp-name" class="input" placeholder="Nouvelle compétition (ex: Open 501)">
+<input type="number" id="new-comp-boards" class="input" placeholder="Nb cibles" min="1" max="32" value="4">
+</div>
+
+<button type="button" id="create-comp-btn" class="btn btn-outline-blue">
++ Créer cette compétition
 </button>
 
-<hr style="border:none;border-top:1px solid #E2E8F0;margin:16px 0;">
+<div class="divider"></div>
 
-<h3>Ajouter un joueur non licencié (10 secondes)</h3>
 <form id="guest-form">
-<div class="row-2">
-<input type="text" id="g-first" class="inp" style="margin-bottom:0;" placeholder="Prénom *" required>
-<input type="text" id="g-last" class="inp" style="margin-bottom:0;" placeholder="NOM *" required>
+<div class="row-2 field-group">
+<input type="text" id="g-first" class="input" placeholder="Prénom *" required>
+<input type="text" id="g-last" class="input" placeholder="NOM *" required>
 </div>
-<input type="text" id="g-nick" class="inp" style="margin-top:10px;" placeholder="Surnom / Bar / Club (facultatif)">
-<button type="submit" id="add-guest-btn" class="btn-blue">
-+ Ajouter joueur invité &amp; inscrire
+<div class="field-group">
+<input type="text" id="g-nick" class="input" placeholder="Surnom ou club / structure (facultatif)">
+</div>
+<button type="submit" id="add-guest-btn" class="btn btn-blue">
++ Ajouter joueur non licencié &amp; inscrire
 </button>
 </form>
 
-<div id="msg-box" class="msg-box"></div>
+<div id="toast" class="toast"></div>
 </div>
 
-<div class="box">
-<h3>Joueurs inscrits (<span id="reg-count">0</span>) &amp; Action rapide</h3>
+<div class="sub-panel">
+<div class="sub-title">Joueurs inscrits (<span id="reg-count">0</span>)</div>
 
-<div style="display:flex;gap:8px;margin-bottom:10px;">
-<select id="existing-player-select" class="sel" style="margin-bottom:0;">
-<option value="">— Inscrire un joueur déjà en base —</option>
+<div class="row-2 field-group" style="grid-template-columns:1fr auto;">
+<select id="existing-player-select" class="select">
+<option value="">— Joueur déjà en base —</option>
 </select>
-<button type="button" id="add-existing-btn" class="btn-dark">Inscrire</button>
+<button type="button" id="add-existing-btn" class="btn btn-navy">Inscrire</button>
 </div>
 
-<button type="button" id="generate-matches-btn" class="btn-blue" style="margin-bottom:12px;">
-⚡ Générer les matchs (Poules / Rencontres)
+<button type="button" id="gen-matches-btn" class="btn btn-blue">
+⚡ Générer les matchs
 </button>
 
-<div id="registered-list" class="scroll-list">
-<p class="subtitle">Aucun joueur inscrit.</p>
+<div id="roster-list" class="roster-box">
+<p class="empty-state">Aucun joueur inscrit sur cette compétition.</p>
 </div>
 </div>
 
 </div>
+</section>
+
+<div class="grid-2">
+
+<section id="sec-matches" class="card">
+<div class="card-header">
+<div>
+<h2 class="card-title">Matchs &amp; Saisie des scores</h2>
+<p class="card-sub">Enregistrez les manches jouées</p>
 </div>
-
-<div class="two-cols">
-
-<div class="panel">
-<div class="panel-head">
-<h2>2. Saisie des scores en direct</h2>
 </div>
 <div id="matches-list">
-<p class="subtitle">Générez ou chargez les matchs du tournoi pour saisir les scores.</p>
+<p class="empty-state">Générez les matchs pour saisir les scores.</p>
 </div>
-</div>
+</section>
 
-<div class="panel">
-<div class="panel-head">
-<h2>3. Classement instantané</h2>
+<section id="sec-standings" class="card">
+<div class="card-header">
+<div>
+<h2 class="card-title">Classement</h2>
+<p class="card-sub">Calcul automatique selon les résultats validés</p>
 </div>
-<table class="standings">
+</div>
+<div class="table-wrap">
+<table class="table">
 <thead>
 <tr>
 <th>#</th>
@@ -525,14 +759,15 @@ grid-template-columns:1fr;
 </tr>
 </thead>
 <tbody id="standings-body">
-<tr><td colspan="5" class="subtitle">En attente de résultats...</td></tr>
+<tr><td colspan="5" class="empty-state">En attente de joueurs et matchs</td></tr>
 </tbody>
 </table>
 </div>
+</section>
 
 </div>
 
-</div>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="module">
@@ -541,10 +776,10 @@ grid-template-columns:1fr;
 
   const sessionBadge = document.getElementById("session-badge");
   const logoutBtn = document.getElementById("logout-btn");
-  const tvBtn = document.getElementById("tv-mode-btn");
-  const refreshBtn = document.getElementById("refresh-all-btn");
-  const errorNotice = document.getElementById("error-notice");
-  const msgBox = document.getElementById("msg-box");
+  const tvBtn = document.getElementById("tv-btn");
+  const refreshBtn = document.getElementById("refresh-btn");
+  const alertBanner = document.getElementById("alert-banner");
+  const toast = document.getElementById("toast");
 
   const compSelect = document.getElementById("comp-select");
   const newCompName = document.getElementById("new-comp-name");
@@ -554,27 +789,37 @@ grid-template-columns:1fr;
   const guestForm = document.getElementById("guest-form");
   const existingSelect = document.getElementById("existing-player-select");
   const addExistingBtn = document.getElementById("add-existing-btn");
-  const genMatchesBtn = document.getElementById("generate-matches-btn");
+  const genMatchesBtn = document.getElementById("gen-matches-btn");
 
-  const regListEl = document.getElementById("registered-list");
+  const rosterListEl = document.getElementById("roster-list");
   const regCountEl = document.getElementById("reg-count");
   const matchesListEl = document.getElementById("matches-list");
   const standingsBodyEl = document.getElementById("standings-body");
 
   let sb = null;
   let loginUrl = "index.html";
-  let currentPlayersMap = {};
-  let currentRegistrations = [];
-  let currentMatches = [];
+  let playersMap = {};
+  let registrations = [];
+  let matches = [];
 
-  function showMsg(text, isError = false) {
-    msgBox.textContent = text;
-    msgBox.className = "msg-box " + (isError ? "err" : "ok");
+  document.querySelectorAll(".nav-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+      item.classList.add("active");
+      const targetId = item.getAttribute("data-target");
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  function showToast(message, isError = false) {
+    toast.textContent = message;
+    toast.className = "toast " + (isError ? "err" : "ok");
   }
 
-  function showAuthWarning(message) {
-    errorNotice.innerHTML = `${message} <a href="${loginUrl}">Connexion</a> ou <a href="dashboard.html?demo=1">Aperçu démo</a>.`;
-    errorNotice.style.display = "block";
+  function showBanner(message) {
+    alertBanner.innerHTML = `${message} <a href="${loginUrl}">Se connecter</a> ou <a href="dashboard.html?demo=1">Aperçu démo</a>.`;
+    alertBanner.style.display = "block";
   }
 
   async function initClient() {
@@ -615,7 +860,7 @@ grid-template-columns:1fr;
     window.location.href = loginUrl;
   });
 
-  async function loadAllPlayersDropdown() {
+  async function loadPlayersCatalog() {
     if (!sb) return;
     const { data, error } = await sb
       .from("players")
@@ -624,16 +869,16 @@ grid-template-columns:1fr;
 
     if (error || !data) return;
 
-    currentPlayersMap = {};
+    playersMap = {};
     data.forEach((p) => {
-      currentPlayersMap[p.id] = p;
+      playersMap[p.id] = p;
     });
 
     existingSelect.innerHTML =
-      `<option value="">— Inscrire un joueur déjà en base (${data.length}) —</option>` +
+      `<option value="">— Joueur déjà en base (${data.length}) —</option>` +
       data.map((p) => {
-        const label = `${p.first_name || ""} ${p.last_name || ""}`.trim() + (p.arena_id ? ` [${p.arena_id}]` : "");
-        return `<option value="${p.id}">${label}</option>`;
+        const full = `${p.first_name || ""} ${p.last_name || ""}`.trim();
+        return `<option value="${p.id}">${full}${p.arena_id ? " • " + p.arena_id : ""}</option>`;
       }).join("");
   }
 
@@ -645,85 +890,82 @@ grid-template-columns:1fr;
       .order("created_at", { ascending: false });
 
     if (error) {
-      showMsg("Erreur lecture compétitions : " + error.message, true);
+      compSelect.innerHTML = `<option value="">Erreur de chargement</option>`;
+      showToast("Erreur compétitions : " + error.message, true);
       return;
     }
 
     if (!data || data.length === 0) {
-      compSelect.innerHTML = `<option value="">Aucun tournoi — créez-en un ci-dessous</option>`;
-      currentRegistrations = [];
-      currentMatches = [];
-      renderRegistrations();
+      compSelect.innerHTML = `<option value="">Aucune compétition — créez-en une ci-dessous</option>`;
+      registrations = [];
+      matches = [];
+      renderRoster();
       renderMatchesAndStandings();
       return;
     }
 
     compSelect.innerHTML = data.map((c) => {
-      const d = c.competition_date ? ` (${c.competition_date})` : "";
-      return `<option value="${c.id}">${c.name}${d}</option>`;
+      const dateTxt = c.competition_date ? ` (${c.competition_date})` : "";
+      return `<option value="${c.id}">${c.name}${dateTxt}</option>`;
     }).join("");
 
     if (selectedId) compSelect.value = selectedId;
-    await loadCompetitionDetails(compSelect.value);
+    await loadTournamentData(compSelect.value);
   }
 
-  async function loadCompetitionDetails(compId) {
+  async function loadTournamentData(compId) {
     if (!sb || !compId) return;
 
-    const { data: regs, error: regErr } = await sb
+    const { data: regs, error: rErr } = await sb
       .from("registrations")
       .select("id, player_id, status, players(id, first_name, last_name, arena_id)")
       .eq("competition_id", compId)
       .order("created_at", { ascending: true });
 
-    if (regErr) {
-      showMsg("Erreur chargement inscrits : " + regErr.message, true);
+    if (rErr) {
+      showToast("Erreur inscrits : " + rErr.message, true);
       return;
     }
 
-    currentRegistrations = regs || [];
-    currentRegistrations.forEach((r) => {
-      if (r.players) currentPlayersMap[r.player_id] = r.players;
+    registrations = regs || [];
+    registrations.forEach((r) => {
+      if (r.players) playersMap[r.player_id] = r.players;
     });
 
-    const { data: matchesData, error: mErr } = await sb
+    const { data: mData } = await sb
       .from("matches")
       .select("*")
       .eq("competition_id", compId);
 
-    if (!mErr && matchesData) {
-      currentMatches = matchesData;
-    } else {
-      currentMatches = [];
-    }
+    matches = mData || [];
 
-    renderRegistrations();
+    renderRoster();
     renderMatchesAndStandings();
   }
 
-  function renderRegistrations() {
-    regCountEl.textContent = currentRegistrations.length;
-    document.getElementById("kpi-players").textContent = currentRegistrations.length;
+  function renderRoster() {
+    regCountEl.textContent = registrations.length;
+    document.getElementById("kpi-players").textContent = registrations.length;
 
-    if (currentRegistrations.length === 0) {
-      regListEl.innerHTML = `<p class="subtitle">Aucun joueur inscrit sur ce tournoi.</p>`;
+    if (registrations.length === 0) {
+      rosterListEl.innerHTML = `<p class="empty-state">Aucun joueur inscrit sur cette compétition.</p>`;
       return;
     }
 
-    regListEl.innerHTML = currentRegistrations.map((r, idx) => {
-      const p = r.players || currentPlayersMap[r.player_id] || {};
+    rosterListEl.innerHTML = registrations.map((r, i) => {
+      const p = r.players || playersMap[r.player_id] || {};
       const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
       const code = p.arena_id || "INVITÉ";
       return `
-        <div class="list-row">
-          <span><strong>${idx + 1}. ${name}</strong></span>
-          <span class="tag">${code}</span>
+        <div class="roster-item">
+          <span><strong>${i + 1}.</strong> ${name}</span>
+          <span class="badge-guest">${code}</span>
         </div>
       `;
     }).join("");
   }
 
-  function getMatchPlayers(m) {
+  function parseMatch(m) {
     const p1Id = m.player1_id || m.home_player_id || m.player_a_id || null;
     const p2Id = m.player2_id || m.away_player_id || m.player_b_id || null;
     const s1 = Number(m.score1 ?? m.home_score ?? m.player1_score ?? 0);
@@ -731,132 +973,117 @@ grid-template-columns:1fr;
     return { p1Id, p2Id, s1, s2 };
   }
 
-  function formatPlayerName(id) {
-    const p = currentPlayersMap[id];
+  function playerLabel(id) {
+    const p = playersMap[id];
     if (!p) return "Joueur";
     return `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
   }
 
   function renderMatchesAndStandings() {
-    const stats = {};
-    currentRegistrations.forEach((r) => {
-      stats[r.player_id] = {
+    const tableMap = {};
+    registrations.forEach((r) => {
+      tableMap[r.player_id] = {
         id: r.player_id,
-        name: formatPlayerName(r.player_id),
+        name: playerLabel(r.player_id),
         played: 0,
         wins: 0,
         points: 0
       };
     });
 
-    let doneCount = 0;
+    let completed = 0;
 
-    if (!currentMatches || currentMatches.length === 0) {
-      matchesListEl.innerHTML = `<p class="subtitle">Aucun match généré pour ce tournoi. Cliquez sur "Générer les matchs" dès qu'il y a au moins 2 joueurs.</p>`;
-      document.getElementById("kpi-matches-done").textContent = "0 / 0";
+    if (!matches.length) {
+      matchesListEl.innerHTML = `<p class="empty-state">Aucun match généré. Inscrivez au moins 2 joueurs puis cliquez sur « Générer les matchs ».</p>`;
+      document.getElementById("kpi-matches").textContent = "0 / 0";
       document.getElementById("kpi-leader").textContent = "—";
-      standingsBodyEl.innerHTML = Object.values(stats).map((st, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${st.name}</strong></td>
-          <td>0</td>
-          <td>0</td>
-          <td>0</td>
-        </tr>
-      `).join("") || `<tr><td colspan="5" class="subtitle">Aucun joueur</td></tr>`;
+      const rows = Object.values(tableMap);
+      standingsBodyEl.innerHTML = rows.length
+        ? rows.map((st, idx) => `<tr><td>${idx + 1}</td><td>${st.name}</td><td>0</td><td>0</td><td>0</td></tr>`).join("")
+        : `<tr><td colspan="5" class="empty-state">En attente de joueurs</td></tr>`;
       return;
     }
 
-    matchesListEl.innerHTML = currentMatches.map((m, index) => {
-      const { p1Id, p2Id, s1, s2 } = getMatchPlayers(m);
-      const hasResult = (s1 > 0 || s2 > 0) || m.status === "completed" || m.status === "finished";
-      if (hasResult) doneCount++;
+    matchesListEl.innerHTML = matches.map((m, idx) => {
+      const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+      const isDone = (s1 > 0 || s2 > 0) || m.status === "completed" || m.status === "finished";
+      if (isDone) completed++;
 
-      if (stats[p1Id] && stats[p2Id] && hasResult) {
-        stats[p1Id].played++;
-        stats[p2Id].played++;
+      if (tableMap[p1Id] && tableMap[p2Id] && isDone) {
+        tableMap[p1Id].played++;
+        tableMap[p2Id].played++;
         if (s1 > s2) {
-          stats[p1Id].wins++;
-          stats[p1Id].points += 3;
+          tableMap[p1Id].wins++;
+          tableMap[p1Id].points += 3;
         } else if (s2 > s1) {
-          stats[p2Id].wins++;
-          stats[p2Id].points += 3;
+          tableMap[p2Id].wins++;
+          tableMap[p2Id].points += 3;
         } else {
-          stats[p1Id].points += 1;
-          stats[p2Id].points += 1;
+          tableMap[p1Id].points += 1;
+          tableMap[p2Id].points += 1;
         }
       }
 
       return `
-        <div class="match-card" data-match-id="${m.id}">
+        <div class="match-item" data-id="${m.id}">
           <div>
-            <div style="font-size:12px;color:#64748B;font-weight:700;">MATCH #${index + 1}</div>
-            <div style="font-weight:700;margin-top:2px;">
-              ${formatPlayerName(p1Id)} <span style="color:#64748B;">vs</span> ${formatPlayerName(p2Id)}
-            </div>
+            <div class="match-meta">Match ${idx + 1}</div>
+            <div class="match-vs">${playerLabel(p1Id)} <span style="color:#64748B;font-weight:500;">vs</span> ${playerLabel(p2Id)}</div>
           </div>
-          <div class="score-inputs">
-            <input type="number" min="0" max="99" class="score-num s1-input" value="${s1}">
-            <span>-</span>
-            <input type="number" min="0" max="99" class="score-num s2-input" value="${s2}">
-            <button type="button" class="btn-green save-score-btn" data-id="${m.id}">Valider</button>
+          <div class="score-group">
+            <input type="number" min="0" max="99" class="score-input s1" value="${s1}">
+            <span style="color:#64748B;font-weight:700;">:</span>
+            <input type="number" min="0" max="99" class="score-input s2" value="${s2}">
+            <button type="button" class="btn btn-save save-score" data-id="${m.id}">OK</button>
           </div>
         </div>
       `;
     }).join("");
 
-    document.querySelectorAll(".save-score-btn").forEach((btn) => {
+    document.querySelectorAll(".save-score").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const matchId = btn.getAttribute("data-id");
-        const card = btn.closest(".match-card");
-        const val1 = Number(card.querySelector(".s1-input").value || 0);
-        const val2 = Number(card.querySelector(".s2-input").value || 0);
+        const row = btn.closest(".match-item");
+        const v1 = Number(row.querySelector(".s1").value || 0);
+        const v2 = Number(row.querySelector(".s2").value || 0);
 
         btn.disabled = true;
         try {
-          const { error } = await sb
+          let { error } = await sb
             .from("matches")
-            .update({
-              player1_score: val1,
-              player2_score: val2,
-              status: "completed"
-            })
+            .update({ player1_score: v1, player2_score: v2, status: "completed" })
             .eq("id", matchId);
 
           if (error) {
-            const { error: err2 } = await sb
+            const res2 = await sb
               .from("matches")
-              .update({
-                score1: val1,
-                score2: val2,
-                status: "completed"
-              })
+              .update({ score1: v1, score2: v2, status: "completed" })
               .eq("id", matchId);
-            if (err2) throw err2;
+            if (res2.error) throw res2.error;
           }
 
-          showMsg("Score enregistré !");
-          await loadCompetitionDetails(compSelect.value);
+          showToast("Score enregistré.");
+          await loadTournamentData(compSelect.value);
         } catch (err) {
-          showMsg("Erreur score : " + (err.message || err), true);
+          showToast("Erreur score : " + (err.message || err), true);
         } finally {
           btn.disabled = false;
         }
       });
     });
 
-    document.getElementById("kpi-matches-done").textContent = `${doneCount} / ${currentMatches.length}`;
+    document.getElementById("kpi-matches").textContent = `${completed} / ${matches.length}`;
 
-    const sorted = Object.values(stats).sort((a, b) => b.points - a.points || b.wins - a.wins);
-    document.getElementById("kpi-leader").textContent = sorted[0] ? sorted[0].name : "—";
+    const ranked = Object.values(tableMap).sort((a, b) => b.points - a.points || b.wins - a.wins);
+    document.getElementById("kpi-leader").textContent = ranked[0] ? ranked[0].name : "—";
 
-    standingsBodyEl.innerHTML = sorted.map((st, idx) => `
+    standingsBodyEl.innerHTML = ranked.map((st, idx) => `
       <tr>
-        <td><strong>#${idx + 1}</strong></td>
-        <td><strong>${st.name}</strong></td>
+        <td>${idx + 1}</td>
+        <td>${st.name}</td>
         <td>${st.played}</td>
         <td>${st.wins}</td>
-        <td><strong>${st.points}</strong></td>
+        <td>${st.points}</td>
       </tr>
     `).join("");
   }
@@ -864,7 +1091,7 @@ grid-template-columns:1fr;
   createCompBtn.addEventListener("click", async () => {
     const name = newCompName.value.trim();
     if (!name) {
-      showMsg("Indiquez un nom de tournoi.", true);
+      showToast("Saisissez un nom de compétition.", true);
       return;
     }
 
@@ -887,10 +1114,10 @@ grid-template-columns:1fr;
       if (error) throw error;
 
       newCompName.value = "";
-      showMsg(`Tournoi "${name}" prêt !`);
+      showToast(`Compétition « ${name} » créée.`);
       await loadCompetitions(data.id);
     } catch (err) {
-      showMsg("Erreur création tournoi : " + (err.message || err), true);
+      showToast("Erreur création compétition : " + (err.message || err), true);
     } finally {
       createCompBtn.disabled = false;
     }
@@ -900,33 +1127,32 @@ grid-template-columns:1fr;
     e.preventDefault();
     const compId = compSelect.value;
     if (!compId) {
-      showMsg("Sélectionnez ou créez d'abord un tournoi.", true);
+      showToast("Sélectionnez ou créez d'abord une compétition.", true);
       return;
     }
 
     const first = document.getElementById("g-first").value.trim();
     const last = document.getElementById("g-last").value.trim().toUpperCase();
     const nick = document.getElementById("g-nick").value.trim();
-
     if (!first || !last) return;
 
     const btn = document.getElementById("add-guest-btn");
     btn.disabled = true;
 
     try {
-      const guestCode = "INV-" + Math.floor(100000 + Math.random() * 900000);
-      const displayFirst = nick ? `${first} "${nick}"` : first;
+      const code = "INV-" + Math.floor(100000 + Math.random() * 900000);
+      const fullFirst = nick ? `${first} (${nick})` : first;
 
       const { data: player, error: pErr } = await sb
         .from("players")
         .insert([{
-          arena_id: guestCode,
-          first_name: displayFirst,
+          arena_id: code,
+          first_name: fullFirst,
           last_name: last,
           active: true,
           ranking_points: 0
         }])
-        .select("id, first_name, last_name, arena_id")
+        .select("id")
         .single();
 
       if (pErr) throw pErr;
@@ -942,11 +1168,11 @@ grid-template-columns:1fr;
       if (rErr) throw rErr;
 
       guestForm.reset();
-      showMsg(`${displayFirst} ${last} (${guestCode}) inscrit au tournoi !`);
-      await loadAllPlayersDropdown();
-      await loadCompetitionDetails(compId);
+      showToast(`${fullFirst} ${last} (${code}) inscrit.`);
+      await loadPlayersCatalog();
+      await loadTournamentData(compId);
     } catch (err) {
-      showMsg("Erreur ajout invité : " + (err.message || err), true);
+      showToast("Erreur ajout joueur : " + (err.message || err), true);
     } finally {
       btn.disabled = false;
     }
@@ -956,13 +1182,11 @@ grid-template-columns:1fr;
     const compId = compSelect.value;
     const playerId = existingSelect.value;
     if (!compId || !playerId) {
-      showMsg("Choisissez un tournoi et un joueur.", true);
+      showToast("Choisissez une compétition et un joueur.", true);
       return;
     }
-
-    const alreadyIn = currentRegistrations.some((r) => r.player_id === playerId);
-    if (alreadyIn) {
-      showMsg("Ce joueur est déjà inscrit à ce tournoi.", true);
+    if (registrations.some((r) => r.player_id === playerId)) {
+      showToast("Joueur déjà inscrit sur cette compétition.", true);
       return;
     }
 
@@ -970,17 +1194,13 @@ grid-template-columns:1fr;
     try {
       const { error } = await sb
         .from("registrations")
-        .insert([{
-          competition_id: compId,
-          player_id: playerId,
-          status: "confirmed"
-        }]);
+        .insert([{ competition_id: compId, player_id: playerId, status: "confirmed" }]);
       if (error) throw error;
 
-      showMsg("Joueur inscrit au tournoi !");
-      await loadCompetitionDetails(compId);
+      showToast("Joueur inscrit.");
+      await loadTournamentData(compId);
     } catch (err) {
-      showMsg("Erreur inscription : " + (err.message || err), true);
+      showToast("Erreur inscription : " + (err.message || err), true);
     } finally {
       addExistingBtn.disabled = false;
     }
@@ -989,18 +1209,18 @@ grid-template-columns:1fr;
   genMatchesBtn.addEventListener("click", async () => {
     const compId = compSelect.value;
     if (!compId) return;
-    if (currentRegistrations.length < 2) {
-      showMsg("Il faut au moins 2 joueurs inscrits pour générer des matchs.", true);
+    if (registrations.length < 2) {
+      showToast("Inscrivez au moins 2 joueurs avant de générer les matchs.", true);
       return;
     }
 
     genMatchesBtn.disabled = true;
     try {
-      const ids = currentRegistrations.map((r) => r.player_id);
-      const pairs = [];
+      const ids = registrations.map((r) => r.player_id);
+      const rows = [];
       for (let i = 0; i < ids.length; i++) {
         for (let j = i + 1; j < ids.length; j++) {
-          pairs.push({
+          rows.push({
             competition_id: compId,
             player1_id: ids[i],
             player2_id: ids[j],
@@ -1011,23 +1231,23 @@ grid-template-columns:1fr;
         }
       }
 
-      const { error } = await sb.from("matches").insert(pairs);
+      const { error } = await sb.from("matches").insert(rows);
       if (error) throw error;
 
-      showMsg(`${pairs.length} match(s) généré(s) !`);
-      await loadCompetitionDetails(compId);
+      showToast(`${rows.length} match(s) généré(s).`);
+      await loadTournamentData(compId);
     } catch (err) {
-      showMsg("Erreur génération matchs : " + (err.message || err), true);
+      showToast("Erreur génération : " + (err.message || err), true);
     } finally {
       genMatchesBtn.disabled = false;
     }
   });
 
-  compSelect.addEventListener("change", () => loadCompetitionDetails(compSelect.value));
+  compSelect.addEventListener("change", () => loadTournamentData(compSelect.value));
   refreshBtn.addEventListener("click", async () => {
-    await loadAllPlayersDropdown();
+    await loadPlayersCatalog();
     await loadCompetitions(compSelect.value || null);
-    showMsg("Synchronisé avec Supabase.");
+    showToast("Données actualisées.");
   });
 
   (async () => {
@@ -1038,22 +1258,25 @@ grid-template-columns:1fr;
 
       if (session && session.user) {
         sessionBadge.textContent = session.user.email || "Connecté";
-        await loadAllPlayersDropdown();
+        await loadPlayersCatalog();
         await loadCompetitions();
         return;
       }
 
       if (isDemo) {
         sessionBadge.textContent = "Mode démo";
-        showAuthWarning("Connectez-vous pour enregistrer en direct pendant la soirée bar.");
+        compSelect.innerHTML = `<option value="">Aperçu démo (connexion requise pour enregistrer)</option>`;
+        showBanner("Aperçu démo actif : connectez-vous pour enregistrer en direct dans Supabase.");
         return;
       }
 
       sessionBadge.textContent = "Non connecté";
-      showAuthWarning("Session non active : connectez-vous pour gérer le tournoi.");
+      compSelect.innerHTML = `<option value="">Connexion requise</option>`;
+      showBanner("Session non active : connectez-vous pour gérer la compétition en direct.");
     } catch (err) {
       sessionBadge.textContent = "Erreur";
-      showAuthWarning("Erreur connexion Supabase : " + (err && err.message ? err.message : ""));
+      compSelect.innerHTML = `<option value="">Erreur connexion</option>`;
+      showBanner("Problème de connexion Supabase : " + (err && err.message ? err.message : ""));
     }
   })();
 </script>
