@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Arena Manager — Pilotage Compétition</title>
+<title>Arena Manager — Compétitions</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -21,22 +21,22 @@ font-family:'Inter',sans-serif;
 
 :root{
 --navy:#0F172A;
---navy-soft:#1E293B;
+--navy-2:#1E293B;
 --blue:#2563EB;
---blue-dark:#1D4ED8;
---blue-tint:#EFF6FF;
---bg:#F4F6F9;
---surface:#FFFFFF;
---border:#DCE3EC;
---text:#0F172A;
---muted:#64748B;
---green:#16A34A;
---red:#DC2626;
+--blue-hover:#1D4ED8;
+--blue-soft:#EFF6FF;
+--bg:#F8FAFC;
+--card:#FFFFFF;
+--line:#E2E8F0;
+--ink:#0F172A;
+--sub:#64748B;
+--ok:#16A34A;
+--err:#DC2626;
 }
 
 body{
 background:var(--bg);
-color:var(--text);
+color:var(--ink);
 line-height:1.45;
 }
 
@@ -45,15 +45,15 @@ line-height:1.45;
 position:fixed;
 left:0;
 top:0;
-width:248px;
+width:250px;
 height:100vh;
 background:var(--navy);
-padding:22px 18px;
-color:white;
-z-index:30;
+color:#fff;
+padding:24px 18px;
 display:flex;
 flex-direction:column;
 justify-content:space-between;
+z-index:20;
 transition:transform 0.2s ease;
 }
 
@@ -63,138 +63,126 @@ transform:translateX(-100%);
 
 body.tv-mode .main{
 margin-left:0;
-max-width:1380px;
+max-width:1360px;
 margin-inline:auto;
 }
 
-.brand-box{
+.brand{
 display:flex;
 align-items:center;
-gap:11px;
-padding-bottom:18px;
-margin-bottom:16px;
+gap:12px;
+padding-bottom:20px;
+margin-bottom:18px;
 border-bottom:1px solid rgba(255,255,255,0.1);
 }
 
-.brand-box img{
-width:38px;
-height:38px;
+.brand img{
+width:40px;
+height:40px;
 object-fit:contain;
-border-radius:8px;
-background:rgba(255,255,255,0.06);
+border-radius:10px;
+background:rgba(255,255,255,0.08);
 padding:4px;
 }
 
-.brand-title{
+.brand-name{
 font-size:15px;
 font-weight:800;
-letter-spacing:-0.01em;
 }
 
-.brand-sub{
+.brand-tag{
 font-size:11px;
 color:#94A3B8;
 }
 
-.nav-list{
+.menu{
 list-style:none;
 display:flex;
 flex-direction:column;
-gap:4px;
+gap:6px;
 }
 
-.nav-item{
-display:flex;
-align-items:center;
-gap:10px;
-padding:10px 13px;
-border-radius:8px;
-font-size:13.5px;
+.menu li{
+padding:11px 14px;
+border-radius:10px;
+font-size:14px;
 font-weight:500;
 color:#CBD5E1;
 cursor:pointer;
 transition:background 0.15s ease, color 0.15s ease;
 }
 
-.nav-item:hover{
-background:rgba(255,255,255,0.07);
-color:white;
+.menu li:hover{
+background:rgba(255,255,255,0.08);
+color:#fff;
 }
 
-.nav-item.active{
+.menu li.active{
 background:var(--blue);
-color:white;
+color:#fff;
 font-weight:600;
 }
 
-.sidebar-footer{
-font-size:11.5px;
+.sidebar-note{
+font-size:12px;
 color:#64748B;
-padding-top:12px;
-border-top:1px solid rgba(255,255,255,0.08);
 }
 
 /* MAIN */
 .main{
-margin-left:248px;
-padding:24px 30px 44px;
+margin-left:250px;
+padding:28px 34px 48px;
 transition:margin-left 0.2s ease;
 }
 
-.topbar{
+.top{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:16px;
 flex-wrap:wrap;
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:12px;
-padding:16px 20px;
-margin-bottom:18px;
+margin-bottom:22px;
 }
 
-.page-title{
-font-size:22px;
+.top h1{
+font-size:26px;
 font-weight:800;
 letter-spacing:-0.02em;
-color:var(--text);
 }
 
-.page-sub{
-font-size:13px;
-color:var(--muted);
+.top p{
+font-size:13.5px;
+color:var(--sub);
 margin-top:2px;
 }
 
-.header-actions{
+.actions{
 display:flex;
 align-items:center;
-gap:8px;
+gap:10px;
 flex-wrap:wrap;
 }
 
-.user-pill{
-background:var(--bg);
-border:1px solid var(--border);
-color:var(--text);
-padding:7px 12px;
-border-radius:8px;
-font-size:12.5px;
+.pill{
+background:var(--card);
+border:1px solid var(--line);
+padding:8px 14px;
+border-radius:999px;
+font-size:13px;
 font-weight:600;
 }
 
 .btn{
 border:none;
-border-radius:8px;
-font-size:12.5px;
+border-radius:10px;
+font-size:13px;
 font-weight:700;
 cursor:pointer;
 display:inline-flex;
 align-items:center;
 justify-content:center;
 gap:6px;
-transition:background 0.15s ease, opacity 0.15s ease;
+transition:all 0.15s ease;
 }
 
 .btn:disabled{
@@ -202,190 +190,163 @@ opacity:0.55;
 cursor:not-allowed;
 }
 
-.btn-ghost{
-background:var(--surface);
-color:var(--text);
-border:1px solid var(--border);
-padding:8px 12px;
+.btn-white{
+background:var(--card);
+color:var(--ink);
+border:1px solid var(--line);
+padding:9px 13px;
 }
 
-.btn-ghost:hover{
-background:#F8FAFC;
+.btn-white:hover{
+background:#F1F5F9;
 }
 
-.btn-navy{
-background:var(--navy-soft);
-color:white;
-padding:8px 13px;
+.btn-dark{
+background:var(--navy-2);
+color:#fff;
+padding:9px 14px;
 }
 
-.btn-navy:hover{
+.btn-dark:hover{
 background:var(--navy);
 }
 
-.btn-blue{
+.btn-primary{
 background:var(--blue);
-color:white;
-padding:10px 15px;
-font-size:13.5px;
+color:#fff;
+padding:11px 16px;
+font-size:14px;
 width:100%;
 }
 
-.btn-blue:hover{
-background:var(--blue-dark);
+.btn-primary:hover{
+background:var(--blue-hover);
 }
 
-.btn-outline-blue{
-background:var(--blue-tint);
-color:var(--blue-dark);
+.btn-soft{
+background:var(--blue-soft);
+color:var(--blue-hover);
 border:1px solid #BFDBFE;
-padding:9px 13px;
+padding:10px 14px;
 width:100%;
 }
 
-.btn-outline-blue:hover{
+.btn-soft:hover{
 background:#DBEAFE;
 }
 
-.btn-danger{
+.btn-red{
 background:#FEF2F2;
-color:var(--red);
+color:var(--err);
 border:1px solid #FECACA;
-padding:8px 12px;
+padding:9px 13px;
 }
 
-.btn-danger:hover{
+.btn-red:hover{
 background:#FEE2E2;
 }
 
-.btn-save{
-background:var(--green);
-color:white;
-padding:7px 12px;
+.btn-ok{
+background:var(--ok);
+color:#fff;
+padding:8px 13px;
 font-size:12px;
 }
 
-.btn-save:hover{
-background:#15803D;
-}
-
-/* ALERT */
-.alert-banner{
+.banner{
 background:#FEF2F2;
 border:1px solid #FECACA;
 color:#991B1B;
-padding:12px 16px;
-border-radius:10px;
-font-size:13px;
-margin-bottom:18px;
+padding:13px 16px;
+border-radius:12px;
+font-size:13.5px;
+margin-bottom:20px;
 display:none;
 }
 
-.alert-banner a{
-color:var(--blue-dark);
+.banner a{
+color:var(--blue-hover);
 font-weight:700;
 text-decoration:underline;
 }
 
-/* SUMMARY STRIP */
-.summary-grid{
+/* STATS */
+.stats{
 display:grid;
 grid-template-columns:repeat(4,1fr);
-gap:14px;
-margin-bottom:18px;
+gap:16px;
+margin-bottom:22px;
 }
 
-.summary-card{
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:12px;
-padding:15px 18px;
+.stat{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px 20px;
+box-shadow:0 2px 8px rgba(15,23,42,0.03);
 }
 
-.summary-label{
-font-size:11.5px;
-font-weight:700;
-text-transform:uppercase;
-letter-spacing:0.04em;
-color:var(--muted);
+.stat-k{
+font-size:12px;
+font-weight:600;
+color:var(--sub);
 }
 
-.summary-value{
-font-size:24px;
+.stat-v{
+font-size:28px;
 font-weight:800;
-color:var(--text);
-margin-top:4px;
+margin-top:6px;
 white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
 }
 
-.summary-card.accent .summary-value{
+.stat.blue .stat-v{
 color:var(--blue);
 }
 
-/* SECTIONS & CARDS */
+/* CARDS */
 .card{
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:12px;
-padding:20px 22px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:16px;
+padding:24px;
+margin-bottom:20px;
+box-shadow:0 2px 8px rgba(15,23,42,0.03);
+}
+
+.card-head{
 margin-bottom:18px;
 }
 
-.card-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-padding-bottom:14px;
-margin-bottom:16px;
-border-bottom:1px solid var(--border);
-}
-
-.card-title{
-font-size:16px;
+.card-head h2{
+font-size:18px;
 font-weight:800;
-color:var(--text);
 }
 
-.card-sub{
-font-size:12.5px;
-color:var(--muted);
+.card-head p{
+font-size:13px;
+color:var(--sub);
 margin-top:2px;
 }
 
-.grid-2{
+.two{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:18px;
+gap:20px;
 }
 
-.sub-panel{
-background:#F8FAFC;
-border:1px solid var(--border);
-border-radius:10px;
-padding:16px;
+.box{
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:14px;
+padding:18px;
 }
 
-.sub-title{
-font-size:13.5px;
+.box h3{
+font-size:15px;
 font-weight:700;
-color:var(--text);
-margin-bottom:10px;
-}
-
-.field-group{
-margin-bottom:10px;
-}
-
-.field-label{
-display:block;
-font-size:12px;
-font-weight:600;
-color:var(--muted);
-margin-bottom:4px;
+margin-bottom:12px;
 }
 
 .row-2{
@@ -394,165 +355,157 @@ grid-template-columns:1fr 1fr;
 gap:10px;
 }
 
-.input, .select{
+.lbl{
+display:block;
+font-size:12px;
+font-weight:600;
+color:var(--sub);
+margin-bottom:4px;
+}
+
+.in, .sel{
 width:100%;
-padding:9px 12px;
-border-radius:8px;
+padding:10px 12px;
+border-radius:10px;
 border:1px solid #CBD5E1;
-background:var(--surface);
-color:var(--text);
-font-size:13.5px;
+background:#fff;
+color:var(--ink);
+font-size:14px;
+margin-bottom:10px;
 outline:none;
 }
 
-.input:focus, .select:focus{
+.in:focus, .sel:focus{
 border-color:var(--blue);
 box-shadow:0 0 0 3px rgba(37,99,235,0.12);
 }
 
-.divider{
+.sep{
 height:1px;
-background:var(--border);
-margin:15px 0;
+background:var(--line);
+margin:16px 0;
 }
 
-.toast{
-margin-top:11px;
-padding:9px 12px;
-border-radius:8px;
-font-size:12.5px;
-font-weight:500;
+.msg{
+margin-top:12px;
+padding:10px 12px;
+border-radius:10px;
+font-size:13px;
 display:none;
 word-break:break-word;
 }
 
-.toast.ok{
+.msg.ok{
 display:block;
-background:var(--blue-tint);
-color:var(--blue-dark);
+background:var(--blue-soft);
+color:var(--blue-hover);
 border:1px solid #BFDBFE;
 }
 
-.toast.err{
+.msg.err{
 display:block;
 background:#FEF2F2;
-color:var(--red);
+color:var(--err);
 border:1px solid #FECACA;
 }
 
-/* ROSTER LIST */
-.roster-box{
-max-height:230px;
+.list{
+max-height:240px;
 overflow-y:auto;
 margin-top:12px;
 display:flex;
 flex-direction:column;
-gap:7px;
+gap:8px;
 }
 
-.roster-item{
+.item{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:10px;
-background:var(--surface);
-border:1px solid var(--border);
-padding:8px 12px;
-border-radius:8px;
-font-size:13px;
+background:#fff;
+border:1px solid var(--line);
+padding:10px 12px;
+border-radius:10px;
+font-size:13.5px;
 }
 
-.badge-guest{
-background:var(--blue-tint);
-color:var(--blue-dark);
-padding:2px 8px;
+.tag{
+background:var(--blue-soft);
+color:var(--blue-hover);
+padding:3px 9px;
 border-radius:999px;
 font-size:11px;
 font-weight:700;
 white-space:nowrap;
 }
 
-/* MATCHES */
-.match-item{
+.match{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:12px;
 flex-wrap:wrap;
-background:#F8FAFC;
-border:1px solid var(--border);
-border-radius:10px;
-padding:11px 13px;
-margin-bottom:9px;
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:12px;
+padding:12px 14px;
+margin-bottom:10px;
 }
 
-.match-meta{
+.match-t{
 font-size:11px;
 font-weight:700;
-color:var(--muted);
+color:var(--sub);
 text-transform:uppercase;
 }
 
-.match-vs{
-font-size:13.5px;
+.match-p{
+font-size:14px;
 font-weight:700;
-color:var(--text);
 margin-top:2px;
 }
 
-.score-group{
+.scores{
 display:flex;
 align-items:center;
-gap:7px;
+gap:8px;
 }
 
-.score-input{
-width:52px;
-padding:6px;
-border-radius:7px;
+.sc{
+width:54px;
+padding:7px;
+border-radius:8px;
 border:1px solid #CBD5E1;
-background:var(--surface);
+background:#fff;
 text-align:center;
 font-weight:700;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
 font-size:13.5px;
 }
 
-/* TABLE */
-.table-wrap{
-overflow-x:auto;
-}
-
-table.table{
-width:100%;
-border-collapse:collapse;
-font-size:13px;
-}
-
-table.table th{
+th{
 text-align:left;
 font-size:11px;
 font-weight:700;
 text-transform:uppercase;
-letter-spacing:0.04em;
-color:var(--muted);
-padding:9px 10px;
-border-bottom:1px solid var(--border);
-background:#F8FAFC;
-}
-
-table.table td{
+color:var(--sub);
 padding:10px;
-border-bottom:1px solid #EEF2F6;
+border-bottom:1px solid var(--line);
 }
 
-table.table tr:first-child td{
-font-weight:700;
+td{
+padding:11px 10px;
+border-bottom:1px solid #F1F5F9;
 }
 
-.empty-state{
-font-size:13px;
-color:var(--muted);
-padding:6px 0;
+.muted{
+font-size:13.5px;
+color:var(--sub);
 }
 
 @media(max-width:1080px){
@@ -564,26 +517,26 @@ flex-direction:row;
 align-items:center;
 padding:14px 18px;
 }
-.brand-box{
+.brand{
 border-bottom:none;
 margin-bottom:0;
 padding-bottom:0;
 }
-.nav-list{
+.menu{
 flex-direction:row;
 flex-wrap:wrap;
 }
-.sidebar-footer{
+.sidebar-note{
 display:none;
 }
 .main{
 margin-left:0;
-padding:16px;
+padding:18px;
 }
-.summary-grid{
+.stats{
 grid-template-columns:repeat(2,1fr);
 }
-.grid-2, .row-2{
+.two, .row-2{
 grid-template-columns:1fr;
 }
 }
@@ -596,156 +549,137 @@ grid-template-columns:1fr;
 
 <aside class="sidebar">
 <div>
-<div class="brand-box">
+<div class="brand">
 <img src="assets/logo-icon.png" alt="Arena Manager">
 <div>
-<div class="brand-title">Arena Manager</div>
-<div class="brand-sub">by GSERV</div>
+<div class="brand-name">Arena Manager</div>
+<div class="brand-tag">by GSERV</div>
 </div>
 </div>
 
-<ul class="nav-list">
-<li class="nav-item active" data-target="sec-setup">🎯 Compétition</li>
-<li class="nav-item" data-target="sec-setup">👥 Joueurs &amp; Invités</li>
-<li class="nav-item" data-target="sec-matches">⚡ Matchs &amp; Scores</li>
-<li class="nav-item" data-target="sec-standings">🏆 Classement</li>
+<ul class="menu">
+<li class="active" data-go="sec-comp">🏆 Compétition</li>
+<li data-go="sec-comp">👥 Inscriptions</li>
+<li data-go="sec-matches">⚡ Matchs</li>
+<li data-go="sec-rank">📈 Classement</li>
 </ul>
 </div>
 
-<div class="sidebar-footer">
-Plateforme gestion compétitions
-</div>
+<div class="sidebar-note">Gestion compétitions</div>
 </aside>
 
 <main class="main">
 
-<header class="topbar">
+<header class="top">
 <div>
-<h1 class="page-title">Pilotage Compétition</h1>
-<p class="page-sub">Inscription des joueurs, suivi des matchs et classement en direct</p>
+<h1>Arena Manager</h1>
+<p>Gestion de compétition, inscriptions joueurs et suivi des résultats</p>
 </div>
 
-<div class="header-actions">
-<span id="session-badge" class="user-pill">Vérification...</span>
-<button type="button" id="refresh-btn" class="btn btn-ghost">↻ Actualiser</button>
-<button type="button" id="tv-btn" class="btn btn-navy">⛶ Plein écran</button>
-<button type="button" id="logout-btn" class="btn btn-danger">Déconnexion</button>
+<div class="actions">
+<span id="session-badge" class="pill">Vérification...</span>
+<button type="button" id="refresh-btn" class="btn btn-white">↻ Actualiser</button>
+<button type="button" id="tv-btn" class="btn btn-dark">⛶ Affichage</button>
+<button type="button" id="logout-btn" class="btn btn-red">Déconnexion</button>
 </div>
 </header>
 
-<div id="alert-banner" class="alert-banner"></div>
+<div id="banner" class="banner"></div>
 
-<section class="summary-grid">
-<div class="summary-card accent">
-<div class="summary-label">Joueurs inscrits</div>
-<div class="summary-value" id="kpi-players">0</div>
+<section class="stats">
+<div class="stat blue">
+<div class="stat-k">Joueurs inscrits</div>
+<div class="stat-v" id="k-players">0</div>
 </div>
-<div class="summary-card">
-<div class="summary-label">Matchs terminés</div>
-<div class="summary-value" id="kpi-matches">0 / 0</div>
+<div class="stat">
+<div class="stat-k">Matchs joués</div>
+<div class="stat-v" id="k-matches">0 / 0</div>
 </div>
-<div class="summary-card">
-<div class="summary-label">Leader provisoire</div>
-<div class="summary-value" id="kpi-leader">—</div>
+<div class="stat">
+<div class="stat-k">Leader</div>
+<div class="stat-v" id="k-leader">—</div>
 </div>
-<div class="summary-card">
-<div class="summary-label">État</div>
-<div class="summary-value" id="kpi-status">Prêt</div>
+<div class="stat">
+<div class="stat-k">Statut</div>
+<div class="stat-v" id="k-status">Prêt</div>
 </div>
 </section>
 
-<section id="sec-setup" class="card">
-<div class="card-header">
-<div>
-<h2 class="card-title">Compétition &amp; Inscriptions</h2>
-<p class="card-sub">Sélectionnez une épreuve, ajoutez un joueur non licencié ou inscrivez un joueur existant</p>
-</div>
+<section id="sec-comp" class="card">
+<div class="card-head">
+<h2>Compétition &amp; Inscriptions</h2>
+<p>Créez ou choisissez une compétition, puis ajoutez vos joueurs (licenciés ou non licenciés)</p>
 </div>
 
-<div class="grid-2">
+<div class="two">
 
-<div class="sub-panel">
-<div class="sub-title">Épreuve &amp; Ajout manuel joueur</div>
+<div class="box">
+<h3>Compétition &amp; Joueur non licencié</h3>
 
-<div class="field-group">
-<label class="field-label" for="comp-select">Compétition active</label>
-<select id="comp-select" class="select">
-<option value="">Chargement des compétitions...</option>
+<label class="lbl" for="comp-select">Compétition</label>
+<select id="comp-select" class="sel">
+<option value="">Chargement...</option>
 </select>
+
+<div class="row-2">
+<input type="text" id="new-comp-name" class="in" placeholder="Nom compétition (ex: Open 501)">
+<input type="number" id="new-comp-boards" class="in" placeholder="Cibles" min="1" max="32" value="4">
 </div>
 
-<div class="row-2 field-group">
-<input type="text" id="new-comp-name" class="input" placeholder="Nouvelle compétition (ex: Open 501)">
-<input type="number" id="new-comp-boards" class="input" placeholder="Nb cibles" min="1" max="32" value="4">
-</div>
+<button type="button" id="create-comp-btn" class="btn btn-soft">+ Créer la compétition</button>
 
-<button type="button" id="create-comp-btn" class="btn btn-outline-blue">
-+ Créer cette compétition
-</button>
-
-<div class="divider"></div>
+<div class="sep"></div>
 
 <form id="guest-form">
-<div class="row-2 field-group">
-<input type="text" id="g-first" class="input" placeholder="Prénom *" required>
-<input type="text" id="g-last" class="input" placeholder="NOM *" required>
+<div class="row-2">
+<input type="text" id="g-first" class="in" placeholder="Prénom *" required>
+<input type="text" id="g-last" class="in" placeholder="NOM *" required>
 </div>
-<div class="field-group">
-<input type="text" id="g-nick" class="input" placeholder="Surnom ou club / structure (facultatif)">
-</div>
-<button type="submit" id="add-guest-btn" class="btn btn-blue">
-+ Ajouter joueur non licencié &amp; inscrire
-</button>
+<input type="text" id="g-nick" class="in" placeholder="Pseudo / Club (facultatif)">
+<button type="submit" id="add-guest-btn" class="btn btn-primary">+ Ajouter joueur non licencié &amp; inscrire</button>
 </form>
 
-<div id="toast" class="toast"></div>
+<div id="msg" class="msg"></div>
 </div>
 
-<div class="sub-panel">
-<div class="sub-title">Joueurs inscrits (<span id="reg-count">0</span>)</div>
+<div class="box">
+<h3>Joueurs inscrits (<span id="reg-count">0</span>)</h3>
 
-<div class="row-2 field-group" style="grid-template-columns:1fr auto;">
-<select id="existing-player-select" class="select">
+<div class="row-2" style="grid-template-columns:1fr auto;">
+<select id="existing-select" class="sel" style="margin-bottom:0;">
 <option value="">— Joueur déjà en base —</option>
 </select>
-<button type="button" id="add-existing-btn" class="btn btn-navy">Inscrire</button>
+<button type="button" id="add-existing-btn" class="btn btn-dark" style="margin-bottom:10px;">Inscrire</button>
 </div>
 
-<button type="button" id="gen-matches-btn" class="btn btn-blue">
-⚡ Générer les matchs
-</button>
+<button type="button" id="gen-matches-btn" class="btn btn-primary">⚡ Générer les matchs</button>
 
-<div id="roster-list" class="roster-box">
-<p class="empty-state">Aucun joueur inscrit sur cette compétition.</p>
+<div id="roster" class="list">
+<p class="muted">Aucun joueur inscrit.</p>
 </div>
 </div>
 
 </div>
 </section>
 
-<div class="grid-2">
+<div class="two">
 
 <section id="sec-matches" class="card">
-<div class="card-header">
-<div>
-<h2 class="card-title">Matchs &amp; Saisie des scores</h2>
-<p class="card-sub">Enregistrez les manches jouées</p>
+<div class="card-head">
+<h2>Matchs &amp; Scores</h2>
+<p>Saisie des scores en direct</p>
 </div>
-</div>
-<div id="matches-list">
-<p class="empty-state">Générez les matchs pour saisir les scores.</p>
+<div id="matches">
+<p class="muted">Générez les matchs pour saisir les scores.</p>
 </div>
 </section>
 
-<section id="sec-standings" class="card">
-<div class="card-header">
-<div>
-<h2 class="card-title">Classement</h2>
-<p class="card-sub">Calcul automatique selon les résultats validés</p>
+<section id="sec-rank" class="card">
+<div class="card-head">
+<h2>Classement</h2>
+<p>Calculé automatiquement</p>
 </div>
-</div>
-<div class="table-wrap">
-<table class="table">
+<table>
 <thead>
 <tr>
 <th>#</th>
@@ -755,11 +689,10 @@ Plateforme gestion compétitions
 <th>Pts</th>
 </tr>
 </thead>
-<tbody id="standings-body">
-<tr><td colspan="5" class="empty-state">En attente de joueurs et matchs</td></tr>
+<tbody id="rank-body">
+<tr><td colspan="5" class="muted">En attente de résultats</td></tr>
 </tbody>
 </table>
-</div>
 </section>
 
 </div>
@@ -775,8 +708,8 @@ Plateforme gestion compétitions
   const logoutBtn = document.getElementById("logout-btn");
   const tvBtn = document.getElementById("tv-btn");
   const refreshBtn = document.getElementById("refresh-btn");
-  const alertBanner = document.getElementById("alert-banner");
-  const toast = document.getElementById("toast");
+  const banner = document.getElementById("banner");
+  const msg = document.getElementById("msg");
 
   const compSelect = document.getElementById("comp-select");
   const newCompName = document.getElementById("new-comp-name");
@@ -784,14 +717,14 @@ Plateforme gestion compétitions
   const createCompBtn = document.getElementById("create-comp-btn");
 
   const guestForm = document.getElementById("guest-form");
-  const existingSelect = document.getElementById("existing-player-select");
+  const existingSelect = document.getElementById("existing-select");
   const addExistingBtn = document.getElementById("add-existing-btn");
   const genMatchesBtn = document.getElementById("gen-matches-btn");
 
-  const rosterListEl = document.getElementById("roster-list");
+  const rosterEl = document.getElementById("roster");
   const regCountEl = document.getElementById("reg-count");
-  const matchesListEl = document.getElementById("matches-list");
-  const standingsBodyEl = document.getElementById("standings-body");
+  const matchesEl = document.getElementById("matches");
+  const rankBodyEl = document.getElementById("rank-body");
 
   let sb = null;
   let loginUrl = "index.html";
@@ -799,32 +732,28 @@ Plateforme gestion compétitions
   let registrations = [];
   let matches = [];
 
-  document.querySelectorAll(".nav-item").forEach((item) => {
-    item.addEventListener("click", () => {
-      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
-      item.classList.add("active");
-      const targetId = item.getAttribute("data-target");
-      const el = document.getElementById(targetId);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelectorAll(".menu li").forEach((li) => {
+    li.addEventListener("click", () => {
+      document.querySelectorAll(".menu li").forEach((x) => x.classList.remove("active"));
+      li.classList.add("active");
+      const target = document.getElementById(li.getAttribute("data-go"));
+      if (target) target.scrollIntoView({ behavior: "smooth" });
     });
   });
 
-  function showToast(message, isError = false) {
-    toast.textContent = message;
-    toast.className = "toast " + (isError ? "err" : "ok");
+  function showMsg(text, isError = false) {
+    msg.textContent = text;
+    msg.className = "msg " + (isError ? "err" : "ok");
   }
 
-  function showBanner(message) {
-    alertBanner.innerHTML = `${message} <a href="${loginUrl}">Se connecter</a> ou <a href="dashboard.html?demo=1">Aperçu démo</a>.`;
-    alertBanner.style.display = "block";
+  function showBanner(text) {
+    banner.innerHTML = `${text} <a href="${loginUrl}">Se connecter</a> ou <a href="dashboard.html?demo=1">Aperçu démo</a>.`;
+    banner.style.display = "block";
   }
 
   async function initClient() {
     let cfg = {};
-    try {
-      cfg = await import("./supabase-config.js");
-    } catch (_) {}
-
+    try { cfg = await import("./supabase-config.js"); } catch (_) {}
     if (cfg.LOGIN_REDIRECT_URL) loginUrl = cfg.LOGIN_REDIRECT_URL;
 
     try {
@@ -837,128 +766,79 @@ Plateforme gestion compétitions
     } catch (_) {}
 
     const url = cfg.SUPABASE_URL || "https://zawmnidaesvspegsjwov.supabase.co";
-    const key =
-      cfg.SUPABASE_ANON_KEY ||
-      cfg.SUPABASE_PUBLISHABLE_KEY ||
-      cfg.SUPABASE_KEY ||
-      "sb_publishable_ci43FWKN312DiNd0TwZAuQ_N1dXo7Bs";
-
+    const key = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_PUBLISHABLE_KEY || cfg.SUPABASE_KEY || "sb_publishable_ci43FWKN312DiNd0TwZAuQ_N1dXo7Bs";
     return window.supabase.createClient(url, key);
   }
 
-  tvBtn.addEventListener("click", () => {
-    document.body.classList.toggle("tv-mode");
-  });
-
+  tvBtn.addEventListener("click", () => document.body.classList.toggle("tv-mode"));
   logoutBtn.addEventListener("click", async () => {
-    try {
-      if (sb) await sb.auth.signOut();
-    } catch (_) {}
+    try { if (sb) await sb.auth.signOut(); } catch (_) {}
     window.location.href = loginUrl;
   });
 
-  async function loadPlayersCatalog() {
+  async function loadPlayers() {
     if (!sb) return;
-    const { data, error } = await sb
-      .from("players")
-      .select("id, first_name, last_name, arena_id")
-      .order("last_name", { ascending: true });
-
-    if (error || !data) return;
-
+    const { data } = await sb.from("players").select("id, first_name, last_name, arena_id").order("last_name", { ascending: true });
+    if (!data) return;
     playersMap = {};
-    data.forEach((p) => {
-      playersMap[p.id] = p;
-    });
-
-    existingSelect.innerHTML =
-      `<option value="">— Joueur déjà en base (${data.length}) —</option>` +
-      data.map((p) => {
-        const full = `${p.first_name || ""} ${p.last_name || ""}`.trim();
-        return `<option value="${p.id}">${full}${p.arena_id ? " • " + p.arena_id : ""}</option>`;
-      }).join("");
+    data.forEach((p) => { playersMap[p.id] = p; });
+    existingSelect.innerHTML = `<option value="">— Joueur déjà en base (${data.length}) —</option>` +
+      data.map((p) => `<option value="${p.id}">${`${p.first_name || ""} ${p.last_name || ""}`.trim()}${p.arena_id ? " • " + p.arena_id : ""}</option>`).join("");
   }
 
   async function loadCompetitions(selectedId = null) {
     if (!sb) return;
-    const { data, error } = await sb
-      .from("competitions")
-      .select("id, name, competition_date, status")
-      .order("created_at", { ascending: false });
-
+    const { data, error } = await sb.from("competitions").select("id, name, competition_date, status").order("created_at", { ascending: false });
     if (error) {
-      compSelect.innerHTML = `<option value="">Erreur de chargement</option>`;
-      showToast("Erreur compétitions : " + error.message, true);
+      compSelect.innerHTML = `<option value="">Erreur chargement</option>`;
+      showMsg("Erreur : " + error.message, true);
       return;
     }
-
-    if (!data || data.length === 0) {
-      compSelect.innerHTML = `<option value="">Aucune compétition — créez-en une ci-dessous</option>`;
+    if (!data || !data.length) {
+      compSelect.innerHTML = `<option value="">Aucune compétition — créez-en une</option>`;
       registrations = [];
       matches = [];
       renderRoster();
-      renderMatchesAndStandings();
+      renderMatchesAndRank();
       return;
     }
-
-    compSelect.innerHTML = data.map((c) => {
-      const dateTxt = c.competition_date ? ` (${c.competition_date})` : "";
-      return `<option value="${c.id}">${c.name}${dateTxt}</option>`;
-    }).join("");
-
+    compSelect.innerHTML = data.map((c) => `<option value="${c.id}">${c.name}${c.competition_date ? " (" + c.competition_date + ")" : ""}</option>`).join("");
     if (selectedId) compSelect.value = selectedId;
-    await loadTournamentData(compSelect.value);
+    await loadTournament(compSelect.value);
   }
 
-  async function loadTournamentData(compId) {
+  async function loadTournament(compId) {
     if (!sb || !compId) return;
-
-    const { data: regs, error: rErr } = await sb
+    const { data: regs, error } = await sb
       .from("registrations")
       .select("id, player_id, status, players(id, first_name, last_name, arena_id)")
       .eq("competition_id", compId)
       .order("created_at", { ascending: true });
-
-    if (rErr) {
-      showToast("Erreur inscrits : " + rErr.message, true);
+    if (error) {
+      showMsg("Erreur inscrits : " + error.message, true);
       return;
     }
-
     registrations = regs || [];
-    registrations.forEach((r) => {
-      if (r.players) playersMap[r.player_id] = r.players;
-    });
+    registrations.forEach((r) => { if (r.players) playersMap[r.player_id] = r.players; });
 
-    const { data: mData } = await sb
-      .from("matches")
-      .select("*")
-      .eq("competition_id", compId);
-
+    const { data: mData } = await sb.from("matches").select("*").eq("competition_id", compId);
     matches = mData || [];
 
     renderRoster();
-    renderMatchesAndStandings();
+    renderMatchesAndRank();
   }
 
   function renderRoster() {
     regCountEl.textContent = registrations.length;
-    document.getElementById("kpi-players").textContent = registrations.length;
-
-    if (registrations.length === 0) {
-      rosterListEl.innerHTML = `<p class="empty-state">Aucun joueur inscrit sur cette compétition.</p>`;
+    document.getElementById("k-players").textContent = registrations.length;
+    if (!registrations.length) {
+      rosterEl.innerHTML = `<p class="muted">Aucun joueur inscrit.</p>`;
       return;
     }
-
-    rosterListEl.innerHTML = registrations.map((r, i) => {
+    rosterEl.innerHTML = registrations.map((r, i) => {
       const p = r.players || playersMap[r.player_id] || {};
       const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
-      const code = p.arena_id || "INVITÉ";
-      return `
-        <div class="roster-item">
-          <span><strong>${i + 1}.</strong> ${name}</span>
-          <span class="badge-guest">${code}</span>
-        </div>
-      `;
+      return `<div class="item"><span><strong>${i + 1}.</strong> ${name}</span><span class="tag">${p.arena_id || "INVITÉ"}</span></div>`;
     }).join("");
   }
 
@@ -970,151 +850,103 @@ Plateforme gestion compétitions
     return { p1Id, p2Id, s1, s2 };
   }
 
-  function playerLabel(id) {
+  function pName(id) {
     const p = playersMap[id];
-    if (!p) return "Joueur";
-    return `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
+    return p ? (`${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur") : "Joueur";
   }
 
-  function renderMatchesAndStandings() {
-    const tableMap = {};
+  function renderMatchesAndRank() {
+    const table = {};
     registrations.forEach((r) => {
-      tableMap[r.player_id] = {
-        id: r.player_id,
-        name: playerLabel(r.player_id),
-        played: 0,
-        wins: 0,
-        points: 0
-      };
+      table[r.player_id] = { id: r.player_id, name: pName(r.player_id), played: 0, wins: 0, pts: 0 };
     });
 
-    let completed = 0;
-
+    let done = 0;
     if (!matches.length) {
-      matchesListEl.innerHTML = `<p class="empty-state">Aucun match généré. Inscrivez au moins 2 joueurs puis cliquez sur « Générer les matchs ».</p>`;
-      document.getElementById("kpi-matches").textContent = "0 / 0";
-      document.getElementById("kpi-leader").textContent = "—";
-      const rows = Object.values(tableMap);
-      standingsBodyEl.innerHTML = rows.length
-        ? rows.map((st, idx) => `<tr><td>${idx + 1}</td><td>${st.name}</td><td>0</td><td>0</td><td>0</td></tr>`).join("")
-        : `<tr><td colspan="5" class="empty-state">En attente de joueurs</td></tr>`;
+      matchesEl.innerHTML = `<p class="muted">Aucun match généré.</p>`;
+      document.getElementById("k-matches").textContent = "0 / 0";
+      document.getElementById("k-leader").textContent = "—";
+      const rows = Object.values(table);
+      rankBodyEl.innerHTML = rows.length
+        ? rows.map((st, i) => `<tr><td>${i + 1}</td><td>${st.name}</td><td>0</td><td>0</td><td>0</td></tr>`).join("")
+        : `<tr><td colspan="5" class="muted">En attente de résultats</td></tr>`;
       return;
     }
 
-    matchesListEl.innerHTML = matches.map((m, idx) => {
+    matchesEl.innerHTML = matches.map((m, i) => {
       const { p1Id, p2Id, s1, s2 } = parseMatch(m);
       const isDone = (s1 > 0 || s2 > 0) || m.status === "completed" || m.status === "finished";
-      if (isDone) completed++;
-
-      if (tableMap[p1Id] && tableMap[p2Id] && isDone) {
-        tableMap[p1Id].played++;
-        tableMap[p2Id].played++;
-        if (s1 > s2) {
-          tableMap[p1Id].wins++;
-          tableMap[p1Id].points += 3;
-        } else if (s2 > s1) {
-          tableMap[p2Id].wins++;
-          tableMap[p2Id].points += 3;
-        } else {
-          tableMap[p1Id].points += 1;
-          tableMap[p2Id].points += 1;
-        }
+      if (isDone) done++;
+      if (table[p1Id] && table[p2Id] && isDone) {
+        table[p1Id].played++;
+        table[p2Id].played++;
+        if (s1 > s2) { table[p1Id].wins++; table[p1Id].pts += 3; }
+        else if (s2 > s1) { table[p2Id].wins++; table[p2Id].pts += 3; }
+        else { table[p1Id].pts += 1; table[p2Id].pts += 1; }
       }
-
       return `
-        <div class="match-item" data-id="${m.id}">
+        <div class="match" data-id="${m.id}">
           <div>
-            <div class="match-meta">Match ${idx + 1}</div>
-            <div class="match-vs">${playerLabel(p1Id)} <span style="color:#64748B;font-weight:500;">vs</span> ${playerLabel(p2Id)}</div>
+            <div class="match-t">Match ${i + 1}</div>
+            <div class="match-p">${pName(p1Id)} <span style="color:#64748B;font-weight:500;">vs</span> ${pName(p2Id)}</div>
           </div>
-          <div class="score-group">
-            <input type="number" min="0" max="99" class="score-input s1" value="${s1}">
-            <span style="color:#64748B;font-weight:700;">:</span>
-            <input type="number" min="0" max="99" class="score-input s2" value="${s2}">
-            <button type="button" class="btn btn-save save-score" data-id="${m.id}">OK</button>
+          <div class="scores">
+            <input type="number" min="0" max="99" class="sc s1" value="${s1}">
+            <span>:</span>
+            <input type="number" min="0" max="99" class="sc s2" value="${s2}">
+            <button type="button" class="btn btn-ok save-s" data-id="${m.id}">OK</button>
           </div>
         </div>
       `;
     }).join("");
 
-    document.querySelectorAll(".save-score").forEach((btn) => {
+    document.querySelectorAll(".save-s").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const matchId = btn.getAttribute("data-id");
-        const row = btn.closest(".match-item");
+        const id = btn.getAttribute("data-id");
+        const row = btn.closest(".match");
         const v1 = Number(row.querySelector(".s1").value || 0);
         const v2 = Number(row.querySelector(".s2").value || 0);
-
         btn.disabled = true;
         try {
-          let { error } = await sb
-            .from("matches")
-            .update({ player1_score: v1, player2_score: v2, status: "completed" })
-            .eq("id", matchId);
-
+          let { error } = await sb.from("matches").update({ player1_score: v1, player2_score: v2, status: "completed" }).eq("id", id);
           if (error) {
-            const res2 = await sb
-              .from("matches")
-              .update({ score1: v1, score2: v2, status: "completed" })
-              .eq("id", matchId);
-            if (res2.error) throw res2.error;
+            const r2 = await sb.from("matches").update({ score1: v1, score2: v2, status: "completed" }).eq("id", id);
+            if (r2.error) throw r2.error;
           }
-
-          showToast("Score enregistré.");
-          await loadTournamentData(compSelect.value);
+          showMsg("Score enregistré.");
+          await loadTournament(compSelect.value);
         } catch (err) {
-          showToast("Erreur score : " + (err.message || err), true);
+          showMsg("Erreur score : " + (err.message || err), true);
         } finally {
           btn.disabled = false;
         }
       });
     });
 
-    document.getElementById("kpi-matches").textContent = `${completed} / ${matches.length}`;
-
-    const ranked = Object.values(tableMap).sort((a, b) => b.points - a.points || b.wins - a.wins);
-    document.getElementById("kpi-leader").textContent = ranked[0] ? ranked[0].name : "—";
-
-    standingsBodyEl.innerHTML = ranked.map((st, idx) => `
-      <tr>
-        <td>${idx + 1}</td>
-        <td>${st.name}</td>
-        <td>${st.played}</td>
-        <td>${st.wins}</td>
-        <td>${st.points}</td>
-      </tr>
-    `).join("");
+    document.getElementById("k-matches").textContent = `${done} / ${matches.length}`;
+    const ranked = Object.values(table).sort((a, b) => b.pts - a.pts || b.wins - a.wins);
+    document.getElementById("k-leader").textContent = ranked[0] ? ranked[0].name : "—";
+    rankBodyEl.innerHTML = ranked.map((st, i) => `<tr><td>${i + 1}</td><td>${st.name}</td><td>${st.played}</td><td>${st.wins}</td><td>${st.pts}</td></tr>`).join("");
   }
 
   createCompBtn.addEventListener("click", async () => {
     const name = newCompName.value.trim();
-    if (!name) {
-      showToast("Saisissez un nom de compétition.", true);
-      return;
-    }
-
+    if (!name) { showMsg("Saisissez un nom de compétition.", true); return; }
     createCompBtn.disabled = true;
     try {
-      const today = new Date().toISOString().slice(0, 10);
-      const boards = Number(newCompBoards.value || 4);
-      const { data, error } = await sb
-        .from("competitions")
-        .insert([{
-          name,
-          competition_date: today,
-          status: "active",
-          discipline: "darts",
-          available_resources: boards
-        }])
-        .select("id")
-        .single();
-
+      const { data, error } = await sb.from("competitions").insert([{
+        name,
+        competition_date: new Date().toISOString().slice(0, 10),
+        status: "active",
+        discipline: "darts",
+        available_resources: Number(newCompBoards.value || 4)
+      }]).select("id").single();
       if (error) throw error;
-
       newCompName.value = "";
-      showToast(`Compétition « ${name} » créée.`);
+      showMsg(`Compétition « ${name} » créée.`);
       await loadCompetitions(data.id);
     } catch (err) {
-      showToast("Erreur création compétition : " + (err.message || err), true);
+      showMsg("Erreur création compétition : " + (err.message || err), true);
     } finally {
       createCompBtn.disabled = false;
     }
@@ -1123,11 +955,7 @@ Plateforme gestion compétitions
   guestForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const compId = compSelect.value;
-    if (!compId) {
-      showToast("Sélectionnez ou créez d'abord une compétition.", true);
-      return;
-    }
-
+    if (!compId) { showMsg("Sélectionnez ou créez d'abord une compétition.", true); return; }
     const first = document.getElementById("g-first").value.trim();
     const last = document.getElementById("g-last").value.trim().toUpperCase();
     const nick = document.getElementById("g-nick").value.trim();
@@ -1135,41 +963,25 @@ Plateforme gestion compétitions
 
     const btn = document.getElementById("add-guest-btn");
     btn.disabled = true;
-
     try {
       const code = "INV-" + Math.floor(100000 + Math.random() * 900000);
       const fullFirst = nick ? `${first} (${nick})` : first;
-
-      const { data: player, error: pErr } = await sb
-        .from("players")
-        .insert([{
-          arena_id: code,
-          first_name: fullFirst,
-          last_name: last,
-          active: true,
-          ranking_points: 0
-        }])
-        .select("id")
-        .single();
-
+      const { data: player, error: pErr } = await sb.from("players").insert([{
+        arena_id: code, first_name: fullFirst, last_name: last, active: true, ranking_points: 0
+      }]).select("id").single();
       if (pErr) throw pErr;
 
-      const { error: rErr } = await sb
-        .from("registrations")
-        .insert([{
-          competition_id: compId,
-          player_id: player.id,
-          status: "confirmed"
-        }]);
-
+      const { error: rErr } = await sb.from("registrations").insert([{
+        competition_id: compId, player_id: player.id, status: "confirmed"
+      }]);
       if (rErr) throw rErr;
 
       guestForm.reset();
-      showToast(`${fullFirst} ${last} (${code}) inscrit.`);
-      await loadPlayersCatalog();
-      await loadTournamentData(compId);
+      showMsg(`${fullFirst} ${last} (${code}) inscrit.`);
+      await loadPlayers();
+      await loadTournament(compId);
     } catch (err) {
-      showToast("Erreur ajout joueur : " + (err.message || err), true);
+      showMsg("Erreur ajout joueur : " + (err.message || err), true);
     } finally {
       btn.disabled = false;
     }
@@ -1178,26 +990,16 @@ Plateforme gestion compétitions
   addExistingBtn.addEventListener("click", async () => {
     const compId = compSelect.value;
     const playerId = existingSelect.value;
-    if (!compId || !playerId) {
-      showToast("Choisissez une compétition et un joueur.", true);
-      return;
-    }
-    if (registrations.some((r) => r.player_id === playerId)) {
-      showToast("Joueur déjà inscrit sur cette compétition.", true);
-      return;
-    }
-
+    if (!compId || !playerId) { showMsg("Choisissez une compétition et un joueur.", true); return; }
+    if (registrations.some((r) => r.player_id === playerId)) { showMsg("Déjà inscrit.", true); return; }
     addExistingBtn.disabled = true;
     try {
-      const { error } = await sb
-        .from("registrations")
-        .insert([{ competition_id: compId, player_id: playerId, status: "confirmed" }]);
+      const { error } = await sb.from("registrations").insert([{ competition_id: compId, player_id: playerId, status: "confirmed" }]);
       if (error) throw error;
-
-      showToast("Joueur inscrit.");
-      await loadTournamentData(compId);
+      showMsg("Joueur inscrit.");
+      await loadTournament(compId);
     } catch (err) {
-      showToast("Erreur inscription : " + (err.message || err), true);
+      showMsg("Erreur inscription : " + (err.message || err), true);
     } finally {
       addExistingBtn.disabled = false;
     }
@@ -1206,45 +1008,32 @@ Plateforme gestion compétitions
   genMatchesBtn.addEventListener("click", async () => {
     const compId = compSelect.value;
     if (!compId) return;
-    if (registrations.length < 2) {
-      showToast("Inscrivez au moins 2 joueurs avant de générer les matchs.", true);
-      return;
-    }
-
+    if (registrations.length < 2) { showMsg("Il faut au moins 2 joueurs.", true); return; }
     genMatchesBtn.disabled = true;
     try {
       const ids = registrations.map((r) => r.player_id);
       const rows = [];
       for (let i = 0; i < ids.length; i++) {
         for (let j = i + 1; j < ids.length; j++) {
-          rows.push({
-            competition_id: compId,
-            player1_id: ids[i],
-            player2_id: ids[j],
-            player1_score: 0,
-            player2_score: 0,
-            status: "pending"
-          });
+          rows.push({ competition_id: compId, player1_id: ids[i], player2_id: ids[j], player1_score: 0, player2_score: 0, status: "pending" });
         }
       }
-
       const { error } = await sb.from("matches").insert(rows);
       if (error) throw error;
-
-      showToast(`${rows.length} match(s) généré(s).`);
-      await loadTournamentData(compId);
+      showMsg(`${rows.length} match(s) généré(s).`);
+      await loadTournament(compId);
     } catch (err) {
-      showToast("Erreur génération : " + (err.message || err), true);
+      showMsg("Erreur génération : " + (err.message || err), true);
     } finally {
       genMatchesBtn.disabled = false;
     }
   });
 
-  compSelect.addEventListener("change", () => loadTournamentData(compSelect.value));
+  compSelect.addEventListener("change", () => loadTournament(compSelect.value));
   refreshBtn.addEventListener("click", async () => {
-    await loadPlayersCatalog();
+    await loadPlayers();
     await loadCompetitions(compSelect.value || null);
-    showToast("Données actualisées.");
+    showMsg("Actualisé.");
   });
 
   (async () => {
@@ -1255,7 +1044,7 @@ Plateforme gestion compétitions
 
       if (session && session.user) {
         sessionBadge.textContent = session.user.email || "Connecté";
-        await loadPlayersCatalog();
+        await loadPlayers();
         await loadCompetitions();
         return;
       }
@@ -1263,17 +1052,17 @@ Plateforme gestion compétitions
       if (isDemo) {
         sessionBadge.textContent = "Mode démo";
         compSelect.innerHTML = `<option value="">Aperçu démo (connexion requise pour enregistrer)</option>`;
-        showBanner("Aperçu démo actif : connectez-vous pour enregistrer en direct dans Supabase.");
+        showBanner("Aperçu démo : connectez-vous pour enregistrer en direct.");
         return;
       }
 
       sessionBadge.textContent = "Non connecté";
       compSelect.innerHTML = `<option value="">Connexion requise</option>`;
-      showBanner("Session non active : connectez-vous pour gérer la compétition en direct.");
+      showBanner("Session non active : connectez-vous pour gérer la compétition.");
     } catch (err) {
       sessionBadge.textContent = "Erreur";
       compSelect.innerHTML = `<option value="">Erreur connexion</option>`;
-      showBanner("Problème de connexion Supabase : " + (err && err.message ? err.message : ""));
+      showBanner("Erreur Supabase : " + (err && err.message ? err.message : ""));
     }
   })();
 </script>
