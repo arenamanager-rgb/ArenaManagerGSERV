@@ -225,6 +225,7 @@ border-radius:10px;
 font-size:13px;
 font-weight:600;
 cursor:pointer;
+white-space:nowrap;
 }
 
 .quick-msg{
@@ -233,6 +234,7 @@ padding:10px 12px;
 border-radius:10px;
 font-size:13px;
 display:none;
+word-break:break-word;
 }
 
 .quick-msg.ok{
@@ -260,6 +262,7 @@ overflow-y:auto;
 display:flex;
 justify-content:space-between;
 align-items:center;
+gap:8px;
 padding:10px 12px;
 background:white;
 border:1px solid #E2E8F0;
@@ -275,6 +278,7 @@ padding:3px 9px;
 border-radius:999px;
 font-size:12px;
 font-weight:700;
+white-space:nowrap;
 }
 
 .upcoming{
@@ -378,8 +382,13 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
 
 <div class="big-card" id="quick-register-section">
 
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+<div>
 <h2>🎯 Inscription rapide sur place (Tournoi Bar / Non licenciés)</h2>
 <p class="subtitle">Ajoutez un joueur sans compte ni licence et inscrivez-le directement au tournoi sélectionné.</p>
+</div>
+<button type="button" id="refresh-data-btn" class="am-btn-secondary">↻ Rafraîchir Supabase</button>
+</div>
 
 <div class="quick-grid">
 
@@ -484,14 +493,12 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="module">
-  import { getCurrentSession, signOutUser, getSupabaseClient } from "./auth.js";
-  import { LOGIN_REDIRECT_URL } from "./supabase-config.js";
-
   const params = new URLSearchParams(window.location.search);
   const isDemo = params.get("demo") === "1";
 
   const sessionBadge = document.getElementById("session-badge");
   const logoutBtn = document.getElementById("logout-btn");
+  const refreshBtn = document.getElementById("refresh-data-btn");
   const demoNotice = document.getElementById("demo-notice");
   const errorNotice = document.getElementById("error-notice");
 
@@ -503,42 +510,73 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
   const regList = document.getElementById("registered-list");
   const regCount = document.getElementById("reg-count");
 
+  let sb = null;
+  let loginUrl = "index.html";
+
   function showQuickMsg(text, isError = false) {
     quickMsg.textContent = text;
     quickMsg.className = "quick-msg " + (isError ? "err" : "ok");
   }
 
   function showAuthWarning(message) {
-    errorNotice.innerHTML = `${message} <a href="${LOGIN_REDIRECT_URL}">Retourner sur la page de connexion</a> ou <a href="dashboard.html?demo=1">ouvrir l'aperçu démo</a>.`;
+    errorNotice.innerHTML = `${message} <a href="${loginUrl}">Retourner sur la page de connexion</a> ou <a href="dashboard.html?demo=1">ouvrir l'aperçu démo</a>.`;
     errorNotice.style.display = "block";
   }
 
-  logoutBtn.addEventListener("click", async () => {
-    if (isDemo) {
-      window.location.href = LOGIN_REDIRECT_URL;
-      return;
-    }
+  async function initClient() {
+    let cfg = {};
     try {
-      await signOutUser(LOGIN_REDIRECT_URL);
-    } catch (err) {
-      window.location.href = LOGIN_REDIRECT_URL;
+      cfg = await import("./supabase-config.js");
+    } catch (_) {}
+
+    if (cfg.LOGIN_REDIRECT_URL) {
+      loginUrl = cfg.LOGIN_REDIRECT_URL;
     }
+
+    try {
+      const authMod = await import("./auth.js");
+      if (typeof authMod.getSupabaseClient === "function") {
+        const client = authMod.getSupabaseClient();
+        if (client) return client;
+      }
+      if (authMod.supabase) return authMod.supabase;
+    } catch (_) {}
+
+    const url = cfg.SUPABASE_URL || "https://zawmnidaesvspegsjwov.supabase.co";
+    const key =
+      cfg.SUPABASE_ANON_KEY ||
+      cfg.SUPABASE_PUBLISHABLE_KEY ||
+      cfg.SUPABASE_KEY ||
+      "sb_publishable_ci43FWKN312DiNd0TwZAuQ_N1dXo7Bs";
+
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      throw new Error("SDK Supabase non chargé dans la page.");
+    }
+    return window.supabase.createClient(url, key);
+  }
+
+  logoutBtn.addEventListener("click", async () => {
+    try {
+      if (sb) await sb.auth.signOut();
+    } catch (_) {}
+    window.location.href = loginUrl;
   });
 
   async function loadCompetitions(selectedId = null) {
-    const supabase = getSupabaseClient();
-    const { data, error } = await supabase
+    if (!sb) return;
+    const { data, error } = await sb
       .from("competitions")
       .select("id, name, competition_date")
       .order("created_at", { ascending: false });
 
     if (error) {
       compSelect.innerHTML = `<option value="">Erreur chargement compétitions</option>`;
+      showQuickMsg("Erreur lecture compétitions : " + error.message, true);
       return;
     }
 
     if (!data || data.length === 0) {
-      compSelect.innerHTML = `<option value="">Aucun tournoi — créez-en un à droite →</option>`;
+      compSelect.innerHTML = `<option value="">Aucun tournoi — créez-en un à gauche →</option>`;
       regList.innerHTML = `<li class="subtitle">Créez d'abord un tournoi (ex : Open Bar) pour inscrire des joueurs.</li>`;
       regCount.textContent = "0";
       return;
@@ -557,10 +595,9 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
   }
 
   async function loadRegistrations(competitionId) {
-    if (!competitionId) return;
-    const supabase = getSupabaseClient();
+    if (!sb || !competitionId) return;
 
-    const { data: regs, error } = await supabase
+    const { data: regs, error } = await sb
       .from("registrations")
       .select("id, status, player_id, players(first_name, last_name, arena_id)")
       .eq("competition_id", competitionId)
@@ -595,6 +632,11 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
     loadRegistrations(compSelect.value);
   });
 
+  refreshBtn.addEventListener("click", async () => {
+    await loadCompetitions(compSelect.value || null);
+    showQuickMsg("Données rechargées depuis Supabase.");
+  });
+
   createCompBtn.addEventListener("click", async () => {
     const name = newCompInput.value.trim();
     if (!name) {
@@ -604,9 +646,8 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
 
     createCompBtn.disabled = true;
     try {
-      const supabase = getSupabaseClient();
       const today = new Date().toISOString().slice(0, 10);
-      const { data, error } = await supabase
+      const { data, error } = await sb
         .from("competitions")
         .insert([{
           name,
@@ -621,7 +662,7 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
       if (error) throw error;
 
       newCompInput.value = "";
-      showQuickMsg(`Tournoi "${name}" créé !`);
+      showQuickMsg(`Tournoi "${name}" enregistré dans Supabase !`);
       await loadCompetitions(data.id);
     } catch (err) {
       showQuickMsg("Erreur création tournoi : " + (err.message || err), true);
@@ -651,10 +692,9 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
     addBtn.disabled = true;
 
     try {
-      const supabase = getSupabaseClient();
       const guestCode = "INV-" + Math.floor(100000 + Math.random() * 900000);
 
-      const { data: player, error: playerErr } = await supabase
+      const { data: player, error: playerErr } = await sb
         .from("players")
         .insert([{
           arena_id: guestCode,
@@ -669,7 +709,7 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
 
       if (playerErr) throw playerErr;
 
-      const { error: regErr } = await supabase
+      const { error: regErr } = await sb
         .from("registrations")
         .insert([{
           competition_id: competitionId,
@@ -680,7 +720,7 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
       if (regErr) throw regErr;
 
       quickForm.reset();
-      showQuickMsg(`${firstName} ${lastName} (${guestCode}) ajouté et inscrit !`);
+      showQuickMsg(`${firstName} ${lastName} (${guestCode}) enregistré dans players et registrations !`);
       await loadRegistrations(competitionId);
     } catch (err) {
       showQuickMsg("Erreur inscription joueur : " + (err.message || err), true);
@@ -691,7 +731,9 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
 
   (async () => {
     try {
-      const session = await getCurrentSession();
+      sb = await initClient();
+      const { data: { session }, error } = await sb.auth.getSession();
+      if (error) throw error;
 
       if (session && session.user) {
         sessionBadge.textContent = session.user.email || "Compte connecté";
@@ -703,21 +745,15 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
       if (isDemo) {
         sessionBadge.textContent = "Mode démonstration";
         demoNotice.style.display = "block";
+        showAuthWarning("En mode démo sans connexion, l'écriture dans Supabase nécessite d'être connecté.");
         return;
       }
 
       sessionBadge.textContent = "Non connecté";
-      showAuthWarning("Aucune session active détectée sur ce navigateur.");
+      showAuthWarning("Aucune session active détectée : connectez-vous pour enregistrer dans Supabase.");
     } catch (err) {
-      if (isDemo) {
-        sessionBadge.textContent = "Mode démonstration";
-        demoNotice.style.display = "block";
-        return;
-      }
       sessionBadge.textContent = "Erreur auth";
-      showAuthWarning(
-        `Problème de connexion Supabase : ${err && err.message ? err.message : "vérifiez la configuration"} —`
-      );
+      showAuthWarning(`Problème de connexion Supabase : ${err && err.message ? err.message : "vérifiez la configuration"} —`);
     }
   })();
 </script>
