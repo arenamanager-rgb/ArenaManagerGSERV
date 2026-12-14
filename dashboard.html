@@ -1,3 +1,6 @@
+
+
+Le lun. 14 déc. 2026 à 16:54, TomTom La Gouj' <thomas.goujon.t@gmail.com> a écrit :
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -25,27 +28,18 @@ color:#0F172A;
 }
 
 .sidebar{
-
 position:fixed;
-
 left:0;
 top:0;
-
 width:260px;
-
 height:100vh;
-
 background:#0F172A;
-
 padding:25px;
-
 color:white;
 }
 
 .sidebar img{
-
 width:185px;
-
 margin-bottom:35px;
 }
 
@@ -54,52 +48,40 @@ list-style:none;
 }
 
 .sidebar li{
-
 padding:15px 0;
-
 cursor:pointer;
-
 font-size:15px;
 }
 
 .sidebar li:hover{
-
 color:#60A5FA;
 }
 
 .main{
-
 margin-left:260px;
-
 padding:35px;
 }
 
 .header{
-
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:16px;
 flex-wrap:wrap;
-
 margin-bottom:24px;
 }
 
 .title{
-
 font-size:36px;
 font-weight:800;
 }
 
 .subtitle{
-
 margin-top:5px;
-
 color:#64748B;
 }
 
 .session-box{
-
 display:flex;
 align-items:center;
 gap:12px;
@@ -107,7 +89,6 @@ flex-wrap:wrap;
 }
 
 .session-badge{
-
 background:white;
 color:#0F172A;
 padding:10px 14px;
@@ -118,7 +99,6 @@ border:1px solid #CBD5E1;
 }
 
 .logout-btn{
-
 background:#DC2626;
 color:white;
 border:none;
@@ -130,7 +110,6 @@ cursor:pointer;
 }
 
 .demo-notice{
-
 background:#EFF6FF;
 color:#0F172A;
 border:1px solid #2563EB;
@@ -141,7 +120,6 @@ margin-bottom:24px;
 }
 
 .error-notice{
-
 background:#FEF2F2;
 color:#DC2626;
 border:1px solid #DC2626;
@@ -153,135 +131,207 @@ display:none;
 }
 
 .error-notice a{
-
 color:#0F172A;
 font-weight:700;
 text-decoration:underline;
 }
 
 .cards{
-
 display:grid;
-
 grid-template-columns:repeat(4,1fr);
-
 gap:20px;
-
 margin-bottom:25px;
 }
 
 .card{
-
 background:white;
-
 padding:25px;
-
 border-radius:18px;
-
 box-shadow:0 2px 10px rgba(0,0,0,0.05);
 }
 
 .number{
-
 font-size:38px;
-
 font-weight:800;
-
 color:#2563EB;
 }
 
 .label{
-
 margin-top:6px;
-
 color:#64748B;
 }
 
 .big-card{
-
 background:white;
-
 padding:30px;
-
 border-radius:18px;
-
 margin-bottom:20px;
-
 box-shadow:0 2px 10px rgba(0,0,0,0.05);
 }
 
-.upcoming{
+.quick-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:24px;
+margin-top:18px;
+}
 
+.form-box{
+background:#F8FAFC;
+padding:20px;
+border-radius:14px;
+border:1px solid #E2E8F0;
+}
+
+.form-box h3{
+font-size:17px;
+margin-bottom:12px;
+color:#0F172A;
+}
+
+.field-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:10px;
+}
+
+.am-input, .am-select{
+width:100%;
+padding:12px 14px;
+border-radius:10px;
+border:1px solid #CBD5E1;
+font-size:14px;
+background:white;
+color:#0F172A;
+margin-bottom:10px;
+}
+
+.am-btn-primary{
 background:#2563EB;
-
 color:white;
+border:none;
+padding:12px 18px;
+border-radius:10px;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+width:100%;
+}
 
+.am-btn-secondary{
+background:#0F172A;
+color:white;
+border:none;
+padding:10px 14px;
+border-radius:10px;
+font-size:13px;
+font-weight:600;
+cursor:pointer;
+}
+
+.quick-msg{
+margin-top:10px;
+padding:10px 12px;
+border-radius:10px;
+font-size:13px;
+display:none;
+}
+
+.quick-msg.ok{
+display:block;
+background:#EFF6FF;
+color:#0F172A;
+border:1px solid #2563EB;
+}
+
+.quick-msg.err{
+display:block;
+background:#FEF2F2;
+color:#DC2626;
+border:1px solid #DC2626;
+}
+
+.player-list{
+list-style:none;
+margin-top:10px;
+max-height:280px;
+overflow-y:auto;
+}
+
+.player-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 12px;
+background:white;
+border:1px solid #E2E8F0;
+border-radius:10px;
+margin-bottom:8px;
+font-size:14px;
+}
+
+.pill-guest{
+background:#DBEAFE;
+color:#1D4ED8;
+padding:3px 9px;
+border-radius:999px;
+font-size:12px;
+font-weight:700;
+}
+
+.upcoming{
+background:#2563EB;
+color:white;
 padding:25px;
-
 border-radius:15px;
-
 margin-top:20px;
 }
 
 .results{
-
 margin-top:20px;
 }
 
 .result{
-
 padding:18px;
-
 border-bottom:1px solid #E5E7EB;
 }
 
 .result:last-child{
-
 border-bottom:none;
 }
 
 .badges{
-
 display:flex;
-
 gap:10px;
-
 flex-wrap:wrap;
-
 margin-top:20px;
 }
 
 .badge{
-
 background:#DBEAFE;
-
 color:#1D4ED8;
-
 padding:8px 15px;
-
 border-radius:50px;
-
 font-size:14px;
 }
 
 @media(max-width:1200px){
-
 .sidebar{
 position:static;
 width:100%;
 height:auto;
 }
-
 .main{
 margin-left:0;
 padding:20px;
 }
-
 .cards{
-
 grid-template-columns:repeat(2,1fr);
 }
-
+.quick-grid, .field-row{
+grid-template-columns:1fr;
+}
 }
 
 </style>
@@ -295,23 +345,14 @@ grid-template-columns:repeat(2,1fr);
 <img src="assets/logo-icon.png" alt="Arena Manager">
 
 <ul>
-
 <li>🏠 Dashboard</li>
-
 <li>🏆 Compétitions</li>
-
 <li>📅 Calendrier</li>
-
 <li>📈 Classements</li>
-
 <li>👤 Mon profil</li>
-
 <li>🏛 Clubs</li>
-
 <li>🏅 Hall of Fame</li>
-
 <li>⚙ Paramètres</li>
-
 </ul>
 
 </div>
@@ -321,27 +362,13 @@ grid-template-columns:repeat(2,1fr);
 <div class="header">
 
 <div>
-
-<div class="title">
-
-Bonjour Thomas 👋
-
-</div>
-
-<div class="subtitle">
-
-Bienvenue sur Arena Manager
-
-</div>
-
+<div class="title">Bonjour Thomas 👋</div>
+<div class="subtitle">Bienvenue sur Arena Manager</div>
 </div>
 
 <div class="session-box">
-
 <span id="session-badge" class="session-badge">Vérification session...</span>
-
 <button type="button" id="logout-btn" class="logout-btn">Déconnexion</button>
-
 </div>
 
 </div>
@@ -349,148 +376,118 @@ Bienvenue sur Arena Manager
 <div id="error-notice" class="error-notice"></div>
 
 <div id="demo-notice" class="demo-notice" style="display: none;">
+Aperçu de démonstration : les statistiques ci-dessous sont des exemples de présentation. Le module d'inscription rapide ci-dessous écrit directement dans Supabase lorsque vous êtes connecté.
+</div>
 
-Aperçu de démonstration : les statistiques, la prochaine compétition, le palmarès et l'historique affichés ci-dessous sont des exemples fictifs en attendant la liaison avec les données réelles Supabase.
+<div class="big-card" id="quick-register-section">
+
+<h2>🎯 Inscription rapide sur place (Tournoi Bar / Non licenciés)</h2>
+<p class="subtitle">Ajoutez un joueur sans compte ni licence et inscrivez-le directement au tournoi sélectionné.</p>
+
+<div class="quick-grid">
+
+<div class="form-box">
+<h3>1. Tournoi &amp; Nouveau joueur</h3>
+
+<label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;">Compétition active</label>
+<select id="competition-select" class="am-select">
+<option value="">Chargement des compétitions...</option>
+</select>
+
+<div style="display:flex;gap:8px;margin-bottom:14px;">
+<input type="text" id="new-comp-name" class="am-input" style="margin-bottom:0;" placeholder="Nom d'un nouveau tournoi (ex: Open Bar)">
+<button type="button" id="create-comp-btn" class="am-btn-secondary">Créer</button>
+</div>
+
+<form id="quick-player-form">
+<div class="field-row">
+<input type="text" id="p-firstname" class="am-input" style="margin-bottom:0;" placeholder="Prénom *" required>
+<input type="text" id="p-lastname" class="am-input" style="margin-bottom:0;" placeholder="NOM *" required>
+</div>
+<input type="email" id="p-email" class="am-input" placeholder="Email (facultatif)">
+<button type="submit" id="add-player-btn" class="am-btn-primary">
++ Ajouter et inscrire au tournoi
+</button>
+</form>
+
+<div id="quick-msg" class="quick-msg"></div>
+</div>
+
+<div class="form-box">
+<h3>2. Joueurs inscrits sur ce tournoi (<span id="reg-count">0</span>)</h3>
+<ul id="registered-list" class="player-list">
+<li class="subtitle">Sélectionnez ou créez un tournoi pour voir les inscrits.</li>
+</ul>
+</div>
+
+</div>
 
 </div>
 
 <div class="cards">
 
 <div class="card">
-
 <div class="number">#12</div>
-
-<div class="label">
-
-Classement National
-
-</div>
-
+<div class="label">Classement National</div>
 </div>
 
 <div class="card">
-
 <div class="number">1542</div>
-
-<div class="label">
-
-Points Saison
-
-</div>
-
+<div class="label">Points Saison</div>
 </div>
 
 <div class="card">
-
 <div class="number">18</div>
-
-<div class="label">
-
-Tournois joués
-
-</div>
-
+<div class="label">Tournois joués</div>
 </div>
 
 <div class="card">
-
 <div class="number">84</div>
-
-<div class="label">
-
-Matchs gagnés
-
-</div>
-
+<div class="label">Matchs gagnés</div>
 </div>
 
 </div>
 
 <div class="big-card">
-
 <h2>🏆 Prochaine compétition</h2>
-
 <div class="upcoming">
-
 <strong>Open de Normandie</strong>
-
 <br><br>
-
 📅 Samedi 20 février
-
 <br>
-
 🎯 Cible 12
-
 <br>
-
 👥 Poule C
-
 <br>
-
 ⏰ Premier match : 09h00
-
 </div>
-
 </div>
 
 <div class="big-card">
-
 <h2>🎖️ Palmarès</h2>
-
 <div class="badges">
-
 <div class="badge">🏆 4 titres</div>
-
 <div class="badge">🥈 7 finales</div>
-
 <div class="badge">🥉 12 demi-finales</div>
-
 <div class="badge">🎯 100 matchs</div>
-
 </div>
-
 </div>
 
 <div class="big-card">
-
 <h2>📚 Historique récent</h2>
-
 <div class="results">
-
-<div class="result">
-
-🥇 Open Bretagne
-
+<div class="result">🥇 Open Bretagne</div>
+<div class="result">🥈 Masters Caen</div>
+<div class="result">🥉 Coupe Normandie</div>
+<div class="result">🏅 Open Rouen</div>
 </div>
-
-<div class="result">
-
-🥈 Masters Caen
-
-</div>
-
-<div class="result">
-
-🥉 Coupe Normandie
-
-</div>
-
-<div class="result">
-
-🏅 Open Rouen
-
-</div>
-
-</div>
-
 </div>
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="module">
-  import { getCurrentSession, signOutUser } from "./auth.js";
+  import { getCurrentSession, signOutUser, getSupabaseClient } from "./auth.js";
   import { LOGIN_REDIRECT_URL } from "./supabase-config.js";
 
   const params = new URLSearchParams(window.location.search);
@@ -500,6 +497,19 @@ Matchs gagnés
   const logoutBtn = document.getElementById("logout-btn");
   const demoNotice = document.getElementById("demo-notice");
   const errorNotice = document.getElementById("error-notice");
+
+  const compSelect = document.getElementById("competition-select");
+  const newCompInput = document.getElementById("new-comp-name");
+  const createCompBtn = document.getElementById("create-comp-btn");
+  const quickForm = document.getElementById("quick-player-form");
+  const quickMsg = document.getElementById("quick-msg");
+  const regList = document.getElementById("registered-list");
+  const regCount = document.getElementById("reg-count");
+
+  function showQuickMsg(text, isError = false) {
+    quickMsg.textContent = text;
+    quickMsg.className = "quick-msg " + (isError ? "err" : "ok");
+  }
 
   function showAuthWarning(message) {
     errorNotice.innerHTML = `${message} <a href="${LOGIN_REDIRECT_URL}">Retourner sur la page de connexion</a> ou <a href="dashboard.html?demo=1">ouvrir l'aperçu démo</a>.`;
@@ -518,6 +528,170 @@ Matchs gagnés
     }
   });
 
+  async function loadCompetitions(selectedId = null) {
+    const supabase = getSupabaseClient();
+    const { data, error } = await supabase
+      .from("competitions")
+      .select("id, name, competition_date")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      compSelect.innerHTML = `<option value="">Erreur chargement compétitions</option>`;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      compSelect.innerHTML = `<option value="">Aucun tournoi — créez-en un à droite →</option>`;
+      regList.innerHTML = `<li class="subtitle">Créez d'abord un tournoi (ex : Open Bar) pour inscrire des joueurs.</li>`;
+      regCount.textContent = "0";
+      return;
+    }
+
+    compSelect.innerHTML = data.map((c) => {
+      const dateStr = c.competition_date ? ` (${c.competition_date})` : "";
+      return `<option value="${c.id}">${c.name}${dateStr}</option>`;
+    }).join("");
+
+    if (selectedId) {
+      compSelect.value = selectedId;
+    }
+
+    await loadRegistrations(compSelect.value);
+  }
+
+  async function loadRegistrations(competitionId) {
+    if (!competitionId) return;
+    const supabase = getSupabaseClient();
+
+    const { data: regs, error } = await supabase
+      .from("registrations")
+      .select("id, status, player_id, players(first_name, last_name, arena_id)")
+      .eq("competition_id", competitionId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      regList.innerHTML = `<li class="subtitle">Impossible de charger les inscrits : ${error.message}</li>`;
+      return;
+    }
+
+    regCount.textContent = regs ? regs.length : 0;
+
+    if (!regs || regs.length === 0) {
+      regList.innerHTML = `<li class="subtitle">Aucun joueur inscrit pour le moment.</li>`;
+      return;
+    }
+
+    regList.innerHTML = regs.map((r) => {
+      const p = r.players || {};
+      const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
+      const code = p.arena_id || "INVITÉ";
+      return `
+        <li class="player-item">
+          <span><strong>${name}</strong></span>
+          <span class="pill-guest">${code} • ${r.status || "confirmed"}</span>
+        </li>
+      `;
+    }).join("");
+  }
+
+  compSelect.addEventListener("change", () => {
+    loadRegistrations(compSelect.value);
+  });
+
+  createCompBtn.addEventListener("click", async () => {
+    const name = newCompInput.value.trim();
+    if (!name) {
+      showQuickMsg("Saisissez un nom de tournoi avant de cliquer sur Créer.", true);
+      return;
+    }
+
+    createCompBtn.disabled = true;
+    try {
+      const supabase = getSupabaseClient();
+      const today = new Date().toISOString().slice(0, 10);
+      const { data, error } = await supabase
+        .from("competitions")
+        .insert([{
+          name,
+          competition_date: today,
+          status: "open",
+          discipline: "darts",
+          published: false
+        }])
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      newCompInput.value = "";
+      showQuickMsg(`Tournoi "${name}" créé !`);
+      await loadCompetitions(data.id);
+    } catch (err) {
+      showQuickMsg("Erreur création tournoi : " + (err.message || err), true);
+    } finally {
+      createCompBtn.disabled = false;
+    }
+  });
+
+  quickForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const competitionId = compSelect.value;
+    if (!competitionId) {
+      showQuickMsg("Créez ou sélectionnez d'abord un tournoi ci-dessus.", true);
+      return;
+    }
+
+    const firstName = document.getElementById("p-firstname").value.trim();
+    const lastName = document.getElementById("p-lastname").value.trim().toUpperCase();
+    const email = document.getElementById("p-email").value.trim() || null;
+
+    if (!firstName || !lastName) {
+      showQuickMsg("Le prénom et le nom sont obligatoires.", true);
+      return;
+    }
+
+    const addBtn = document.getElementById("add-player-btn");
+    addBtn.disabled = true;
+
+    try {
+      const supabase = getSupabaseClient();
+      const guestCode = "INV-" + Math.floor(100000 + Math.random() * 900000);
+
+      const { data: player, error: playerErr } = await supabase
+        .from("players")
+        .insert([{
+          arena_id: guestCode,
+          first_name: firstName,
+          last_name: lastName,
+          email,
+          active: true,
+          ranking_points: 0
+        }])
+        .select("id")
+        .single();
+
+      if (playerErr) throw playerErr;
+
+      const { error: regErr } = await supabase
+        .from("registrations")
+        .insert([{
+          competition_id: competitionId,
+          player_id: player.id,
+          status: "confirmed"
+        }]);
+
+      if (regErr) throw regErr;
+
+      quickForm.reset();
+      showQuickMsg(`${firstName} ${lastName} (${guestCode}) ajouté et inscrit !`);
+      await loadRegistrations(competitionId);
+    } catch (err) {
+      showQuickMsg("Erreur inscription joueur : " + (err.message || err), true);
+    } finally {
+      addBtn.disabled = false;
+    }
+  });
+
   (async () => {
     try {
       const session = await getCurrentSession();
@@ -525,6 +699,7 @@ Matchs gagnés
       if (session && session.user) {
         sessionBadge.textContent = session.user.email || "Compte connecté";
         demoNotice.style.display = "block";
+        await loadCompetitions();
         return;
       }
 
