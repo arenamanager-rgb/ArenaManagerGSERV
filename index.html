@@ -1,517 +1,506 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Arena Manager by GSERV</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Inter',sans-serif;
-}
-
-body{
-
-background:
-radial-gradient(circle at center,
-#233f8d 0%,
-#0f172a 45%,
-#020617 100%);
-
-height:100vh;
-
-overflow:hidden;
-
-color:white;
-
-position:relative;
-}
-
-body::before{
-
-content:"";
-
-position:absolute;
-
-top:50%;
-left:50%;
-
-transform:translate(-50%,-50%);
-
-width:650px;
-height:650px;
-
-background-image:url("assets/logo-icon.png");
-
-background-repeat:no-repeat;
-background-position:center;
-background-size:contain;
-
-opacity:0.05;
-
-pointer-events:none;
-}
-
-nav{
-
-display:flex;
-justify-content:space-between;
-align-items:center;
-
-padding:20px 60px;
-
-position:relative;
-z-index:5;
-}
-
-.logo img{
-
-height:120px;
-width:auto;
-}
-
-nav ul{
-
-display:flex;
-
-gap:35px;
-
-list-style:none;
-}
-
-nav a{
-
-color:#E2E8F0;
-
-text-decoration:none;
-
-font-weight:500;
-}
-
-.hero{
-
-max-width:1450px;
-
-margin:auto;
-
-height:calc(100vh - 130px);
-
-display:grid;
-
-grid-template-columns:1.1fr 0.9fr;
-
-align-items:center;
-
-gap:50px;
-
-padding:0 60px;
-
-position:relative;
-z-index:5;
-}
-
-.tag{
-
-display:inline-block;
-
-padding:10px 18px;
-
-background:rgba(37,99,235,.15);
-
-border:1px solid rgba(37,99,235,.35);
-
-border-radius:50px;
-
-color:#60A5FA;
-
-margin-bottom:20px;
-}
-
-h1{
-
-font-size:64px;
-
-line-height:1;
-
-font-weight:900;
-
-margin-bottom:24px;
-}
-
-.blue{
-
-color:#3B82F6;
-}
-
-.description{
-
-font-size:21px;
-
-line-height:1.8;
-
-color:#CBD5E1;
-
-max-width:650px;
-
-margin-bottom:30px;
-}
-
-.stats{
-
-display:flex;
-
-gap:16px;
-
-margin-bottom:30px;
-}
-
-.stat{
-
-background:rgba(255,255,255,.06);
-
-padding:18px 22px;
-
-border-radius:16px;
-
-min-width:170px;
-}
-
-.number{
-
-font-size:38px;
-
-font-weight:800;
-}
-
-.label{
-
-margin-top:5px;
-
-color:#94A3B8;
-
-font-size:14px;
-}
-
-.buttons{
-
-display:flex;
-
-gap:15px;
-}
-
-.primary{
-
-background:#2563EB;
-
-padding:15px 28px;
-
-border-radius:12px;
-
-color:white;
-
-text-decoration:none;
-
-font-weight:700;
-}
-
-.secondary{
-
-background:rgba(255,255,255,.10);
-
-padding:15px 28px;
-
-border-radius:12px;
-
-color:white;
-
-text-decoration:none;
-
-font-weight:700;
-}
-
-.login-card{
-
-background:white;
-
-color:#0f172a;
-
-padding:30px;
-
-border-radius:26px;
-
-box-shadow:0 40px 80px rgba(0,0,0,.35);
-
-max-width:460px;
-}
-
-.login-card h2{
-
-font-size:34px;
-
-margin-bottom:10px;
-}
-
-.login-card p{
-
-margin-bottom:20px;
-
-color:#64748B;
-}
-
-input{
-
-width:100%;
-
-padding:15px;
-
-border-radius:10px;
-
-border:1px solid #CBD5E1;
-
-margin-bottom:14px;
-}
-
-button{
-
-width:100%;
-
-padding:15px;
-
-border:none;
-
-border-radius:10px;
-
-font-weight:700;
-
-cursor:pointer;
-}
-
-.connexion{
-
-background:#2563EB;
-
-color:white;
-}
-
-.partner{
-
-margin-top:25px;
-
-padding-top:20px;
-
-border-top:1px solid #E5E7EB;
-}
-
-.partner strong{
-
-display:block;
-
-margin-top:5px;
-}
-
-.features{
-
-display:grid;
-
-grid-template-columns:repeat(2,1fr);
-
-gap:12px;
-
-margin-top:20px;
-}
-
-.feature{
-
-background:#F8FAFC;
-
-padding:12px;
-
-border-radius:10px;
-
-font-size:14px;
-}
-
-@media(max-width:1200px){
-
-body{
-
-overflow:auto;
-}
-
-.hero{
-
-grid-template-columns:1fr;
-
-height:auto;
-
-padding:30px;
-}
-
-nav{
-
-padding:20px;
-}
-
-nav ul{
-
-display:none;
-}
-
-h1{
-
-font-size:48px;
-}
-
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena Manager by GSERV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #233f8d 0%, #0f172a 45%, #020617 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: white;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 650px;
+      height: 650px;
+      background-image: url("assets/logo-icon.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      opacity: 0.05;
+      pointer-events: none;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .logo img {
+      height: 120px;
+      width: auto;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    nav a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hero {
+      max-width: 1450px;
+      margin: auto;
+      min-height: calc(100vh - 160px);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+      padding: 0 60px 30px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 10px 18px;
+      background: rgba(37, 99, 235, .15);
+      border: 1px solid rgba(37, 99, 235, .35);
+      border-radius: 50px;
+      color: #60A5FA;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 64px;
+      line-height: 1;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .blue {
+      color: #3B82F6;
+    }
+
+    .description {
+      font-size: 21px;
+      line-height: 1.8;
+      color: #CBD5E1;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, .06);
+      padding: 18px 22px;
+      border-radius: 16px;
+      min-width: 170px;
+    }
+
+    .number {
+      font-size: 38px;
+      font-weight: 800;
+    }
+
+    .label {
+      margin-top: 5px;
+      color: #94A3B8;
+      font-size: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .primary {
+      background: #2563EB;
+      padding: 15px 28px;
+      border-radius: 12px;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .secondary {
+      background: rgba(255, 255, 255, .10);
+      padding: 15px 28px;
+      border-radius: 12px;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .login-card {
+      background: white;
+      color: #0f172a;
+      padding: 30px;
+      border-radius: 26px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, .35);
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .login-card h2 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .login-card p {
+      margin-bottom: 18px;
+      color: #64748B;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #0f172a;
+      color: white;
+      border-color: #0f172a;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    button.connexion {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #2563EB;
+      color: white;
+      font-size: 15px;
+    }
+
+    .extra-actions {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #2563EB;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .auth-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .auth-msg.error {
+      display: block;
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #DC2626;
+    }
+
+    .auth-msg.success {
+      display: block;
+      background: #EFF6FF;
+      color: #0f172a;
+      border: 1px solid #2563EB;
+    }
+
+    .partner {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #E5E7EB;
+    }
+
+    .partner strong {
+      display: block;
+      margin-top: 5px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .feature {
+      background: #F8FAFC;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    @media(max-width: 1200px) {
+      .hero {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 30px 20px;
+      }
+
+      nav {
+        padding: 20px;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<nav>
-
-<div class="logo">
-
-<img src="assets/logo-icon.png" alt="Arena Manager">
-
-</div>
-
-<ul>
-
-<li><a href="#">Fonctionnalités</a></li>
-
-<li><a href="#">Compétitions</a></li>
-
-<li><a href="#">Classements</a></li>
-
-<li><a href="#">Clubs</a></li>
-
-<li><a href="#">Connexion</a></li>
-
-</ul>
-
-</nav>
-
-<section class="hero">
-
-<div>
-
-<div class="tag">
-🏆 Plateforme fédérale sportive nouvelle génération
-</div>
-
-<h1>
-
-Compétitions.<br>
-
-<span class="blue">Classements.</span><br>
-
-Licenciés.
-
-</h1>
-
-<div class="description">
-
-Arena Manager centralise la gestion des compétitions, des clubs, des licenciés et des classements sportifs dans une plateforme unique pensée pour les fédérations et les organisateurs.
-
-</div>
-
-<div class="stats">
-
-<div class="stat">
-
-<div class="number">120</div>
-
-<div class="label">Licenciés</div>
-
-</div>
-
-<div class="stat">
-
-<div class="number">20</div>
-
-<div class="label">Clubs</div>
-
-</div>
-
-<div class="stat">
-
-<div class="number">1</div>
-
-<div class="label">Partenaire</div>
-
-</div>
-
-</div>
-
-<div class="buttons">
-
-<a href="dashboard.html" class="primary">
-Découvrir Arena Manager
-</a>
-
-<a href="dashboard.html" class="secondary">
-Voir la démonstration
-</a>
-
-</div>
-
-</div>
-
-<div class="login-card">
-
-<h2>Connexion</h2>
-
-<p>
-
-Accédez à votre espace Arena Manager.
-
-</p>
-
-<input type="email" placeholder="Adresse email">
-
-<input type="password" placeholder="Mot de passe">
-
-<button class="connexion">
-
-Se connecter
-
-</button>
-
-<div class="partner">
-
-🤝 Partenaire officiel
-
-<strong>Comité Manche Darts</strong>
-
-</div>
-
-<div class="features">
-
-<div class="feature">🏆 Tournois</div>
-
-<div class="feature">👤 Licenciés</div>
-
-<div class="feature">📈 Classements</div>
-
-<div class="feature">🏛 Clubs</div>
-
-</div>
-
-</div>
-
-</section>
-
+  <nav>
+    <div class="logo">
+      <img src="assets/logo-icon.png" alt="Arena Manager">
+    </div>
+    <ul>
+      <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+      <li><a href="dashboard.html">Espace membre</a></li>
+      <li><a href="#connexion">Connexion</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="tag">
+        🏆 Plateforme fédérale sportive nouvelle génération
+      </div>
+
+      <h1>
+        Compétitions.<br>
+        <span class="blue">Classements.</span><br>
+        Licenciés.
+      </h1>
+
+      <div class="description">
+        Arena Manager centralise la gestion des compétitions, des clubs, des licenciés et des classements sportifs dans une plateforme unique pensée pour les fédérations et les organisateurs.
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="number">120</div>
+          <div class="label">Licenciés</div>
+        </div>
+        <div class="stat">
+          <div class="number">20</div>
+          <div class="label">Clubs</div>
+        </div>
+        <div class="stat">
+          <div class="number">1</div>
+          <div class="label">Partenaire</div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <a href="dashboard.html" class="primary">
+          Découvrir Arena Manager
+        </a>
+        <a href="dashboard.html?demo=1" class="secondary">
+          Voir la démonstration
+        </a>
+      </div>
+    </div>
+
+    <div class="login-card" id="connexion">
+      <h2 id="card-title">Connexion</h2>
+      <p id="card-subtitle">Accédez à votre espace Arena Manager.</p>
+
+      <div class="mode-switch">
+        <button type="button" id="btn-mode-login" class="mode-btn active">Connexion</button>
+        <button type="button" id="btn-mode-signup" class="mode-btn">Créer un compte</button>
+      </div>
+
+      <form id="login-form">
+        <input type="text" id="fullname-input" placeholder="Nom complet" style="display: none;">
+        <input type="email" id="email-input" placeholder="Adresse email" required>
+        <input type="password" id="password-input" placeholder="Mot de passe" required minlength="6">
+        <button type="submit" id="submit-auth-btn" class="connexion">
+          Se connecter
+        </button>
+      </form>
+
+      <div class="extra-actions">
+        <button type="button" id="forgot-password-btn" class="link-btn">Mot de passe oublié ?</button>
+      </div>
+
+      <div id="auth-message" class="auth-msg"></div>
+
+      <div class="partner">
+        🤝 Partenaire officiel
+        <strong>Comité Manche Darts</strong>
+      </div>
+
+      <div class="features" id="fonctionnalites">
+        <div class="feature">🏆 Tournois</div>
+        <div class="feature">👤 Licenciés</div>
+        <div class="feature">📈 Classements</div>
+        <div class="feature">🏛 Clubs</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import {
+      signInWithEmail,
+      signUpWithEmail,
+      requestPasswordReset,
+      getCurrentSession
+    } from "./auth.js";
+    import { DASHBOARD_REDIRECT_URL } from "./supabase-config.js";
+
+    const btnLogin = document.getElementById("btn-mode-login");
+    const btnSignup = document.getElementById("btn-mode-signup");
+    const cardTitle = document.getElementById("card-title");
+    const cardSubtitle = document.getElementById("card-subtitle");
+    const fullnameInput = document.getElementById("fullname-input");
+    const emailInput = document.getElementById("email-input");
+    const passwordInput = document.getElementById("password-input");
+    const submitBtn = document.getElementById("submit-auth-btn");
+    const forgotBtn = document.getElementById("forgot-password-btn");
+    const form = document.getElementById("login-form");
+    const msgBox = document.getElementById("auth-message");
+
+    let mode = "login";
+
+    function setMessage(text, isError = false) {
+      msgBox.textContent = text;
+      msgBox.className = "auth-msg " + (isError ? "error" : "success");
+    }
+
+    function clearMessage() {
+      msgBox.textContent = "";
+      msgBox.className = "auth-msg";
+    }
+
+    function switchMode(nextMode) {
+      mode = nextMode;
+      clearMessage();
+      if (mode === "login") {
+        btnLogin.classList.add("active");
+        btnSignup.classList.remove("active");
+        cardTitle.textContent = "Connexion";
+        cardSubtitle.textContent = "Accédez à votre espace Arena Manager.";
+        fullnameInput.style.display = "none";
+        submitBtn.textContent = "Se connecter";
+      } else {
+        btnSignup.classList.add("active");
+        btnLogin.classList.remove("active");
+        cardTitle.textContent = "Créer un compte";
+        cardSubtitle.textContent = "Inscrivez-vous sur Arena Manager.";
+        fullnameInput.style.display = "block";
+        submitBtn.textContent = "Créer mon compte";
+      }
+    }
+
+    btnLogin.addEventListener("click", () => switchMode("login"));
+    btnSignup.addEventListener("click", () => switchMode("signup"));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMessage();
+      submitBtn.disabled = true;
+
+      try {
+        if (mode === "login") {
+          await signInWithEmail({
+            email: emailInput.value,
+            password: passwordInput.value
+          });
+          window.location.href = DASHBOARD_REDIRECT_URL;
+        } else {
+          const res = await signUpWithEmail({
+            email: emailInput.value,
+            password: passwordInput.value,
+            fullName: fullnameInput.value
+          });
+          if (res.session) {
+            window.location.href = DASHBOARD_REDIRECT_URL;
+          } else {
+            setMessage("Compte créé ! Vérifiez votre boîte e-mail pour confirmer votre compte.");
+          }
+        }
+      } catch (err) {
+        setMessage(err.message || "Erreur lors de l'authentification.", true);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    forgotBtn.addEventListener("click", async () => {
+      clearMessage();
+      const email = emailInput.value.trim();
+      if (!email) {
+        setMessage("Saisissez d'abord votre adresse email ci-dessus.", true);
+        return;
+      }
+      try {
+        await requestPasswordReset(email);
+        setMessage("E-mail de réinitialisation envoyé si l'adresse existe.");
+      } catch (err) {
+        setMessage(err.message || "Impossible d'envoyer l'e-mail.", true);
+      }
+    });
+
+    getCurrentSession().then((session) => {
+      if (session) {
+        window.location.href = DASHBOARD_REDIRECT_URL;
+      }
+    }).catch(() => {});
+  </script>
 </body>
-
 </html>
