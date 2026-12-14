@@ -140,6 +140,25 @@ font-size:14px;
 margin-bottom:24px;
 }
 
+.error-notice{
+
+background:#FEF2F2;
+color:#DC2626;
+border:1px solid #DC2626;
+padding:14px 16px;
+border-radius:12px;
+font-size:14px;
+margin-bottom:24px;
+display:none;
+}
+
+.error-notice a{
+
+color:#0F172A;
+font-weight:700;
+text-decoration:underline;
+}
+
 .cards{
 
 display:grid;
@@ -327,7 +346,9 @@ Bienvenue sur Arena Manager
 
 </div>
 
-<div id="demo-notice" class="demo-notice">
+<div id="error-notice" class="error-notice"></div>
+
+<div id="demo-notice" class="demo-notice" style="display: none;">
 
 Aperçu de démonstration : les statistiques, la prochaine compétition, le palmarès et l'historique affichés ci-dessous sont des exemples fictifs en attendant la liaison avec les données réelles Supabase.
 
@@ -477,29 +498,55 @@ Matchs gagnés
 
   const sessionBadge = document.getElementById("session-badge");
   const logoutBtn = document.getElementById("logout-btn");
+  const demoNotice = document.getElementById("demo-notice");
+  const errorNotice = document.getElementById("error-notice");
+
+  function showAuthWarning(message) {
+    errorNotice.innerHTML = `${message} <a href="${LOGIN_REDIRECT_URL}">Retourner sur la page de connexion</a> ou <a href="dashboard.html?demo=1">ouvrir l'aperçu démo</a>.`;
+    errorNotice.style.display = "block";
+  }
 
   logoutBtn.addEventListener("click", async () => {
     if (isDemo) {
       window.location.href = LOGIN_REDIRECT_URL;
       return;
     }
-    await signOutUser(LOGIN_REDIRECT_URL);
+    try {
+      await signOutUser(LOGIN_REDIRECT_URL);
+    } catch (err) {
+      window.location.href = LOGIN_REDIRECT_URL;
+    }
   });
 
   (async () => {
-    const session = await getCurrentSession().catch(() => null);
+    try {
+      const session = await getCurrentSession();
 
-    if (session && session.user) {
-      sessionBadge.textContent = session.user.email || "Compte connecté";
-      return;
+      if (session && session.user) {
+        sessionBadge.textContent = session.user.email || "Compte connecté";
+        demoNotice.style.display = "block";
+        return;
+      }
+
+      if (isDemo) {
+        sessionBadge.textContent = "Mode démonstration";
+        demoNotice.style.display = "block";
+        return;
+      }
+
+      sessionBadge.textContent = "Non connecté";
+      showAuthWarning("Aucune session active détectée sur ce navigateur.");
+    } catch (err) {
+      if (isDemo) {
+        sessionBadge.textContent = "Mode démonstration";
+        demoNotice.style.display = "block";
+        return;
+      }
+      sessionBadge.textContent = "Erreur auth";
+      showAuthWarning(
+        `Problème de connexion Supabase : ${err && err.message ? err.message : "vérifiez la configuration"} —`
+      );
     }
-
-    if (isDemo) {
-      sessionBadge.textContent = "Mode démonstration";
-      return;
-    }
-
-    window.location.href = LOGIN_REDIRECT_URL;
   })();
 </script>
 
