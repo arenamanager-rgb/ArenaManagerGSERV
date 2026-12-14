@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Arena Manager - Dashboard</title>
+<title>Arena Manager - Live Tournoi</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -33,6 +33,18 @@ height:100vh;
 background:#0F172A;
 padding:25px;
 color:white;
+z-index:20;
+transition:transform 0.2s ease;
+}
+
+body.tv-mode .sidebar{
+transform:translateX(-100%);
+}
+
+body.tv-mode .main{
+margin-left:0;
+max-width:1400px;
+margin-inline:auto;
 }
 
 .sidebar img{
@@ -56,7 +68,8 @@ color:#60A5FA;
 
 .main{
 margin-left:260px;
-padding:35px;
+padding:30px;
+transition:margin-left 0.2s ease;
 }
 
 .header{
@@ -65,55 +78,57 @@ justify-content:space-between;
 align-items:center;
 gap:16px;
 flex-wrap:wrap;
-margin-bottom:24px;
+margin-bottom:20px;
 }
 
 .title{
-font-size:36px;
+font-size:32px;
 font-weight:800;
 }
 
 .subtitle{
-margin-top:5px;
+margin-top:4px;
 color:#64748B;
+font-size:14px;
 }
 
 .session-box{
 display:flex;
 align-items:center;
-gap:12px;
+gap:10px;
 flex-wrap:wrap;
 }
 
 .session-badge{
 background:white;
 color:#0F172A;
-padding:10px 14px;
+padding:9px 14px;
 border-radius:10px;
-font-size:14px;
+font-size:13px;
 font-weight:600;
 border:1px solid #CBD5E1;
+}
+
+.btn-tv{
+background:#1E293B;
+color:white;
+border:none;
+padding:10px 14px;
+border-radius:10px;
+font-size:13px;
+font-weight:700;
+cursor:pointer;
 }
 
 .logout-btn{
 background:#DC2626;
 color:white;
 border:none;
-padding:11px 16px;
+padding:10px 14px;
 border-radius:10px;
-font-size:14px;
+font-size:13px;
 font-weight:700;
 cursor:pointer;
-}
-
-.demo-notice{
-background:#EFF6FF;
-color:#0F172A;
-border:1px solid #2563EB;
-padding:12px 16px;
-border-radius:12px;
-font-size:14px;
-margin-bottom:24px;
 }
 
 .error-notice{
@@ -123,7 +138,7 @@ border:1px solid #DC2626;
 padding:14px 16px;
 border-radius:12px;
 font-size:14px;
-margin-bottom:24px;
+margin-bottom:20px;
 display:none;
 }
 
@@ -133,82 +148,96 @@ font-weight:700;
 text-decoration:underline;
 }
 
-.cards{
+.kpi-bar{
 display:grid;
 grid-template-columns:repeat(4,1fr);
-gap:20px;
-margin-bottom:25px;
+gap:16px;
+margin-bottom:20px;
 }
 
-.card{
+.kpi{
 background:white;
-padding:25px;
-border-radius:18px;
+padding:20px;
+border-radius:16px;
 box-shadow:0 2px 10px rgba(0,0,0,0.05);
 }
 
-.number{
-font-size:38px;
+.kpi-val{
+font-size:32px;
 font-weight:800;
 color:#2563EB;
 }
 
-.label{
-margin-top:6px;
+.kpi-lbl{
+margin-top:4px;
 color:#64748B;
+font-size:13px;
+font-weight:500;
 }
 
-.big-card{
+.panel{
 background:white;
-padding:30px;
+padding:24px;
 border-radius:18px;
 margin-bottom:20px;
 box-shadow:0 2px 10px rgba(0,0,0,0.05);
 }
 
-.quick-grid{
+.panel-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:16px;
+}
+
+.panel-head h2{
+font-size:20px;
+font-weight:800;
+}
+
+.two-cols{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:24px;
-margin-top:18px;
+gap:20px;
 }
 
-.form-box{
+.box{
 background:#F8FAFC;
-padding:20px;
-border-radius:14px;
 border:1px solid #E2E8F0;
+border-radius:14px;
+padding:18px;
 }
 
-.form-box h3{
-font-size:17px;
+.box h3{
+font-size:16px;
+font-weight:700;
 margin-bottom:12px;
-color:#0F172A;
 }
 
-.field-row{
+.row-2{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:10px;
-margin-bottom:10px;
 }
 
-.am-input, .am-select{
+.inp, .sel{
 width:100%;
-padding:12px 14px;
+padding:11px 13px;
 border-radius:10px;
 border:1px solid #CBD5E1;
-font-size:14px;
 background:white;
 color:#0F172A;
+font-size:14px;
 margin-bottom:10px;
 }
 
-.am-btn-primary{
+.btn-blue{
 background:#2563EB;
 color:white;
 border:none;
-padding:12px 18px;
+padding:11px 16px;
 border-radius:10px;
 font-size:14px;
 font-weight:700;
@@ -216,19 +245,30 @@ cursor:pointer;
 width:100%;
 }
 
-.am-btn-secondary{
+.btn-dark{
 background:#0F172A;
 color:white;
 border:none;
 padding:10px 14px;
 border-radius:10px;
 font-size:13px;
-font-weight:600;
+font-weight:700;
 cursor:pointer;
 white-space:nowrap;
 }
 
-.quick-msg{
+.btn-green{
+background:#16A34A;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+font-size:12px;
+font-weight:700;
+cursor:pointer;
+}
+
+.msg-box{
 margin-top:10px;
 padding:10px 12px;
 border-radius:10px;
@@ -237,32 +277,31 @@ display:none;
 word-break:break-word;
 }
 
-.quick-msg.ok{
+.msg-box.ok{
 display:block;
 background:#EFF6FF;
 color:#0F172A;
 border:1px solid #2563EB;
 }
 
-.quick-msg.err{
+.msg-box.err{
 display:block;
 background:#FEF2F2;
 color:#DC2626;
 border:1px solid #DC2626;
 }
 
-.player-list{
-list-style:none;
-margin-top:10px;
-max-height:280px;
+.scroll-list{
+max-height:300px;
 overflow-y:auto;
+margin-top:8px;
 }
 
-.player-item{
+.list-row{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:8px;
+gap:10px;
 padding:10px 12px;
 background:white;
 border:1px solid #E2E8F0;
@@ -271,53 +310,65 @@ margin-bottom:8px;
 font-size:14px;
 }
 
-.pill-guest{
+.tag{
 background:#DBEAFE;
 color:#1D4ED8;
 padding:3px 9px;
 border-radius:999px;
-font-size:12px;
+font-size:11px;
 font-weight:700;
 white-space:nowrap;
 }
 
-.upcoming{
-background:#2563EB;
-color:white;
-padding:25px;
-border-radius:15px;
-margin-top:20px;
-}
-
-.results{
-margin-top:20px;
-}
-
-.result{
-padding:18px;
-border-bottom:1px solid #E5E7EB;
-}
-
-.result:last-child{
-border-bottom:none;
-}
-
-.badges{
+.match-card{
 display:flex;
-gap:10px;
+justify-content:space-between;
+align-items:center;
+gap:12px;
 flex-wrap:wrap;
-margin-top:20px;
+padding:12px 14px;
+background:#F8FAFC;
+border:1px solid #E2E8F0;
+border-radius:12px;
+margin-bottom:10px;
 }
 
-.badge{
-background:#DBEAFE;
-color:#1D4ED8;
-padding:8px 15px;
-border-radius:50px;
+.score-inputs{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.score-num{
+width:56px;
+padding:7px;
+border-radius:8px;
+border:1px solid #CBD5E1;
+text-align:center;
+font-weight:700;
 font-size:14px;
 }
 
-@media(max-width:1200px){
+table.standings{
+width:100%;
+border-collapse:collapse;
+margin-top:8px;
+font-size:14px;
+}
+
+table.standings th, table.standings td{
+padding:10px 12px;
+text-align:left;
+border-bottom:1px solid #E2E8F0;
+}
+
+table.standings th{
+color:#64748B;
+font-size:12px;
+text-transform:uppercase;
+}
+
+@media(max-width:1100px){
 .sidebar{
 position:static;
 width:100%;
@@ -325,12 +376,9 @@ height:auto;
 }
 .main{
 margin-left:0;
-padding:20px;
+padding:18px;
 }
-.cards{
-grid-template-columns:repeat(2,1fr);
-}
-.quick-grid, .field-row{
+.kpi-bar, .two-cols, .row-2{
 grid-template-columns:1fr;
 }
 }
@@ -342,151 +390,146 @@ grid-template-columns:1fr;
 <body>
 
 <div class="sidebar">
-
 <img src="assets/logo-icon.png" alt="Arena Manager">
-
 <ul>
-<li>🏠 Dashboard</li>
+<li>🎯 Soirée Bar (Live)</li>
 <li>🏆 Compétitions</li>
-<li>📅 Calendrier</li>
-<li>📈 Classements</li>
-<li>👤 Mon profil</li>
-<li>🏛 Clubs</li>
-<li>🏅 Hall of Fame</li>
-<li>⚙ Paramètres</li>
+<li>👥 Joueurs</li>
+<li>📊 Classement Live</li>
 </ul>
-
 </div>
 
 <div class="main">
 
 <div class="header">
-
 <div>
-<div class="title">Bonjour Thomas 👋</div>
-<div class="subtitle">Bienvenue sur Arena Manager</div>
+<div class="title">Arena Manager — Soirée Bar</div>
+<div class="subtitle">Gestion tournoi en temps réel (joueurs licenciés et non licenciés)</div>
 </div>
 
 <div class="session-box">
-<span id="session-badge" class="session-badge">Vérification session...</span>
+<span id="session-badge" class="session-badge">Vérification...</span>
+<button type="button" id="tv-mode-btn" class="btn-tv">⛶ Mode Affichage</button>
 <button type="button" id="logout-btn" class="logout-btn">Déconnexion</button>
 </div>
-
 </div>
 
 <div id="error-notice" class="error-notice"></div>
 
-<div id="demo-notice" class="demo-notice" style="display: none;">
-Aperçu de démonstration : les statistiques ci-dessous sont des exemples de présentation. Le module d'inscription rapide ci-dessous écrit directement dans Supabase lorsque vous êtes connecté.
+<div class="kpi-bar">
+<div class="kpi">
+<div class="kpi-val" id="kpi-players">0</div>
+<div class="kpi-lbl">Joueurs inscrits</div>
+</div>
+<div class="kpi">
+<div class="kpi-val" id="kpi-matches-done">0 / 0</div>
+<div class="kpi-lbl">Matchs joués</div>
+</div>
+<div class="kpi">
+<div class="kpi-val" id="kpi-leader">—</div>
+<div class="kpi-lbl">Leader provisoire</div>
+</div>
+<div class="kpi">
+<div class="kpi-val" id="kpi-status">Prêt</div>
+<div class="kpi-lbl">État du tournoi</div>
+</div>
 </div>
 
-<div class="big-card" id="quick-register-section">
-
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-<div>
-<h2>🎯 Inscription rapide sur place (Tournoi Bar / Non licenciés)</h2>
-<p class="subtitle">Ajoutez un joueur sans compte ni licence et inscrivez-le directement au tournoi sélectionné.</p>
-</div>
-<button type="button" id="refresh-data-btn" class="am-btn-secondary">↻ Rafraîchir Supabase</button>
+<div class="panel">
+<div class="panel-head">
+<h2>1. Tournoi &amp; Inscription Express (Sur place / Non licenciés)</h2>
+<button type="button" id="refresh-all-btn" class="btn-dark">↻ Actualiser</button>
 </div>
 
-<div class="quick-grid">
+<div class="two-cols">
 
-<div class="form-box">
-<h3>1. Tournoi &amp; Nouveau joueur</h3>
+<div class="box">
+<h3>Tournoi actif ou création rapide</h3>
 
-<label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;">Compétition active</label>
-<select id="competition-select" class="am-select">
-<option value="">Chargement des compétitions...</option>
+<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Sélectionner un tournoi</label>
+<select id="comp-select" class="sel">
+<option value="">Chargement...</option>
 </select>
 
-<div style="display:flex;gap:8px;margin-bottom:14px;">
-<input type="text" id="new-comp-name" class="am-input" style="margin-bottom:0;" placeholder="Nom d'un nouveau tournoi (ex: Open Bar)">
-<button type="button" id="create-comp-btn" class="am-btn-secondary">Créer</button>
+<div class="row-2">
+<input type="text" id="new-comp-name" class="inp" style="margin-bottom:0;" placeholder="Nom du tournoi (ex: Tournoi du Bar)">
+<input type="number" id="new-comp-boards" class="inp" style="margin-bottom:0;" placeholder="Nb cibles (ex: 4)" min="1" max="32" value="4">
 </div>
 
-<form id="quick-player-form">
-<div class="field-row">
-<input type="text" id="p-firstname" class="am-input" style="margin-bottom:0;" placeholder="Prénom *" required>
-<input type="text" id="p-lastname" class="am-input" style="margin-bottom:0;" placeholder="NOM *" required>
+<button type="button" id="create-comp-btn" class="btn-dark" style="width:100%;margin-top:10px;">
++ Créer ce tournoi maintenant
+</button>
+
+<hr style="border:none;border-top:1px solid #E2E8F0;margin:16px 0;">
+
+<h3>Ajouter un joueur non licencié (10 secondes)</h3>
+<form id="guest-form">
+<div class="row-2">
+<input type="text" id="g-first" class="inp" style="margin-bottom:0;" placeholder="Prénom *" required>
+<input type="text" id="g-last" class="inp" style="margin-bottom:0;" placeholder="NOM *" required>
 </div>
-<input type="email" id="p-email" class="am-input" placeholder="Email (facultatif)">
-<button type="submit" id="add-player-btn" class="am-btn-primary">
-+ Ajouter et inscrire au tournoi
+<input type="text" id="g-nick" class="inp" style="margin-top:10px;" placeholder="Surnom / Bar / Club (facultatif)">
+<button type="submit" id="add-guest-btn" class="btn-blue">
++ Ajouter joueur invité &amp; inscrire
 </button>
 </form>
 
-<div id="quick-msg" class="quick-msg"></div>
+<div id="msg-box" class="msg-box"></div>
 </div>
 
-<div class="form-box">
-<h3>2. Joueurs inscrits sur ce tournoi (<span id="reg-count">0</span>)</h3>
-<ul id="registered-list" class="player-list">
-<li class="subtitle">Sélectionnez ou créez un tournoi pour voir les inscrits.</li>
-</ul>
+<div class="box">
+<h3>Joueurs inscrits (<span id="reg-count">0</span>) &amp; Action rapide</h3>
+
+<div style="display:flex;gap:8px;margin-bottom:10px;">
+<select id="existing-player-select" class="sel" style="margin-bottom:0;">
+<option value="">— Inscrire un joueur déjà en base —</option>
+</select>
+<button type="button" id="add-existing-btn" class="btn-dark">Inscrire</button>
 </div>
 
+<button type="button" id="generate-matches-btn" class="btn-blue" style="margin-bottom:12px;">
+⚡ Générer les matchs (Poules / Rencontres)
+</button>
+
+<div id="registered-list" class="scroll-list">
+<p class="subtitle">Aucun joueur inscrit.</p>
 </div>
-
-</div>
-
-<div class="cards">
-
-<div class="card">
-<div class="number">#12</div>
-<div class="label">Classement National</div>
-</div>
-
-<div class="card">
-<div class="number">1542</div>
-<div class="label">Points Saison</div>
-</div>
-
-<div class="card">
-<div class="number">18</div>
-<div class="label">Tournois joués</div>
-</div>
-
-<div class="card">
-<div class="number">84</div>
-<div class="label">Matchs gagnés</div>
 </div>
 
 </div>
+</div>
 
-<div class="big-card">
-<h2>🏆 Prochaine compétition</h2>
-<div class="upcoming">
-<strong>Open de Normandie</strong>
-<br><br>
-📅 Samedi 20 février
-<br>
-🎯 Cible 12
-<br>
-👥 Poule C
-<br>
-⏰ Premier match : 09h00
+<div class="two-cols">
+
+<div class="panel">
+<div class="panel-head">
+<h2>2. Saisie des scores en direct</h2>
+</div>
+<div id="matches-list">
+<p class="subtitle">Générez ou chargez les matchs du tournoi pour saisir les scores.</p>
 </div>
 </div>
 
-<div class="big-card">
-<h2>🎖️ Palmarès</h2>
-<div class="badges">
-<div class="badge">🏆 4 titres</div>
-<div class="badge">🥈 7 finales</div>
-<div class="badge">🥉 12 demi-finales</div>
-<div class="badge">🎯 100 matchs</div>
+<div class="panel">
+<div class="panel-head">
+<h2>3. Classement instantané</h2>
 </div>
+<table class="standings">
+<thead>
+<tr>
+<th>#</th>
+<th>Joueur</th>
+<th>J</th>
+<th>V</th>
+<th>Pts</th>
+</tr>
+</thead>
+<tbody id="standings-body">
+<tr><td colspan="5" class="subtitle">En attente de résultats...</td></tr>
+</tbody>
+</table>
 </div>
 
-<div class="big-card">
-<h2>📚 Historique récent</h2>
-<div class="results">
-<div class="result">🥇 Open Bretagne</div>
-<div class="result">🥈 Masters Caen</div>
-<div class="result">🥉 Coupe Normandie</div>
-<div class="result">🏅 Open Rouen</div>
-</div>
 </div>
 
 </div>
@@ -498,28 +541,39 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
 
   const sessionBadge = document.getElementById("session-badge");
   const logoutBtn = document.getElementById("logout-btn");
-  const refreshBtn = document.getElementById("refresh-data-btn");
-  const demoNotice = document.getElementById("demo-notice");
+  const tvBtn = document.getElementById("tv-mode-btn");
+  const refreshBtn = document.getElementById("refresh-all-btn");
   const errorNotice = document.getElementById("error-notice");
+  const msgBox = document.getElementById("msg-box");
 
-  const compSelect = document.getElementById("competition-select");
-  const newCompInput = document.getElementById("new-comp-name");
+  const compSelect = document.getElementById("comp-select");
+  const newCompName = document.getElementById("new-comp-name");
+  const newCompBoards = document.getElementById("new-comp-boards");
   const createCompBtn = document.getElementById("create-comp-btn");
-  const quickForm = document.getElementById("quick-player-form");
-  const quickMsg = document.getElementById("quick-msg");
-  const regList = document.getElementById("registered-list");
-  const regCount = document.getElementById("reg-count");
+
+  const guestForm = document.getElementById("guest-form");
+  const existingSelect = document.getElementById("existing-player-select");
+  const addExistingBtn = document.getElementById("add-existing-btn");
+  const genMatchesBtn = document.getElementById("generate-matches-btn");
+
+  const regListEl = document.getElementById("registered-list");
+  const regCountEl = document.getElementById("reg-count");
+  const matchesListEl = document.getElementById("matches-list");
+  const standingsBodyEl = document.getElementById("standings-body");
 
   let sb = null;
   let loginUrl = "index.html";
+  let currentPlayersMap = {};
+  let currentRegistrations = [];
+  let currentMatches = [];
 
-  function showQuickMsg(text, isError = false) {
-    quickMsg.textContent = text;
-    quickMsg.className = "quick-msg " + (isError ? "err" : "ok");
+  function showMsg(text, isError = false) {
+    msgBox.textContent = text;
+    msgBox.className = "msg-box " + (isError ? "err" : "ok");
   }
 
   function showAuthWarning(message) {
-    errorNotice.innerHTML = `${message} <a href="${loginUrl}">Retourner sur la page de connexion</a> ou <a href="dashboard.html?demo=1">ouvrir l'aperçu démo</a>.`;
+    errorNotice.innerHTML = `${message} <a href="${loginUrl}">Connexion</a> ou <a href="dashboard.html?demo=1">Aperçu démo</a>.`;
     errorNotice.style.display = "block";
   }
 
@@ -529,15 +583,13 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
       cfg = await import("./supabase-config.js");
     } catch (_) {}
 
-    if (cfg.LOGIN_REDIRECT_URL) {
-      loginUrl = cfg.LOGIN_REDIRECT_URL;
-    }
+    if (cfg.LOGIN_REDIRECT_URL) loginUrl = cfg.LOGIN_REDIRECT_URL;
 
     try {
       const authMod = await import("./auth.js");
       if (typeof authMod.getSupabaseClient === "function") {
-        const client = authMod.getSupabaseClient();
-        if (client) return client;
+        const c = authMod.getSupabaseClient();
+        if (c) return c;
       }
       if (authMod.supabase) return authMod.supabase;
     } catch (_) {}
@@ -549,11 +601,12 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
       cfg.SUPABASE_KEY ||
       "sb_publishable_ci43FWKN312DiNd0TwZAuQ_N1dXo7Bs";
 
-    if (!window.supabase || typeof window.supabase.createClient !== "function") {
-      throw new Error("SDK Supabase non chargé dans la page.");
-    }
     return window.supabase.createClient(url, key);
   }
+
+  tvBtn.addEventListener("click", () => {
+    document.body.classList.toggle("tv-mode");
+  });
 
   logoutBtn.addEventListener("click", async () => {
     try {
@@ -562,171 +615,419 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
     window.location.href = loginUrl;
   });
 
+  async function loadAllPlayersDropdown() {
+    if (!sb) return;
+    const { data, error } = await sb
+      .from("players")
+      .select("id, first_name, last_name, arena_id")
+      .order("last_name", { ascending: true });
+
+    if (error || !data) return;
+
+    currentPlayersMap = {};
+    data.forEach((p) => {
+      currentPlayersMap[p.id] = p;
+    });
+
+    existingSelect.innerHTML =
+      `<option value="">— Inscrire un joueur déjà en base (${data.length}) —</option>` +
+      data.map((p) => {
+        const label = `${p.first_name || ""} ${p.last_name || ""}`.trim() + (p.arena_id ? ` [${p.arena_id}]` : "");
+        return `<option value="${p.id}">${label}</option>`;
+      }).join("");
+  }
+
   async function loadCompetitions(selectedId = null) {
     if (!sb) return;
     const { data, error } = await sb
       .from("competitions")
-      .select("id, name, competition_date")
+      .select("id, name, competition_date, status")
       .order("created_at", { ascending: false });
 
     if (error) {
-      compSelect.innerHTML = `<option value="">Erreur chargement compétitions</option>`;
-      showQuickMsg("Erreur lecture compétitions : " + error.message, true);
+      showMsg("Erreur lecture compétitions : " + error.message, true);
       return;
     }
 
     if (!data || data.length === 0) {
-      compSelect.innerHTML = `<option value="">Aucun tournoi — créez-en un à gauche →</option>`;
-      regList.innerHTML = `<li class="subtitle">Créez d'abord un tournoi (ex : Open Bar) pour inscrire des joueurs.</li>`;
-      regCount.textContent = "0";
+      compSelect.innerHTML = `<option value="">Aucun tournoi — créez-en un ci-dessous</option>`;
+      currentRegistrations = [];
+      currentMatches = [];
+      renderRegistrations();
+      renderMatchesAndStandings();
       return;
     }
 
     compSelect.innerHTML = data.map((c) => {
-      const dateStr = c.competition_date ? ` (${c.competition_date})` : "";
-      return `<option value="${c.id}">${c.name}${dateStr}</option>`;
+      const d = c.competition_date ? ` (${c.competition_date})` : "";
+      return `<option value="${c.id}">${c.name}${d}</option>`;
     }).join("");
 
-    if (selectedId) {
-      compSelect.value = selectedId;
-    }
-
-    await loadRegistrations(compSelect.value);
+    if (selectedId) compSelect.value = selectedId;
+    await loadCompetitionDetails(compSelect.value);
   }
 
-  async function loadRegistrations(competitionId) {
-    if (!sb || !competitionId) return;
+  async function loadCompetitionDetails(compId) {
+    if (!sb || !compId) return;
 
-    const { data: regs, error } = await sb
+    const { data: regs, error: regErr } = await sb
       .from("registrations")
-      .select("id, status, player_id, players(first_name, last_name, arena_id)")
-      .eq("competition_id", competitionId)
-      .order("created_at", { ascending: false });
+      .select("id, player_id, status, players(id, first_name, last_name, arena_id)")
+      .eq("competition_id", compId)
+      .order("created_at", { ascending: true });
 
-    if (error) {
-      regList.innerHTML = `<li class="subtitle">Impossible de charger les inscrits : ${error.message}</li>`;
+    if (regErr) {
+      showMsg("Erreur chargement inscrits : " + regErr.message, true);
       return;
     }
 
-    regCount.textContent = regs ? regs.length : 0;
+    currentRegistrations = regs || [];
+    currentRegistrations.forEach((r) => {
+      if (r.players) currentPlayersMap[r.player_id] = r.players;
+    });
 
-    if (!regs || regs.length === 0) {
-      regList.innerHTML = `<li class="subtitle">Aucun joueur inscrit pour le moment.</li>`;
+    const { data: matchesData, error: mErr } = await sb
+      .from("matches")
+      .select("*")
+      .eq("competition_id", compId);
+
+    if (!mErr && matchesData) {
+      currentMatches = matchesData;
+    } else {
+      currentMatches = [];
+    }
+
+    renderRegistrations();
+    renderMatchesAndStandings();
+  }
+
+  function renderRegistrations() {
+    regCountEl.textContent = currentRegistrations.length;
+    document.getElementById("kpi-players").textContent = currentRegistrations.length;
+
+    if (currentRegistrations.length === 0) {
+      regListEl.innerHTML = `<p class="subtitle">Aucun joueur inscrit sur ce tournoi.</p>`;
       return;
     }
 
-    regList.innerHTML = regs.map((r) => {
-      const p = r.players || {};
+    regListEl.innerHTML = currentRegistrations.map((r, idx) => {
+      const p = r.players || currentPlayersMap[r.player_id] || {};
       const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
       const code = p.arena_id || "INVITÉ";
       return `
-        <li class="player-item">
-          <span><strong>${name}</strong></span>
-          <span class="pill-guest">${code} • ${r.status || "confirmed"}</span>
-        </li>
+        <div class="list-row">
+          <span><strong>${idx + 1}. ${name}</strong></span>
+          <span class="tag">${code}</span>
+        </div>
       `;
     }).join("");
   }
 
-  compSelect.addEventListener("change", () => {
-    loadRegistrations(compSelect.value);
-  });
+  function getMatchPlayers(m) {
+    const p1Id = m.player1_id || m.home_player_id || m.player_a_id || null;
+    const p2Id = m.player2_id || m.away_player_id || m.player_b_id || null;
+    const s1 = Number(m.score1 ?? m.home_score ?? m.player1_score ?? 0);
+    const s2 = Number(m.score2 ?? m.away_score ?? m.player2_score ?? 0);
+    return { p1Id, p2Id, s1, s2 };
+  }
 
-  refreshBtn.addEventListener("click", async () => {
-    await loadCompetitions(compSelect.value || null);
-    showQuickMsg("Données rechargées depuis Supabase.");
-  });
+  function formatPlayerName(id) {
+    const p = currentPlayersMap[id];
+    if (!p) return "Joueur";
+    return `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
+  }
+
+  function renderMatchesAndStandings() {
+    const stats = {};
+    currentRegistrations.forEach((r) => {
+      stats[r.player_id] = {
+        id: r.player_id,
+        name: formatPlayerName(r.player_id),
+        played: 0,
+        wins: 0,
+        points: 0
+      };
+    });
+
+    let doneCount = 0;
+
+    if (!currentMatches || currentMatches.length === 0) {
+      matchesListEl.innerHTML = `<p class="subtitle">Aucun match généré pour ce tournoi. Cliquez sur "Générer les matchs" dès qu'il y a au moins 2 joueurs.</p>`;
+      document.getElementById("kpi-matches-done").textContent = "0 / 0";
+      document.getElementById("kpi-leader").textContent = "—";
+      standingsBodyEl.innerHTML = Object.values(stats).map((st, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${st.name}</strong></td>
+          <td>0</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" class="subtitle">Aucun joueur</td></tr>`;
+      return;
+    }
+
+    matchesListEl.innerHTML = currentMatches.map((m, index) => {
+      const { p1Id, p2Id, s1, s2 } = getMatchPlayers(m);
+      const hasResult = (s1 > 0 || s2 > 0) || m.status === "completed" || m.status === "finished";
+      if (hasResult) doneCount++;
+
+      if (stats[p1Id] && stats[p2Id] && hasResult) {
+        stats[p1Id].played++;
+        stats[p2Id].played++;
+        if (s1 > s2) {
+          stats[p1Id].wins++;
+          stats[p1Id].points += 3;
+        } else if (s2 > s1) {
+          stats[p2Id].wins++;
+          stats[p2Id].points += 3;
+        } else {
+          stats[p1Id].points += 1;
+          stats[p2Id].points += 1;
+        }
+      }
+
+      return `
+        <div class="match-card" data-match-id="${m.id}">
+          <div>
+            <div style="font-size:12px;color:#64748B;font-weight:700;">MATCH #${index + 1}</div>
+            <div style="font-weight:700;margin-top:2px;">
+              ${formatPlayerName(p1Id)} <span style="color:#64748B;">vs</span> ${formatPlayerName(p2Id)}
+            </div>
+          </div>
+          <div class="score-inputs">
+            <input type="number" min="0" max="99" class="score-num s1-input" value="${s1}">
+            <span>-</span>
+            <input type="number" min="0" max="99" class="score-num s2-input" value="${s2}">
+            <button type="button" class="btn-green save-score-btn" data-id="${m.id}">Valider</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    document.querySelectorAll(".save-score-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const matchId = btn.getAttribute("data-id");
+        const card = btn.closest(".match-card");
+        const val1 = Number(card.querySelector(".s1-input").value || 0);
+        const val2 = Number(card.querySelector(".s2-input").value || 0);
+
+        btn.disabled = true;
+        try {
+          const { error } = await sb
+            .from("matches")
+            .update({
+              player1_score: val1,
+              player2_score: val2,
+              status: "completed"
+            })
+            .eq("id", matchId);
+
+          if (error) {
+            const { error: err2 } = await sb
+              .from("matches")
+              .update({
+                score1: val1,
+                score2: val2,
+                status: "completed"
+              })
+              .eq("id", matchId);
+            if (err2) throw err2;
+          }
+
+          showMsg("Score enregistré !");
+          await loadCompetitionDetails(compSelect.value);
+        } catch (err) {
+          showMsg("Erreur score : " + (err.message || err), true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+
+    document.getElementById("kpi-matches-done").textContent = `${doneCount} / ${currentMatches.length}`;
+
+    const sorted = Object.values(stats).sort((a, b) => b.points - a.points || b.wins - a.wins);
+    document.getElementById("kpi-leader").textContent = sorted[0] ? sorted[0].name : "—";
+
+    standingsBodyEl.innerHTML = sorted.map((st, idx) => `
+      <tr>
+        <td><strong>#${idx + 1}</strong></td>
+        <td><strong>${st.name}</strong></td>
+        <td>${st.played}</td>
+        <td>${st.wins}</td>
+        <td><strong>${st.points}</strong></td>
+      </tr>
+    `).join("");
+  }
 
   createCompBtn.addEventListener("click", async () => {
-    const name = newCompInput.value.trim();
+    const name = newCompName.value.trim();
     if (!name) {
-      showQuickMsg("Saisissez un nom de tournoi avant de cliquer sur Créer.", true);
+      showMsg("Indiquez un nom de tournoi.", true);
       return;
     }
 
     createCompBtn.disabled = true;
     try {
       const today = new Date().toISOString().slice(0, 10);
+      const boards = Number(newCompBoards.value || 4);
       const { data, error } = await sb
         .from("competitions")
         .insert([{
           name,
           competition_date: today,
-          status: "open",
+          status: "active",
           discipline: "darts",
-          published: false
+          available_resources: boards
         }])
         .select("id")
         .single();
 
       if (error) throw error;
 
-      newCompInput.value = "";
-      showQuickMsg(`Tournoi "${name}" enregistré dans Supabase !`);
+      newCompName.value = "";
+      showMsg(`Tournoi "${name}" prêt !`);
       await loadCompetitions(data.id);
     } catch (err) {
-      showQuickMsg("Erreur création tournoi : " + (err.message || err), true);
+      showMsg("Erreur création tournoi : " + (err.message || err), true);
     } finally {
       createCompBtn.disabled = false;
     }
   });
 
-  quickForm.addEventListener("submit", async (e) => {
+  guestForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const competitionId = compSelect.value;
-    if (!competitionId) {
-      showQuickMsg("Créez ou sélectionnez d'abord un tournoi ci-dessus.", true);
+    const compId = compSelect.value;
+    if (!compId) {
+      showMsg("Sélectionnez ou créez d'abord un tournoi.", true);
       return;
     }
 
-    const firstName = document.getElementById("p-firstname").value.trim();
-    const lastName = document.getElementById("p-lastname").value.trim().toUpperCase();
-    const email = document.getElementById("p-email").value.trim() || null;
+    const first = document.getElementById("g-first").value.trim();
+    const last = document.getElementById("g-last").value.trim().toUpperCase();
+    const nick = document.getElementById("g-nick").value.trim();
 
-    if (!firstName || !lastName) {
-      showQuickMsg("Le prénom et le nom sont obligatoires.", true);
-      return;
-    }
+    if (!first || !last) return;
 
-    const addBtn = document.getElementById("add-player-btn");
-    addBtn.disabled = true;
+    const btn = document.getElementById("add-guest-btn");
+    btn.disabled = true;
 
     try {
       const guestCode = "INV-" + Math.floor(100000 + Math.random() * 900000);
+      const displayFirst = nick ? `${first} "${nick}"` : first;
 
-      const { data: player, error: playerErr } = await sb
+      const { data: player, error: pErr } = await sb
         .from("players")
         .insert([{
           arena_id: guestCode,
-          first_name: firstName,
-          last_name: lastName,
-          email,
+          first_name: displayFirst,
+          last_name: last,
           active: true,
           ranking_points: 0
         }])
-        .select("id")
+        .select("id, first_name, last_name, arena_id")
         .single();
 
-      if (playerErr) throw playerErr;
+      if (pErr) throw pErr;
 
-      const { error: regErr } = await sb
+      const { error: rErr } = await sb
         .from("registrations")
         .insert([{
-          competition_id: competitionId,
+          competition_id: compId,
           player_id: player.id,
           status: "confirmed"
         }]);
 
-      if (regErr) throw regErr;
+      if (rErr) throw rErr;
 
-      quickForm.reset();
-      showQuickMsg(`${firstName} ${lastName} (${guestCode}) enregistré dans players et registrations !`);
-      await loadRegistrations(competitionId);
+      guestForm.reset();
+      showMsg(`${displayFirst} ${last} (${guestCode}) inscrit au tournoi !`);
+      await loadAllPlayersDropdown();
+      await loadCompetitionDetails(compId);
     } catch (err) {
-      showQuickMsg("Erreur inscription joueur : " + (err.message || err), true);
+      showMsg("Erreur ajout invité : " + (err.message || err), true);
     } finally {
-      addBtn.disabled = false;
+      btn.disabled = false;
     }
+  });
+
+  addExistingBtn.addEventListener("click", async () => {
+    const compId = compSelect.value;
+    const playerId = existingSelect.value;
+    if (!compId || !playerId) {
+      showMsg("Choisissez un tournoi et un joueur.", true);
+      return;
+    }
+
+    const alreadyIn = currentRegistrations.some((r) => r.player_id === playerId);
+    if (alreadyIn) {
+      showMsg("Ce joueur est déjà inscrit à ce tournoi.", true);
+      return;
+    }
+
+    addExistingBtn.disabled = true;
+    try {
+      const { error } = await sb
+        .from("registrations")
+        .insert([{
+          competition_id: compId,
+          player_id: playerId,
+          status: "confirmed"
+        }]);
+      if (error) throw error;
+
+      showMsg("Joueur inscrit au tournoi !");
+      await loadCompetitionDetails(compId);
+    } catch (err) {
+      showMsg("Erreur inscription : " + (err.message || err), true);
+    } finally {
+      addExistingBtn.disabled = false;
+    }
+  });
+
+  genMatchesBtn.addEventListener("click", async () => {
+    const compId = compSelect.value;
+    if (!compId) return;
+    if (currentRegistrations.length < 2) {
+      showMsg("Il faut au moins 2 joueurs inscrits pour générer des matchs.", true);
+      return;
+    }
+
+    genMatchesBtn.disabled = true;
+    try {
+      const ids = currentRegistrations.map((r) => r.player_id);
+      const pairs = [];
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) {
+          pairs.push({
+            competition_id: compId,
+            player1_id: ids[i],
+            player2_id: ids[j],
+            player1_score: 0,
+            player2_score: 0,
+            status: "pending"
+          });
+        }
+      }
+
+      const { error } = await sb.from("matches").insert(pairs);
+      if (error) throw error;
+
+      showMsg(`${pairs.length} match(s) généré(s) !`);
+      await loadCompetitionDetails(compId);
+    } catch (err) {
+      showMsg("Erreur génération matchs : " + (err.message || err), true);
+    } finally {
+      genMatchesBtn.disabled = false;
+    }
+  });
+
+  compSelect.addEventListener("change", () => loadCompetitionDetails(compSelect.value));
+  refreshBtn.addEventListener("click", async () => {
+    await loadAllPlayersDropdown();
+    await loadCompetitions(compSelect.value || null);
+    showMsg("Synchronisé avec Supabase.");
   });
 
   (async () => {
@@ -736,24 +1037,23 @@ Aperçu de démonstration : les statistiques ci-dessous sont des exemples de pr�
       if (error) throw error;
 
       if (session && session.user) {
-        sessionBadge.textContent = session.user.email || "Compte connecté";
-        demoNotice.style.display = "block";
+        sessionBadge.textContent = session.user.email || "Connecté";
+        await loadAllPlayersDropdown();
         await loadCompetitions();
         return;
       }
 
       if (isDemo) {
-        sessionBadge.textContent = "Mode démonstration";
-        demoNotice.style.display = "block";
-        showAuthWarning("En mode démo sans connexion, l'écriture dans Supabase nécessite d'être connecté.");
+        sessionBadge.textContent = "Mode démo";
+        showAuthWarning("Connectez-vous pour enregistrer en direct pendant la soirée bar.");
         return;
       }
 
       sessionBadge.textContent = "Non connecté";
-      showAuthWarning("Aucune session active détectée : connectez-vous pour enregistrer dans Supabase.");
+      showAuthWarning("Session non active : connectez-vous pour gérer le tournoi.");
     } catch (err) {
-      sessionBadge.textContent = "Erreur auth";
-      showAuthWarning(`Problème de connexion Supabase : ${err && err.message ? err.message : "vérifiez la configuration"} —`);
+      sessionBadge.textContent = "Erreur";
+      showAuthWarning("Erreur connexion Supabase : " + (err && err.message ? err.message : ""));
     }
   })();
 </script>
