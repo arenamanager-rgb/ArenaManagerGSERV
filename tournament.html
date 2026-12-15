@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arena Manager — Pilotage Tournoi</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F8FAFC;--surface:#FFFFFF;--navy:#0F172A;--primary:#2563EB;
+  --primary-soft:#EFF6FF;--border:#E2E8F0;--text:#0F172A;--muted:#64748B;
+  --ok:#16A34A;--ok-bg:#F0FDF4;--warn:#D97706;--warn-bg:#FFFBEB;--err:#DC2626;--err-bg:#FEF2F2;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;padding:24px}
+.wrap{max-width:1280px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.topbar h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800}
+.btn{border:none;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-white{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-warn{background:var(--warn-bg);color:#92400E;border:1px solid #FDE68A}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.controls-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.select,.input{padding:8px 11px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;font-size:13px;color:var(--text)}
+.pools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px}
+.pool-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px}
+.pool-card.validated{border-color:#86EFAC;background:#Fafffc}
+.pool-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.badge{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.badge-open{background:var(--warn-bg);color:#92400E}
+.badge-done{background:var(--ok-bg);color:#15803D}
+.match-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:9px;padding:8px 10px;margin-bottom:7px;font-size:13px}
+.score-box{display:flex;align-items:center;gap:5px}
+.score-in{width:46px;padding:5px;border:1px solid #CBD5E1;border-radius:7px;text-align:center;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px;background:#fff;border-radius:8px;overflow:hidden}
+th,td{padding:7px 8px;border-bottom:1px solid #F1F5F9;text-align:left}
+th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.qual{background:#DCFCE7;color:#15803D;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:700;margin-left:5px}
+.muted{color:var(--muted);font-size:13px}
+.msg{margin-top:10px;font-size:13px;font-weight:600;color:var(--primary)}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <h1 id="tourney-title">Tournoi en cours</h1>
+      <p class="muted" id="tourney-sub">Chargement des poules, matchs et classements...</p>
+    </div>
+    <div class="controls-row">
+      <a href="dashboard.html" class="btn btn-white">← Tous les tournois</a>
+      <button type="button" id="reload-btn" class="btn btn-white">↻ Actualiser</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="toolbar">
+      <div class="controls-row">
+        <label for="pool-nav" class="muted"><strong>Aller sur :</strong></label>
+        <select id="pool-nav" class="select">
+          <option value="ALL">Toutes les poules</option>
+        </select>
+
+        <label for="legs-to-win" class="muted"><strong>Manches gagnantes :</strong></label>
+        <select id="legs-to-win" class="select">
+          <option value="2">2 manches gagnantes (BO3)</option>
+          <option value="3" selected>3 manches gagnantes (BO5)</option>
+          <option value="4">4 manches gagnantes (BO7)</option>
+          <option value="5">5 manches gagnantes (BO9)</option>
+        </select>
+      </div>
+
+      <div class="controls-row">
+        <label for="qual-count" class="muted"><strong>Sortie par poule :</strong></label>
+        <select id="qual-count" class="select">
+          <option value="1">Top 1 (gain de temps / retard)</option>
+          <option value="2" selected>Top 2</option>
+          <option value="3">Top 3</option>
+          <option value="4">Top 4</option>
+        </select>
+        <button type="button" id="next-stage-btn" class="btn btn-primary">🏆 Générer le tour suivant</button>
+      </div>
+    </div>
+    <div id="status-msg" class="msg"></div>
+  </section>
+
+  <section id="pools-container" class="pools-grid">
+    <p class="muted">Chargement...</p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script type="module">
+  const params = new URLSearchParams(window.location.search);
+  const compId = params.get("id");
+
+  const titleEl = document.getElementById("tourney-title");
+  const subEl = document.getElementById("tourney-sub");
+  const poolNavEl = document.getElementById("pool-nav");
+  const legsToWinEl = document.getElementById("legs-to-win");
+  const qualCountEl = document.getElementById("qual-count");
+  const nextStageBtn = document.getElementById("next-stage-btn");
+  const poolsContainerEl = document.getElementById("pools-container");
+  const statusMsgEl = document.getElementById("status-msg");
+  const reloadBtn = document.getElementById("reload-btn");
+
+  let sb = null;
+  let playersMap = {};
+  let registrations = [];
+  let matches = [];
+  let validatedPools = new Set();
+  let computedPools = [];
+
+  async function initClient() {
+    let cfg = {};
+    try { cfg = await import("./supabase-config.js"); } catch (_) {}
+    const url = cfg.SUPABASE_URL || "https://zawmnidaesvspegsjwov.supabase.co";
+    const key = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_PUBLISHABLE_KEY || cfg.SUPABASE_KEY || "sb_publishable_ci43FWKN312DiNd0TwZAuQ_N1dXo7Bs";
+    return window.supabase.createClient(url, key);
+  }
+
+  function pName(id) {
+    const p = playersMap[id];
+    return p ? (`${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur") : "Joueur";
+  }
+
+  function parseMatch(m) {
+    const p1Id = m.player1_id || m.home_player_id || null;
+    const p2Id = m.player2_id || m.away_player_id || null;
+    const s1 = Number(m.score1 ?? m.home_score ?? 0);
+    const s2 = Number(m.score2 ?? m.away_score ?? 0);
+    return { p1Id, p2Id, s1, s2 };
+  }
+
+  function buildPools(playerIds) {
+    const poolCount = playerIds.length >= 8 ? 2 : playerIds.length >= 4 ? 2 : 1;
+    const pools = Array.from({ length: poolCount }, (_, idx) => ({
+      key: `pool_${idx}`,
+      label: poolCount === 1 ? "Poule unique" : `Poule ${String.fromCharCode(65 + idx)}`,
+      playerIds: []
+    }));
+    playerIds.forEach((pid, idx) => {
+      pools[idx % poolCount].playerIds.push(pid);
+    });
+    return pools;
+  }
+
+  function renderAll() {
+    const uniqueIds = Array.from(new Set(registrations.map((r) => r.player_id).filter(Boolean)));
+    const rawPools = buildPools(uniqueIds);
+    const legsNeeded = Number(legsToWinEl.value || 3);
+    const qualLimit = Number(qualCountEl.value || 2);
+    const selectedPoolFilter = poolNavEl.value || "ALL";
+
+    const currentNav = poolNavEl.value;
+    poolNavEl.innerHTML =
+      `<option value="ALL">Toutes les poules (${rawPools.length})</option>` +
+      rawPools.map((p) => `<option value="${p.key}">${p.label}</option>`).join("");
+    if ([...poolNavEl.options].some((o) => o.value === currentNav)) {
+      poolNavEl.value = currentNav;
+    }
+
+    computedPools = rawPools.map((pool) => {
+      const poolSet = new Set(pool.playerIds);
+      const stats = {};
+      pool.playerIds.forEach((pid) => {
+        stats[pid] = { id: pid, name: pName(pid), played: 0, wins: 0, legsFor: 0, legsAgainst: 0, pts: 0 };
+      });
+
+      const poolMatches = matches.filter((m) => {
+        const { p1Id, p2Id } = parseMatch(m);
+        return poolSet.has(p1Id) && poolSet.has(p2Id);
+      });
+
+      poolMatches.forEach((m) => {
+        const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+        const done = (s1 >= legsNeeded || s2 >= legsNeeded) || m.status === "completed";
+        if (done && stats[p1Id] && stats[p2Id]) {
+          stats[p1Id].played++;
+          stats[p2Id].played++;
+          stats[p1Id].legsFor += s1;
+          stats[p1Id].legsAgainst += s2;
+          stats[p2Id].legsFor += s2;
+          stats[p2Id].legsAgainst += s1;
+          if (s1 > s2) { stats[p1Id].wins++; stats[p1Id].pts += 3; }
+          else if (s2 > s1) { stats[p2Id].wins++; stats[p2Id].pts += 3; }
+          else { stats[p1Id].pts += 1; stats[p2Id].pts += 1; }
+        }
+      });
+
+      const standings = Object.values(stats).sort((a, b) =>
+        b.pts - a.pts ||
+        b.wins - a.wins ||
+        (b.legsFor - b.legsAgainst) - (a.legsFor - a.legsAgainst)
+      );
+
+      return {
+        ...pool,
+        poolMatches,
+        standings,
+        isValidated: validatedPools.has(pool.key)
+      };
+    });
+
+    const visiblePools = computedPools.filter((p) => selectedPoolFilter === "ALL" || p.key === selectedPoolFilter);
+
+    if (!visiblePools.length) {
+      poolsContainerEl.innerHTML = `<div class="card"><p class="muted">Aucune poule à afficher.</p></div>`;
+      return;
+    }
+
+    poolsContainerEl.innerHTML = visiblePools.map((pool) => {
+      const statusBadge = pool.isValidated
+        ? `<span class="badge badge-done">✓ Poule validée</span>`
+        : `<span class="badge badge-open">● En cours</span>`;
+
+      const matchHtml = pool.poolMatches.length
+        ? pool.poolMatches.map((m, idx) => {
+            const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+            return `
+              <div class="match-item" data-mid="${m.id}">
+                <span><strong>#${idx + 1}</strong> ${pName(p1Id)} <strong>vs</strong> ${pName(p2Id)}</span>
+                <div class="score-box">
+                  <input type="number" min="0" max="20" class="score-in s1" value="${s1}" ${pool.isValidated ? "disabled" : ""}>
+                  <span>:</span>
+                  <input type="number" min="0" max="20" class="score-in s2" value="${s2}" ${pool.isValidated ? "disabled" : ""}>
+                  <button type="button" class="btn btn-ok save-match" data-mid="${m.id}" ${pool.isValidated ? "disabled" : ""}>OK</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p class="muted">Aucun match dans cette poule.</p>`;
+
+      const rowsHtml = pool.standings.map((st, idx) => {
+        const isQual = idx < qualLimit;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${st.name}${isQual ? `<span class="qual">Qualifié</span>` : ""}</td>
+            <td>${st.played}</td>
+            <td>${st.wins}</td>
+            <td>${st.legsFor - st.legsAgainst >= 0 ? "+" : ""}${st.legsFor - st.legsAgainst}</td>
+            <td><strong>${st.pts}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <article class="pool-card ${pool.isValidated ? "validated" : ""}">
+          <div class="pool-head">
+            <div>
+              <h3 style="font-size:16px;font-weight:800;">${pool.label}</h3>
+              <div style="margin-top:4px;">${statusBadge}</div>
+            </div>
+            <button type="button" class="btn ${pool.isValidated ? "btn-warn" : "btn-dark"} toggle-validate" data-pkey="${pool.key}">
+              ${pool.isValidated ? "Déverrouiller" : "Valider la poule"}
+            </button>
+          </div>
+
+          <div>${matchHtml}</div>
+
+          <table>
+            <thead>
+              <tr><th>#</th><th>Joueur</th><th>J</th><th>V</th><th>Diff</th><th>Pts</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </article>
+      `;
+    }).join("");
+
+    poolsContainerEl.querySelectorAll(".save-match").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const mid = btn.getAttribute("data-mid");
+        const box = btn.closest(".match-item");
+        const v1 = Number(box.querySelector(".s1").value || 0);
+        const v2 = Number(box.querySelector(".s2").value || 0);
+        btn.disabled = true;
+        try {
+          const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status: "completed" }).eq("id", mid);
+          if (error) throw error;
+          statusMsgEl.textContent = `Score enregistré (${v1} - ${v2}) • Objectif : ${legsNeeded} manches gagnantes.`;
+          await loadData();
+        } catch (err) {
+          statusMsgEl.textContent = "Erreur : " + (err.message || err);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+
+    poolsContainerEl.querySelectorAll(".toggle-validate").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-pkey");
+        if (validatedPools.has(key)) validatedPools.delete(key);
+        else validatedPools.add(key);
+        renderAll();
+      });
+    });
+  }
+
+  async function loadData() {
+    if (!compId) {
+      titleEl.textContent = "Aucun tournoi sélectionné";
+      subEl.textContent = "Ajoutez ?id=ID_DU_TOURNOI dans l'URL ou passez par la liste des tournois.";
+      return;
+    }
+    sb = sb || await initClient();
+
+    const { data: comp } = await sb.from("competitions").select("*").eq("id", compId).single();
+    if (comp) {
+      titleEl.textContent = comp.name || "Tournoi";
+      subEl.textContent = `Date : ${comp.competition_date || "—"} • Statut : ${comp.status || "en cours"}`;
+    }
+
+    const { data: pData } = await sb.from("players").select("id, first_name, last_name");
+    playersMap = {};
+    (pData || []).forEach((p) => { playersMap[p.id] = p; });
+
+    const { data: rData } = await sb.from("registrations").select("player_id").eq("competition_id", compId);
+    registrations = rData || [];
+
+    const { data: mData } = await sb.from("matches").select("*").eq("competition_id", compId);
+    matches = mData || [];
+
+    renderAll();
+  }
+
+  nextStageBtn.addEventListener("click", async () => {
+    const qualLimit = Number(qualCountEl.value || 2);
+    const readyPools = computedPools.filter((p) => p.isValidated);
+    if (!readyPools.length) {
+      statusMsgEl.textContent = "Validez d'abord au moins une poule avec le bouton « Valider la poule ».";
+      return;
+    }
+
+    const qualifiers = [];
+    readyPools.forEach((pool) => {
+      pool.standings.slice(0, qualLimit).forEach((row) => qualifiers.push(row.id));
+    });
+
+    if (qualifiers.length < 2) {
+      statusMsgEl.textContent = "Il faut au moins 2 qualifiés pour générer le tour suivant.";
+      return;
+    }
+
+    nextStageBtn.disabled = true;
+    try {
+      const pairs = [];
+      for (let i = 0; i + 1 < qualifiers.length; i += 2) {
+        pairs.push({
+          competition_id: compId,
+          player1_id: qualifiers[i],
+          player2_id: qualifiers[i + 1],
+          score1: 0,
+          score2: 0,
+          status: "pending"
+        });
+      }
+      if (pairs.length) {
+        const { error } = await sb.from("matches").insert(pairs);
+        if (error) throw error;
+      }
+      const byeNote = qualifiers.length % 2 === 1 ? ` (${pName(qualifiers[qualifiers.length - 1])} exempté / BYE)` : "";
+      statusMsgEl.textContent = `${pairs.length} match(s) de phase suivante générés (${qualifiers.length} qualifiés)${byeNote}.`;
+      await loadData();
+    } catch (err) {
+      statusMsgEl.textContent = "Erreur génération tour suivant : " + (err.message || err);
+    } finally {
+      nextStageBtn.disabled = false;
+    }
+  });
+
+  poolNavEl.addEventListener("change", renderAll);
+  legsToWinEl.addEventListener("change", renderAll);
+  qualCountEl.addEventListener("change", renderAll);
+  reloadBtn.addEventListener("click", loadData);
+
+  loadData();
+</script>
+</body>
+</html>
