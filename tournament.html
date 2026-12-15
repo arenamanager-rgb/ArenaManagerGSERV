@@ -272,8 +272,8 @@ padding:8px 13px;
 .btn-ok{
 background:var(--success);
 color:#FFFFFF;
-padding:6px 11px;
-font-size:12px;
+padding:5px 10px;
+font-size:11.5px;
 }
 
 .banner{
@@ -450,7 +450,7 @@ font-size:13.5px;
 
 .match-row.finished{
 background:#F8FAFC;
-opacity:0.82;
+opacity:0.84;
 border-style:dashed;
 }
 
@@ -458,24 +458,26 @@ border-style:dashed;
 display:flex;
 align-items:center;
 gap:6px;
+flex-shrink:0;
 }
 
 .score-in{
-width:48px;
-padding:5px;
-border-radius:7px;
+width:42px;
+padding:4px;
+border-radius:6px;
 border:1px solid #CBD5E1;
 background:var(--bg-surface);
 text-align:center;
 font-weight:700;
+font-size:12px;
 }
 
-/* Tableau final en arbre symétrique avec croisements (gauche -> centre <- droite) */
+/* Tableau final figé à croisements (gauche -> centre <- droite) */
 .bracket-tree{
 display:grid;
-grid-template-columns:1fr 1fr 190px 1fr 1fr;
-gap:14px;
-align-items:center;
+grid-template-columns:repeat(5, minmax(195px, 1fr));
+gap:16px;
+align-items:start;
 overflow-x:auto;
 padding:10px 4px;
 }
@@ -483,9 +485,8 @@ padding:10px 4px;
 .bracket-col{
 display:flex;
 flex-direction:column;
-justify-content:space-around;
 gap:14px;
-position:relative;
+min-width:195px;
 }
 
 .bracket-col-title{
@@ -494,35 +495,27 @@ font-size:11.5px;
 font-weight:800;
 text-transform:uppercase;
 color:var(--text-muted);
-margin-bottom:6px;
+margin-bottom:4px;
+padding-bottom:6px;
+border-bottom:1px solid var(--border);
 }
 
 .bracket-node{
 background:var(--bg-page);
 border:1.5px solid #CBD5E1;
 border-radius:10px;
-padding:8px 10px;
-font-size:12.5px;
+padding:9px 10px;
+font-size:12px;
+min-height:104px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
 position:relative;
 }
 
-.bracket-node::after{
-content:"";
-position:absolute;
-top:50%;
-right:-14px;
-width:14px;
-height:2px;
-background:#94A3B8;
-}
-
-.bracket-col-right .bracket-node::after{
-right:auto;
-left:-14px;
-}
-
-.bracket-col-center .bracket-node::after{
-display:none;
+.bracket-node.locked-slot{
+background:#F1F5F9;
+border-style:dashed;
 }
 
 .bracket-player{
@@ -533,17 +526,40 @@ gap:6px;
 padding:3px 0;
 }
 
+.bracket-player span{
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+max-width:125px;
+}
+
 .bracket-player.win{
 font-weight:800;
 color:var(--success);
+}
+
+.bracket-node-foot{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:6px;
+padding-top:5px;
+border-top:1px solid var(--border);
+font-size:11px;
+color:var(--text-muted);
 }
 
 .bracket-final-box{
 background:var(--primary-soft);
 border:2px solid var(--primary);
 border-radius:14px;
-padding:14px 12px;
+padding:12px 10px;
 text-align:center;
+min-height:140px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:6px;
 }
 
 table{
@@ -623,9 +639,6 @@ grid-template-columns:repeat(2,1fr);
 }
 .grid-2{
 grid-template-columns:1fr;
-}
-.bracket-tree{
-grid-template-columns:repeat(5, minmax(170px, 1fr));
 }
 }
 
@@ -854,6 +867,7 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
   });
 
   function pName(id) {
+    if (!id) return "En attente";
     const p = playersMap[id];
     return p ? `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur" : "Joueur";
   }
@@ -866,30 +880,33 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
     return { p1Id, p2Id, s1, s2 };
   }
 
+  function getWinnerId(m, legsGoal) {
+    const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+    if (s1 >= legsGoal && s1 > s2) return p1Id;
+    if (s2 >= legsGoal && s2 > s1) return p2Id;
+    return null;
+  }
+
   function isMatchFinished(m, legsGoal) {
     const { s1, s2 } = parseMatch(m);
     return m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
   }
 
-  // Sépare intelligemment les matchs de poule des matchs de phase finale
   function splitPoolAndKnockoutMatches() {
     const ids = Array.from(new Set(regs.map((r) => r.player_id).filter(Boolean)));
     const poolAIds = new Set(ids.filter((_, idx) => idx % 2 === 0));
     const poolBIds = new Set(ids.filter((_, idx) => idx % 2 === 1));
     const expectedPoolPairs = Math.floor(poolAIds.size * (poolAIds.size - 1) / 2) + Math.floor(poolBIds.size * (poolBIds.size - 1) / 2);
 
-    // Si le tournoi a démarré directement en élimination directe sans poules
-    if (initialMode === "knockout" && matches.length <= Math.ceil(ids.length / 2)) {
-      return { poolMatches: [], koMatches: matches };
-    }
-
-    // Les premiers matchs générés (jusqu'à expectedPoolPairs) sont les matchs de poule ;
-    // les matchs créés ensuite (ou marqués dans knockoutIds) sont ceux du tableau final.
     const sortedByOrder = [...matches].sort((a, b) => {
       const ta = a.created_at ? new Date(a.created_at).getTime() : Number(a.id || 0);
       const tb = b.created_at ? new Date(b.created_at).getTime() : Number(b.id || 0);
       return ta - tb;
     });
+
+    if (initialMode === "knockout" && knockoutIds.size === 0) {
+      return { poolMatches: [], koMatches: sortedByOrder };
+    }
 
     if (knockoutIds.size > 0) {
       return {
@@ -931,9 +948,9 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
     document.querySelectorAll(".save-m").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const id = btn.dataset.id;
-        const row = btn.closest(".match-row");
-        const s1 = Number(row.querySelector(".s1").value || 0);
-        const s2 = Number(row.querySelector(".s2").value || 0);
+        const container = btn.closest("[data-id]");
+        const s1 = Number(container.querySelector(".s1").value || 0);
+        const s2 = Number(container.querySelector(".s2").value || 0);
         const legsGoal = Number(legsWinEl.value || 3);
         const status = (s1 >= legsGoal || s2 >= legsGoal) ? "completed" : "pending";
         btn.disabled = true;
@@ -951,18 +968,19 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
     });
   }
 
+  // Enregistrement groupé de tous les scores modifiés (quarts, demies, finale ou poules)
   saveAllScoresBtn.addEventListener("click", async () => {
-    const rows = Array.from(document.querySelectorAll(".match-row[data-id]"));
-    if (!rows.length) return;
+    const items = Array.from(document.querySelectorAll("[data-id]")).filter((el) => el.querySelector(".s1") && el.querySelector(".s2"));
+    if (!items.length) return;
     const legsGoal = Number(legsWinEl.value || 3);
 
     saveAllScoresBtn.disabled = true;
     let updatedCount = 0;
     try {
-      for (const row of rows) {
-        const id = row.getAttribute("data-id");
-        const s1Input = row.querySelector(".s1");
-        const s2Input = row.querySelector(".s2");
+      for (const item of items) {
+        const id = item.getAttribute("data-id");
+        const s1Input = item.querySelector(".s1");
+        const s2Input = item.querySelector(".s2");
         if (!s1Input || !s2Input || s1Input.disabled) continue;
 
         const v1 = Number(s1Input.value || 0);
@@ -978,7 +996,7 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
           updatedCount++;
         }
       }
-      showMsg(updatedCount ? `${updatedCount} score(s) enregistré(s) d'un coup.` : "Aucun changement détecté.");
+      showMsg(updatedCount ? `${updatedCount} score(s) enregistré(s) d'un coup.` : "Aucun score modifié.");
       await loadData();
     } catch (err) {
       showMsg("Erreur enregistrement groupé : " + (err.message || err), true);
@@ -987,102 +1005,97 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
     }
   });
 
-  function renderBracketTree(knockoutMatches, legsGoal) {
-    if (!knockoutMatches.length) {
+  // Tableau final à cases figées avec demi-finales et finale enregistrables en base
+  function renderBracketTree(koMatches, legsGoal) {
+    if (!koMatches.length) {
       return `<p class="muted">Aucun duel de phase finale généré. Validez vos poules puis cliquez sur « 🏆 Générer le tour suivant ».</p>`;
     }
 
-    const half = Math.ceil(knockoutMatches.length / 2);
-    const leftMatches = knockoutMatches.slice(0, half);
-    const rightMatches = knockoutMatches.slice(half);
-
-    const winnersLeft = leftMatches.map((m) => {
-      const { p1Id, p2Id, s1, s2 } = parseMatch(m);
-      if (s1 >= legsGoal) return pName(p1Id);
-      if (s2 >= legsGoal) return pName(p2Id);
-      return "À déterminer";
+    const roundsMap = {};
+    koMatches.forEach((m) => {
+      const r = Number(m.round_number || 1);
+      if (!roundsMap[r]) roundsMap[r] = [];
+      roundsMap[r].push(m);
     });
 
-    const winnersRight = rightMatches.map((m) => {
-      const { p1Id, p2Id, s1, s2 } = parseMatch(m);
-      if (s1 >= legsGoal) return pName(p1Id);
-      if (s2 >= legsGoal) return pName(p2Id);
-      return "À déterminer";
-    });
+    const round1Matches = roundsMap[1] || koMatches;
+    const half = Math.ceil(round1Matches.length / 2);
+    const leftQ = round1Matches.slice(0, half);
+    const rightQ = round1Matches.slice(half);
 
-    const renderDuelNode = (m, idx) => {
+    const semiMatches = roundsMap[2] || [];
+    const finalMatches = roundsMap[3] || [];
+
+    const renderEditableBox = (m, label, sideClass = "") => {
+      if (!m) {
+        return `
+          <div class="bracket-node locked-slot ${sideClass}">
+            <div style="font-size:11px;font-weight:700;color:#64748B;">${label}</div>
+            <div class="bracket-player"><span class="muted">En attente</span><span>—</span></div>
+            <div class="bracket-player"><span class="muted">En attente</span><span>—</span></div>
+            <div class="bracket-node-foot"><span>Case figée</span></div>
+          </div>
+        `;
+      }
       const { p1Id, p2Id, s1, s2 } = parseMatch(m);
-      const w1 = s1 >= legsGoal;
-      const w2 = s2 >= legsGoal;
+      const winId = getWinnerId(m, legsGoal);
+      const w1 = winId && winId === p1Id;
+      const w2 = winId && winId === p2Id;
+
       return `
-        <div class="bracket-node match-row" data-id="${m.id}">
-          <div style="font-size:11px;color:#64748B;font-weight:700;margin-bottom:3px;">Quart / 1er tour #${idx + 1}</div>
+        <div class="bracket-node ${sideClass}" data-id="${m.id}">
+          <div style="font-size:11px;font-weight:800;color:#2563EB;margin-bottom:2px;">${label}</div>
           <div class="bracket-player ${w1 ? "win" : ""}">
-            <span>${pName(p1Id)}</span>
-            <input type="number" min="0" max="8" class="score-in s1" value="${s1}" style="width:40px;padding:3px;">
+            <span title="${pName(p1Id)}">${pName(p1Id)}</span>
+            <input type="number" min="0" max="8" class="score-in s1" value="${s1}">
           </div>
           <div class="bracket-player ${w2 ? "win" : ""}">
-            <span>${pName(p2Id)}</span>
-            <input type="number" min="0" max="8" class="score-in s2" value="${s2}" style="width:40px;padding:3px;">
+            <span title="${pName(p2Id)}">${pName(p2Id)}</span>
+            <input type="number" min="0" max="8" class="score-in s2" value="${s2}">
           </div>
-          <div style="margin-top:5px;text-align:right;">
-            <button type="button" class="btn btn-ok save-m" data-id="${m.id}" style="padding:3px 8px;font-size:11px;">OK</button>
+          <div class="bracket-node-foot">
+            <span>${winId ? `Vainqueur : ${pName(winId)}` : "En cours"}</span>
+            <button type="button" class="btn btn-ok save-m" data-id="${m.id}">OK</button>
           </div>
         </div>
       `;
     };
 
-    const leftSemi = [];
-    for (let i = 0; i < winnersLeft.length; i += 2) {
-      leftSemi.push(`
-        <div class="bracket-node">
-          <div style="font-size:11px;color:#64748B;font-weight:700;">Demi-finale Gauche</div>
-          <div class="bracket-player"><span>${winnersLeft[i] || "—"}</span></div>
-          <div class="bracket-player"><span>${winnersLeft[i + 1] || "Qualifié direct"}</span></div>
-        </div>
-      `);
-    }
+    const leftSemi = semiMatches[0] || null;
+    const rightSemi = semiMatches[1] || null;
+    const finalMatch = finalMatches[0] || null;
 
-    const rightSemi = [];
-    for (let i = 0; i < winnersRight.length; i += 2) {
-      rightSemi.push(`
-        <div class="bracket-node">
-          <div style="font-size:11px;color:#64748B;font-weight:700;">Demi-finale Droite</div>
-          <div class="bracket-player"><span>${winnersRight[i] || "—"}</span></div>
-          <div class="bracket-player"><span>${winnersRight[i + 1] || "Qualifié direct"}</span></div>
-        </div>
-      `);
-    }
-
-    const finalLeft = winnersLeft[0] || "Finaliste Gauche";
-    const finalRight = winnersRight[0] || "Finaliste Droite";
+    const champId = finalMatch ? getWinnerId(finalMatch, legsGoal) : null;
 
     return `
       <div class="bracket-tree">
         <div class="bracket-col">
-          <div class="bracket-col-title">Tableau Gauche</div>
-          ${leftMatches.map((m, i) => renderDuelNode(m, i)).join("")}
+          <div class="bracket-col-title">Quarts Gauche</div>
+          ${leftQ.map((m, i) => renderEditableBox(m, `Quart G${i + 1}`)).join("")}
         </div>
+
         <div class="bracket-col">
-          <div class="bracket-col-title">Croisement Gauche</div>
-          ${leftSemi.join("") || `<div class="bracket-node muted">En attente</div>`}
+          <div class="bracket-col-title">Demi-finale Gauche</div>
+          ${renderEditableBox(leftSemi, "Demi Gauche")}
         </div>
-        <div class="bracket-col bracket-col-center">
+
+        <div class="bracket-col">
           <div class="bracket-col-title">Finale</div>
+          ${renderEditableBox(finalMatch, "Grande Finale")}
           <div class="bracket-final-box">
-            <div style="font-size:11px;font-weight:800;color:#1D4ED8;margin-bottom:6px;">GRANDE FINALE</div>
-            <div style="font-weight:700;padding:4px 0;">${finalLeft}</div>
-            <div style="font-size:11px;color:#64748B;">VS</div>
-            <div style="font-weight:700;padding:4px 0;">${finalRight}</div>
+            <div style="font-size:11px;font-weight:800;color:#1D4ED8;">VAINQUEUR TOURNOI</div>
+            <div style="font-size:15px;font-weight:800;color:#0F172A;">${champId ? `🏆 ${pName(champId)}` : "À jouer"}</div>
           </div>
         </div>
-        <div class="bracket-col bracket-col-right">
-          <div class="bracket-col-title">Croisement Droite</div>
-          ${rightSemi.join("") || `<div class="bracket-node muted">En attente</div>`}
+
+        <div class="bracket-col">
+          <div class="bracket-col-title">Demi-finale Droite</div>
+          ${renderEditableBox(rightSemi, "Demi Droite")}
         </div>
-        <div class="bracket-col bracket-col-right">
-          <div class="bracket-col-title">Tableau Droite</div>
-          ${rightMatches.map((m, i) => renderDuelNode(m, i + half)).join("")}
+
+        <div class="bracket-col">
+          <div class="bracket-col-title">Quarts Droite</div>
+          ${rightQ.map((m, i) => renderEditableBox(m, `Quart D${i + 1}`)).join("")}
         </div>
       </div>
     `;
@@ -1101,7 +1114,6 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
     const doneMatches = matches.filter((m) => isMatchFinished(m, legsGoal)).length;
     document.getElementById("k-matches").textContent = `${doneMatches} / ${matches.length}`;
 
-    // Toujours calculer les classements des poules (même quand on bascule sur le tableau final)
     const rawPools = ids.length >= 4
       ? [
           { key: "A", label: "Poule A", playerIds: ids.filter((_, idx) => idx % 2 === 0) },
@@ -1139,19 +1151,17 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
       return { ...pool, pendingMatches, completedMatches, standings, isDone: validated.has(pool.key) };
     });
 
-    // 1) Mode ÉLIMINATION DIRECTE -> Tableau final UNIQUEMENT avec les duels de phase finale
     if (mode === "knockout") {
-      document.getElementById("k-validated").textContent = `${koMatches.length} duel(s)`;
+      document.getElementById("k-validated").textContent = `${koMatches.length} match(s)`;
       stageHeadingEl.textContent = "Tableau final — Élimination directe";
-      stageSubEl.textContent = `Uniquement les qualifiés issus des poules (${legsGoal} manche(s) gagnante(s))`;
+      stageSubEl.textContent = `Cases figées • Saisissez les scores des quarts, demi-finales et finale puis cliquez sur OK ou Enregistrer tous les scores`;
 
       stageContentEl.innerHTML = renderBracketTree(koMatches, legsGoal);
-      rankingContentEl.innerHTML = `<p class="muted">Tableau final actif : les résultats des poules sont archivés et seuls les qualifiés apparaissent dans l'arbre ci-dessus.</p>`;
+      rankingContentEl.innerHTML = `<p class="muted">Tableau final actif : les résultats des poules restent conservés en base et seuls les duels éliminatoires apparaissent ci-dessus.</p>`;
       bindSaveButtons();
       return;
     }
 
-    // 2) Mode POULES (A & B) ou CHAMPIONNAT
     stageHeadingEl.textContent = mode === "pools_2" ? "Poules & Rencontres" : "Rencontres du championnat";
     stageSubEl.textContent = "Les matchs à faire restent en haut ; les matchs terminés passent automatiquement en bas";
 
@@ -1224,6 +1234,55 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
     });
   }
 
+  // Génère un tour complet (Quarts + Demi-finales + Finale) à partir des qualifiés de poule,
+  // ou avance les vainqueurs des tours déjà créés si on clique à nouveau sur Tour suivant
+  async function syncKnockoutProgressionIfNeeded(koMatches, legsGoal) {
+    const r1 = koMatches.filter((m) => Number(m.round_number || 1) === 1);
+    const r2 = koMatches.filter((m) => Number(m.round_number || 1) === 2);
+    const r3 = koMatches.filter((m) => Number(m.round_number || 1) === 3);
+
+    const half = Math.ceil(r1.length / 2);
+    const leftQ = r1.slice(0, half);
+    const rightQ = r1.slice(half);
+
+    const wLeft0 = leftQ[0] ? getWinnerId(leftQ[0], legsGoal) : null;
+    const wLeft1 = leftQ[1] ? getWinnerId(leftQ[1], legsGoal) : null;
+    const wRight0 = rightQ[0] ? getWinnerId(rightQ[0], legsGoal) : null;
+    const wRight1 = rightQ[1] ? getWinnerId(rightQ[1], legsGoal) : null;
+
+    // Mise à jour des joueurs de la demi-finale gauche si un quart est gagné
+    if (r2[0] && (wLeft0 || wLeft1)) {
+      const { p1Id, p2Id } = parseMatch(r2[0]);
+      const nextP1 = wLeft0 || p1Id;
+      const nextP2 = wLeft1 || p2Id;
+      if (nextP1 !== p1Id || nextP2 !== p2Id) {
+        await sb.from("matches").update({ player1_id: nextP1, player2_id: nextP2 }).eq("id", r2[0].id);
+      }
+    }
+
+    // Mise à jour des joueurs de la demi-finale droite si un quart est gagné
+    if (r2[1] && (wRight0 || wRight1)) {
+      const { p1Id, p2Id } = parseMatch(r2[1]);
+      const nextP1 = wRight0 || p1Id;
+      const nextP2 = wRight1 || p2Id;
+      if (nextP1 !== p1Id || nextP2 !== p2Id) {
+        await sb.from("matches").update({ player1_id: nextP1, player2_id: nextP2 }).eq("id", r2[1].id);
+      }
+    }
+
+    // Mise à jour des finalistes si les demi-finales ont un vainqueur
+    const wSemiLeft = r2[0] ? getWinnerId(r2[0], legsGoal) : null;
+    const wSemiRight = r2[1] ? getWinnerId(r2[1], legsGoal) : null;
+    if (r3[0] && (wSemiLeft || wSemiRight)) {
+      const { p1Id, p2Id } = parseMatch(r3[0]);
+      const nextF1 = wSemiLeft || p1Id;
+      const nextF2 = wSemiRight || p2Id;
+      if (nextF1 !== p1Id || nextF2 !== p2Id) {
+        await sb.from("matches").update({ player1_id: nextF1, player2_id: nextF2 }).eq("id", r3[0].id);
+      }
+    }
+  }
+
   async function loadData() {
     if (!compId) {
       document.getElementById("t-title").textContent = "Aucun tournoi sélectionné";
@@ -1246,6 +1305,14 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
     const { data: mData } = await sb.from("matches").select("*").eq("competition_id", compId);
     matches = mData || [];
 
+    const legsGoal = Number(legsWinEl.value || 3);
+    const { koMatches } = splitPoolAndKnockoutMatches();
+    if (koMatches.length) {
+      await syncKnockoutProgressionIfNeeded(koMatches, legsGoal);
+      const { data: mRefreshed } = await sb.from("matches").select("*").eq("competition_id", compId);
+      matches = mRefreshed || matches;
+    }
+
     render();
   }
 
@@ -1257,56 +1324,89 @@ grid-template-columns:repeat(5, minmax(170px, 1fr));
       return;
     }
 
-    // Croisement Poule A vs Poule B (ex: 1er A vs 2e B, 1er B vs 2e A)
-    const pairs = [];
+    const r1Pairs = [];
     if (donePools.length >= 2) {
       const qA = donePools[0].standings.slice(0, qualTop).map((s) => s.id);
       const qB = donePools[1].standings.slice(0, qualTop).map((s) => s.id);
       const len = Math.min(qA.length, qB.length);
       for (let i = 0; i < len; i++) {
         const oppIdx = len - 1 - i;
-        pairs.push({
+        r1Pairs.push({
           competition_id: compId,
           player1_id: qA[i],
           player2_id: qB[oppIdx],
           score1: 0,
           score2: 0,
-          status: "pending"
+          status: "pending",
+          round_number: 1
         });
       }
     } else {
       const qualIds = donePools[0].standings.slice(0, qualTop).map((s) => s.id);
       for (let i = 0; i + 1 < qualIds.length; i += 2) {
-        pairs.push({
+        r1Pairs.push({
           competition_id: compId,
           player1_id: qualIds[i],
           player2_id: qualIds[i + 1],
           score1: 0,
           score2: 0,
-          status: "pending"
+          status: "pending",
+          round_number: 1
         });
       }
     }
 
-    if (!pairs.length) {
+    if (!r1Pairs.length) {
       showMsg("Il faut au moins 2 qualifiés pour lancer le tableau final.", true);
       return;
     }
 
     nextBtn.disabled = true;
     try {
-      // Supprime uniquement d'éventuels anciens matchs de phase finale avant de créer les nouveaux
       const { koMatches } = splitPoolAndKnockoutMatches();
       for (const oldKo of koMatches) {
         await sb.from("matches").delete().eq("id", oldKo.id);
       }
 
-      const { data: inserted, error } = await sb.from("matches").insert(pairs).select("id");
-      if (error) throw error;
+      // Crée les duels du tour 1, les demi-finales (tour 2) et la finale (tour 3) prêtes à recevoir les scores
+      const semiCount = Math.max(1, Math.floor(r1Pairs.length / 2));
+      const allKoRows = [...r1Pairs];
+      for (let s = 0; s < semiCount; s++) {
+        allKoRows.push({
+          competition_id: compId,
+          player1_id: null,
+          player2_id: null,
+          score1: 0,
+          score2: 0,
+          status: "pending",
+          round_number: 2
+        });
+      }
+      if (semiCount >= 2) {
+        allKoRows.push({
+          competition_id: compId,
+          player1_id: null,
+          player2_id: null,
+          score1: 0,
+          score2: 0,
+          status: "pending",
+          round_number: 3
+        });
+      }
 
-      knockoutIds = new Set((inserted || []).map((r) => String(r.id)));
+      const { data: inserted, error } = await sb.from("matches").insert(allKoRows).select("id");
+      if (error) {
+        // Repli si la colonne round_number n'existe pas encore dans la table matches
+        const fallbackRows = allKoRows.map(({ round_number, ...rest }) => rest);
+        const { data: fbInserted, error: fbErr } = await sb.from("matches").insert(fallbackRows).select("id");
+        if (fbErr) throw fbErr;
+        knockoutIds = new Set((fbInserted || []).map((r) => String(r.id)));
+      } else {
+        knockoutIds = new Set((inserted || []).map((r) => String(r.id)));
+      }
+
       viewModeEl.value = "knockout";
-      showMsg(`${pairs.length} duel(s) de tableau final générés avec croisement Poule A / Poule B.`);
+      showMsg(`Tableau final généré (${r1Pairs.length} duel(s) de tour 1 + demi-finales et finale prêtes).`);
       await loadData();
     } catch (err) {
       showMsg("Erreur génération tour suivant : " + (err.message || err), true);
