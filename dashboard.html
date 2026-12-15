@@ -6,11 +6,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Arena Manager — Gestion de Compétitions</title>
+<title>Arena Manager — Direct Compétition</title>
 
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/logo-icon.png">
-<link rel="apple-touch-icon" href="/assets/logo-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo_icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/logo_icon.png">
+<link rel="apple-touch-icon" href="/assets/logo_icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,10 +48,9 @@ background:var(--bg-page);
 color:var(--text-main);
 font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 line-height:1.5;
--webkit-font-smoothing:antialiased;
 }
 
-h1, h2, h3, h4, .brand-name, .stat-value{
+h1, h2, h3, .brand-name, .stat-value{
 font-family:'Plus Jakarta Sans', 'Inter', sans-serif;
 }
 
@@ -59,11 +58,11 @@ font-family:'Plus Jakarta Sans', 'Inter', sans-serif;
 position:fixed;
 left:0;
 top:0;
-width:260px;
+width:250px;
 height:100vh;
 background:var(--bg-surface);
 border-right:1px solid var(--border);
-padding:26px 20px;
+padding:24px 18px;
 display:flex;
 flex-direction:column;
 justify-content:space-between;
@@ -84,35 +83,40 @@ margin-inline:auto;
 .brand{
 display:flex;
 align-items:center;
-gap:12px;
+gap:11px;
 }
 
 .sidebar .brand{
-padding-bottom:22px;
-margin-bottom:20px;
+padding-bottom:20px;
+margin-bottom:18px;
 border-bottom:1px solid var(--border);
 }
 
-.brand img{
+.logo-box{
 width:42px;
 height:42px;
-object-fit:contain;
 border-radius:12px;
 background:var(--navy);
+display:flex;
+align-items:center;
+justify-content:center;
 padding:5px;
 flex-shrink:0;
+}
+
+.logo-box img{
+width:100%;
+height:100%;
+object-fit:contain;
 }
 
 .brand-name{
 font-size:16px;
 font-weight:800;
-color:var(--text-main);
-letter-spacing:-0.02em;
 }
 
 .brand-tag{
 font-size:12px;
-font-weight:500;
 color:var(--text-muted);
 }
 
@@ -125,7 +129,7 @@ background:var(--bg-surface);
 border:1px solid var(--border);
 border-radius:14px;
 padding:12px 16px;
-margin-bottom:18px;
+margin-bottom:16px;
 box-shadow:var(--shadow-sm);
 }
 
@@ -139,37 +143,23 @@ gap:6px;
 .nav-link{
 display:flex;
 align-items:center;
-gap:12px;
-padding:11px 14px;
-border-radius:12px;
+gap:10px;
+padding:10px 13px;
+border-radius:11px;
 font-size:14px;
 font-weight:600;
 color:var(--text-muted);
 text-decoration:none;
-cursor:pointer;
-transition:all 0.15s ease;
 }
 
-.nav-link:hover{
-background:var(--bg-subtle);
-color:var(--text-main);
-}
-
-.nav-link.active{
+.nav-link:hover, .nav-link.active{
 background:var(--primary-soft);
 color:var(--primary);
 }
 
-.sidebar-footer{
-padding-top:16px;
-border-top:1px solid var(--border);
-font-size:12px;
-color:var(--text-muted);
-}
-
 .main{
-margin-left:260px;
-padding:32px 38px 56px;
+margin-left:250px;
+padding:28px 34px 52px;
 transition:margin-left 0.22s ease;
 }
 
@@ -177,55 +167,51 @@ transition:margin-left 0.22s ease;
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:16px;
+gap:14px;
 flex-wrap:wrap;
-margin-bottom:28px;
+margin-bottom:22px;
 }
 
 .topbar h1{
-font-size:28px;
+font-size:26px;
 font-weight:800;
-letter-spacing:-0.025em;
-color:var(--text-main);
+letter-spacing:-0.02em;
 }
 
 .topbar p{
-font-size:14px;
+font-size:13.5px;
 color:var(--text-muted);
-margin-top:3px;
 }
 
 .header-actions{
 display:flex;
 align-items:center;
-gap:10px;
+gap:8px;
 flex-wrap:wrap;
 }
 
 .user-pill{
 background:var(--bg-surface);
 border:1px solid var(--border);
-color:var(--text-main);
-padding:8px 14px;
+padding:7px 13px;
 border-radius:999px;
-font-size:13px;
+font-size:12.5px;
 font-weight:600;
-box-shadow:var(--shadow-sm);
 }
 
 .btn{
 border:none;
 border-radius:10px;
 font-family:'Inter', sans-serif;
-font-size:13.5px;
+font-size:13px;
 font-weight:600;
 cursor:pointer;
 display:inline-flex;
 align-items:center;
 justify-content:center;
-gap:7px;
-transition:all 0.15s ease;
+gap:6px;
 text-decoration:none;
+transition:all 0.15s ease;
 }
 
 .btn:disabled{
@@ -237,8 +223,7 @@ cursor:not-allowed;
 background:var(--bg-surface);
 color:var(--text-main);
 border:1px solid var(--border);
-padding:9px 14px;
-box-shadow:var(--shadow-sm);
+padding:8px 13px;
 }
 
 .btn-white:hover{
@@ -248,20 +233,14 @@ background:var(--bg-subtle);
 .btn-dark{
 background:var(--navy);
 color:#FFFFFF;
-padding:9px 15px;
-}
-
-.btn-dark:hover{
-background:#1E293B;
+padding:9px 14px;
 }
 
 .btn-primary{
 background:var(--primary);
 color:#FFFFFF;
-padding:11px 18px;
-font-size:14px;
+padding:10px 16px;
 width:100%;
-box-shadow:0 2px 6px rgba(37,99,235,0.22);
 }
 
 .btn-primary:hover{
@@ -272,94 +251,70 @@ background:var(--primary-hover);
 background:var(--primary-soft);
 color:var(--primary);
 border:1px solid var(--primary-border);
-padding:10px 15px;
-width:100%;
-}
-
-.btn-soft:hover{
-background:#DBEAFE;
+padding:8px 12px;
 }
 
 .btn-danger{
 background:var(--danger-bg);
 color:var(--danger);
 border:1px solid #FECACA;
-padding:9px 14px;
-}
-
-.btn-danger:hover{
-background:#FEE2E2;
+padding:8px 13px;
 }
 
 .btn-mini-del{
 background:var(--danger-bg);
 color:var(--danger);
 border:1px solid #FECACA;
-border-radius:8px;
-padding:4px 9px;
+border-radius:7px;
+padding:3px 8px;
 font-size:12px;
 font-weight:700;
 cursor:pointer;
 }
 
-.btn-mini-del:hover{
-background:#FEE2E2;
-}
-
 .btn-ok{
 background:var(--success);
 color:#FFFFFF;
-padding:8px 13px;
-font-size:12.5px;
-}
-
-.btn-ok:hover{
-background:#15803D;
+padding:7px 12px;
+font-size:12px;
 }
 
 .banner{
 background:var(--danger-bg);
 border:1px solid #FECACA;
 color:#991B1B;
-padding:14px 18px;
-border-radius:14px;
-font-size:14px;
-margin-bottom:24px;
+padding:12px 16px;
+border-radius:12px;
+font-size:13.5px;
+margin-bottom:20px;
 display:none;
-}
-
-.banner a{
-color:var(--primary);
-font-weight:700;
-text-decoration:underline;
 }
 
 .stats-grid{
 display:grid;
 grid-template-columns:repeat(4,1fr);
-gap:18px;
-margin-bottom:28px;
+gap:14px;
+margin-bottom:22px;
 }
 
 .stat-card{
 background:var(--bg-surface);
 border:1px solid var(--border);
-border-radius:16px;
-padding:20px 22px;
+border-radius:14px;
+padding:16px 18px;
 box-shadow:var(--shadow-sm);
 }
 
 .stat-label{
-font-size:12.5px;
+font-size:12px;
 font-weight:600;
 color:var(--text-muted);
 }
 
 .stat-value{
-font-size:30px;
+font-size:26px;
 font-weight:800;
-margin-top:6px;
-letter-spacing:-0.02em;
+margin-top:4px;
 white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
@@ -372,57 +327,54 @@ color:var(--primary);
 .card{
 background:var(--bg-surface);
 border:1px solid var(--border);
-border-radius:18px;
-padding:26px 28px;
-margin-bottom:24px;
+border-radius:16px;
+padding:22px 24px;
+margin-bottom:20px;
 box-shadow:var(--shadow-sm);
 }
 
 .card-header{
 display:flex;
 justify-content:space-between;
-align-items:flex-start;
-gap:14px;
+align-items:center;
+gap:12px;
 flex-wrap:wrap;
-margin-bottom:22px;
+margin-bottom:16px;
 }
 
 .card-header h2{
-font-size:19px;
+font-size:18px;
 font-weight:800;
-letter-spacing:-0.015em;
 }
 
 .card-header p{
-font-size:13.5px;
+font-size:13px;
 color:var(--text-muted);
-margin-top:3px;
 }
 
 .grid-2{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:22px;
+gap:18px;
 }
 
 .sub-box{
 background:var(--bg-page);
 border:1px solid var(--border);
-border-radius:14px;
-padding:20px;
+border-radius:12px;
+padding:16px;
 }
 
 .sub-box h3{
-font-size:15px;
+font-size:14.5px;
 font-weight:700;
-margin-bottom:14px;
-color:var(--text-main);
+margin-bottom:10px;
 }
 
 .row-2{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:12px;
+gap:10px;
 }
 
 .row-3{
@@ -433,45 +385,31 @@ gap:10px;
 
 .field-label{
 display:block;
-font-size:12.5px;
+font-size:12px;
 font-weight:600;
 color:var(--text-muted);
-margin-bottom:5px;
+margin-bottom:4px;
 }
 
 .input, .select{
 width:100%;
-padding:10px 13px;
-border-radius:10px;
+padding:9px 12px;
+border-radius:9px;
 border:1px solid #CBD5E1;
 background:var(--bg-surface);
 color:var(--text-main);
 font-family:'Inter', sans-serif;
-font-size:14px;
-margin-bottom:12px;
-outline:none;
-transition:border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.input:focus, .select:focus{
-border-color:var(--primary);
-box-shadow:0 0 0 3px rgba(37,99,235,0.12);
-}
-
-.divider{
-height:1px;
-background:var(--border);
-margin:18px 0;
+font-size:13.5px;
+margin-bottom:10px;
 }
 
 .toast{
-margin-top:12px;
-padding:11px 14px;
-border-radius:10px;
-font-size:13.5px;
+margin-top:10px;
+padding:10px 13px;
+border-radius:9px;
+font-size:13px;
 font-weight:500;
 display:none;
-word-break:break-word;
 }
 
 .toast.ok{
@@ -488,185 +426,197 @@ color:var(--danger);
 border:1px solid #FECACA;
 }
 
+.bulk-box{
+background:var(--bg-surface);
+border:1px solid var(--border);
+border-radius:10px;
+padding:10px;
+margin-bottom:12px;
+}
+
+.bulk-toolbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:8px;
+}
+
+.bulk-list{
+max-height:175px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:5px;
+border-top:1px solid var(--bg-subtle);
+padding-top:8px;
+}
+
+.check-item{
+display:flex;
+align-items:center;
+gap:8px;
+font-size:13px;
+padding:4px 6px;
+border-radius:7px;
+cursor:pointer;
+}
+
+.check-item:hover{
+background:var(--bg-page);
+}
+
 .format-box{
 background:var(--primary-soft);
 border:1px solid var(--primary-border);
-border-radius:12px;
-padding:12px 14px;
-margin-bottom:14px;
+border-radius:10px;
+padding:10px 12px;
+margin-bottom:12px;
 }
 
 .format-title{
-font-size:12.5px;
+font-size:12px;
 font-weight:700;
 color:var(--primary);
-margin-bottom:8px;
+margin-bottom:6px;
 }
 
 .format-pills{
 display:flex;
 flex-wrap:wrap;
-gap:8px;
+gap:6px;
 }
 
 .format-btn{
 background:var(--bg-surface);
 border:1px solid var(--primary-border);
 color:var(--text-main);
-border-radius:9px;
-padding:7px 11px;
-font-size:12.5px;
+border-radius:8px;
+padding:6px 10px;
+font-size:12px;
 font-weight:600;
 cursor:pointer;
 }
 
-.format-btn:hover, .format-btn.active{
+.format-btn.active{
 background:var(--primary);
 color:#FFFFFF;
 border-color:var(--primary);
 }
 
 .roster-list{
-max-height:270px;
+max-height:210px;
 overflow-y:auto;
-margin-top:14px;
+margin-top:12px;
 display:flex;
 flex-direction:column;
-gap:8px;
+gap:6px;
 }
 
 .roster-item{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:10px;
+gap:8px;
 background:var(--bg-surface);
 border:1px solid var(--border);
-padding:10px 14px;
-border-radius:10px;
-font-size:14px;
-}
-
-.roster-right{
-display:flex;
-align-items:center;
-gap:8px;
+padding:8px 12px;
+border-radius:9px;
+font-size:13.5px;
 }
 
 .badge-code{
 background:var(--primary-soft);
 color:var(--primary);
-padding:3px 10px;
+padding:2px 8px;
 border-radius:999px;
-font-size:11.5px;
+font-size:11px;
 font-weight:700;
-white-space:nowrap;
 }
 
 .match-card{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:12px;
+gap:10px;
 flex-wrap:wrap;
 background:var(--bg-page);
 border:1px solid var(--border);
-border-radius:12px;
-padding:13px 16px;
-margin-bottom:10px;
-}
-
-.match-meta{
-font-size:11.5px;
-font-weight:700;
-color:var(--text-muted);
-text-transform:uppercase;
-letter-spacing:0.03em;
+border-radius:10px;
+padding:11px 14px;
+margin-bottom:8px;
 }
 
 .match-players{
-font-size:14.5px;
+font-size:14px;
 font-weight:700;
-margin-top:2px;
 }
 
 .score-controls{
 display:flex;
 align-items:center;
-gap:8px;
+gap:6px;
 }
 
 .score-input{
-width:56px;
-padding:7px;
-border-radius:8px;
+width:52px;
+padding:6px;
+border-radius:7px;
 border:1px solid #CBD5E1;
 background:var(--bg-surface);
 text-align:center;
 font-weight:700;
-font-size:14px;
 }
 
 .pool-block{
-margin-bottom:20px;
+margin-bottom:14px;
 background:var(--bg-page);
 border:1px solid var(--border);
-border-radius:14px;
-padding:16px;
+border-radius:12px;
+padding:12px;
 }
 
 .pool-title{
-font-size:14px;
+font-size:13.5px;
 font-weight:800;
-color:var(--navy);
-margin-bottom:10px;
+margin-bottom:8px;
 display:flex;
 justify-content:space-between;
-align-items:center;
-}
-
-.qual-box{
-margin-top:16px;
-background:var(--primary-soft);
-border:1px solid var(--primary-border);
-border-radius:14px;
-padding:16px;
 }
 
 table{
 width:100%;
 border-collapse:collapse;
-font-size:13.5px;
+font-size:13px;
 }
 
 th{
 text-align:left;
 font-size:11px;
-font-weight:700;
 text-transform:uppercase;
-letter-spacing:0.04em;
 color:var(--text-muted);
-padding:9px 10px;
+padding:8px;
 border-bottom:1px solid var(--border);
 }
 
 td{
-padding:10px;
+padding:8px;
 border-bottom:1px solid var(--bg-subtle);
 }
 
 .qual-tag{
 background:#DCFCE7;
 color:#15803D;
-padding:2px 8px;
+padding:2px 7px;
 border-radius:999px;
-font-size:11px;
+font-size:10.5px;
 font-weight:700;
 margin-left:6px;
 }
 
 .muted{
-font-size:14px;
+font-size:13.5px;
 color:var(--text-muted);
 }
 
@@ -679,7 +629,7 @@ display:flex;
 }
 .main{
 margin-left:0;
-padding:18px 20px 48px;
+padding:16px 18px 44px;
 }
 .stats-grid{
 grid-template-columns:repeat(2,1fr);
@@ -698,7 +648,7 @@ grid-template-columns:1fr;
 <aside class="sidebar">
 <div>
 <div class="brand">
-<img src="/assets/logo-icon.png" alt="Arena Manager">
+<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager"></div>
 <div>
 <div class="brand-name">Arena Manager</div>
 <div class="brand-tag">by GSERV</div>
@@ -706,33 +656,34 @@ grid-template-columns:1fr;
 </div>
 
 <ul class="nav-menu">
-<li><a href="dashboard.html" class="nav-link active">🏆 Compétition</a></li>
+<li><a href="dashboard.html" class="nav-link active">🏆 Direct Tournoi</a></li>
 <li><a href="#sec-matches" class="nav-link">⚡ Matchs &amp; Scores</a></li>
-<li><a href="#sec-rank" class="nav-link">📈 Classement</a></li>
-<li><a href="players.html" class="nav-link">🎯 Page Joueurs &amp; Accès</a></li>
+<li><a href="#sec-rank" class="nav-link">📈 Poules &amp; Classement</a></li>
+<li><a href="players.html" class="nav-link">🎯 Joueurs &amp; Résultats</a></li>
 </ul>
 </div>
-
-<div class="sidebar-footer">Gestion libre organisateur</div>
 </aside>
 
 <main class="main">
 
 <div class="top-logo-bar">
 <div class="brand">
-<img src="/assets/logo-icon.png" alt="Arena Manager">
+<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager"></div>
 <div>
 <div class="brand-name">Arena Manager</div>
 <div class="brand-tag">by GSERV</div>
 </div>
 </div>
-<a href="players.html" class="btn btn-white">🎯 Page Joueurs</a>
+<a href="players.html" class="btn btn-white">🎯 Joueurs</a>
 </div>
 
 <header class="topbar">
+<div style="display:flex;align-items:center;gap:14px;">
+<img src="/assets/logo.png" alt="Logo Arena Manager" style="height:44px;width:auto;object-fit:contain;display:none;" id="header-full-logo" onload="this.style.display='block'">
 <div>
 <h1>Arena Manager</h1>
-<p>Gestion libre de vos tournois, inscriptions et résultats en direct</p>
+<p>Pilotage clair du tournoi en cours</p>
+</div>
 </div>
 
 <div class="header-actions">
@@ -765,70 +716,74 @@ grid-template-columns:1fr;
 </div>
 </section>
 
-<section id="sec-comp" class="card">
+<section class="card">
 <div class="card-header">
 <div>
-<h2>Compétition &amp; Inscriptions</h2>
-<p>Créez votre compétition, inscrivez ou retirez des joueurs, et choisissez le format qui vous convient</p>
+<h2>Tournoi &amp; Inscriptions</h2>
+<p>Choisissez votre tournoi, cochez plusieurs joueurs d'un coup, puis lancez le format souhaité</p>
 </div>
+<button type="button" id="toggle-setup-btn" class="btn btn-soft">+ Nouveau tournoi / Invité</button>
 </div>
 
+<div id="setup-panel" style="display:none;margin-bottom:18px;" class="sub-box">
 <div class="grid-2">
-
-<div class="sub-box">
-<h3>1. Compétition &amp; Joueur invité</h3>
-
-<label class="field-label" for="comp-select">Compétition active</label>
-<select id="comp-select" class="select">
-<option value="">Chargement...</option>
-</select>
-
-<div class="row-3">
 <div>
-<label class="field-label">Nom tournoi</label>
-<input type="text" id="new-comp-name" class="input" placeholder="Ex: Open du Jeudi">
-</div>
-<div>
-<label class="field-label">Date</label>
+<h3>Créer un tournoi</h3>
+<input type="text" id="new-comp-name" class="input" placeholder="Nom tournoi (ex: Open du Jeudi)">
+<div class="row-2">
 <input type="date" id="new-comp-date" class="input">
-</div>
-<div>
-<label class="field-label">Cibles</label>
 <input type="number" id="new-comp-boards" class="input" min="1" max="32" value="4">
 </div>
+<button type="button" id="create-comp-btn" class="btn btn-soft" style="width:100%;">+ Créer le tournoi</button>
 </div>
-
-<button type="button" id="create-comp-btn" class="btn btn-soft">+ Créer la compétition</button>
-
-<div class="divider"></div>
-
+<div>
+<h3>Ajouter un invité non licencié</h3>
 <form id="guest-form">
 <div class="row-2">
 <input type="text" id="g-first" class="input" placeholder="Prénom *" required>
 <input type="text" id="g-last" class="input" placeholder="NOM *" required>
 </div>
 <input type="text" id="g-nick" class="input" placeholder="Pseudo / Club (facultatif)">
-<button type="submit" id="add-guest-btn" class="btn btn-primary">+ Ajouter joueur non licencié &amp; inscrire</button>
+<button type="submit" id="add-guest-btn" class="btn btn-primary">+ Ajouter &amp; inscrire</button>
 </form>
+</div>
+</div>
+</div>
 
+<div class="grid-2">
+
+<div class="sub-box">
+<label class="field-label" for="comp-select">Compétition active</label>
+<select id="comp-select" class="select">
+<option value="">Chargement...</option>
+</select>
+
+<div class="bulk-box">
+<div class="bulk-toolbar">
+<strong style="font-size:13px;">Sélection multiple (<span id="selected-count">0</span> cochés)</strong>
+<div style="display:flex;gap:6px;">
+<button type="button" id="select-all-btn" class="btn btn-white" style="padding:5px 9px;font-size:12px;">Tout cocher</button>
+<button type="button" id="clear-all-btn" class="btn btn-white" style="padding:5px 9px;font-size:12px;">Vider</button>
+</div>
+</div>
+<input type="text" id="bulk-search" class="input" style="margin-bottom:6px;" placeholder="Filtrer par nom ou club...">
+<div id="bulk-players-list" class="bulk-list">
+<p class="muted">Chargement des joueurs...</p>
+</div>
+</div>
+
+<button type="button" id="add-bulk-btn" class="btn btn-dark" style="width:100%;margin-bottom:10px;">+ Inscrire les joueurs cochés</button>
 <div id="msg" class="toast"></div>
 </div>
 
 <div class="sub-box">
-<h3>2. Joueurs inscrits (<span id="reg-count">0</span>)</h3>
-
-<div class="row-2" style="grid-template-columns:1fr auto;">
-<select id="existing-select" class="select" style="margin-bottom:0;">
-<option value="">— Joueur déjà en base —</option>
-</select>
-<button type="button" id="add-existing-btn" class="btn btn-dark" style="margin-bottom:12px;">Inscrire</button>
-</div>
+<h3>Inscrits (<span id="reg-count">0</span>) &amp; Format</h3>
 
 <div class="format-box">
-<div class="format-title" id="format-suggestion-title">Propositions de format selon le nombre d'inscrits :</div>
+<div class="format-title" id="format-suggestion-title">Propositions de format :</div>
 <div class="format-pills" id="format-pills">
 <button type="button" class="format-btn active" data-mode="pools_2">2 Poules</button>
-<button type="button" class="format-btn" data-mode="round_robin">Championnat (Tous contre tous)</button>
+<button type="button" class="format-btn" data-mode="round_robin">Championnat</button>
 <button type="button" class="format-btn" data-mode="knockout">Élimination directe</button>
 </div>
 </div>
@@ -849,36 +804,29 @@ grid-template-columns:1fr;
 <div class="card-header">
 <div>
 <h2>Matchs &amp; Scores</h2>
-<p>Saisie libre des scores ou ajout manuel d'une rencontre</p>
+<p>Saisie directe ou ajout rapide d'une rencontre</p>
 </div>
 </div>
 
-<div class="sub-box" style="margin-bottom:16px;">
-<h3>Ajouter un match manuel</h3>
-<form id="single-match-form">
-<div class="row-2">
+<div class="sub-box" style="margin-bottom:14px;">
+<form id="single-match-form" class="row-3" style="grid-template-columns:1fr 1fr 70px 70px auto;align-items:end;">
 <div>
 <label class="field-label">Joueur 1</label>
-<select id="sm-p1" class="select" required></select>
+<select id="sm-p1" class="select" style="margin-bottom:0;" required></select>
 </div>
 <div>
 <label class="field-label">Joueur 2</label>
-<select id="sm-p2" class="select" required></select>
-</div>
-</div>
-<div class="row-3">
-<div>
-<label class="field-label">Score J1</label>
-<input type="number" id="sm-s1" class="input" min="0" max="99" value="3" required>
+<select id="sm-p2" class="select" style="margin-bottom:0;" required></select>
 </div>
 <div>
-<label class="field-label">Score J2</label>
-<input type="number" id="sm-s2" class="input" min="0" max="99" value="0" required>
+<label class="field-label">Sc. 1</label>
+<input type="number" id="sm-s1" class="input" style="margin-bottom:0;" min="0" max="99" value="3" required>
 </div>
-<div style="display:flex;align-items:flex-end;">
-<button type="submit" id="add-single-match-btn" class="btn btn-dark" style="width:100%;margin-bottom:12px;height:41px;">+ Enregistrer</button>
+<div>
+<label class="field-label">Sc. 2</label>
+<input type="number" id="sm-s2" class="input" style="margin-bottom:0;" min="0" max="99" value="0" required>
 </div>
-</div>
+<button type="submit" id="add-single-match-btn" class="btn btn-dark" style="height:37px;">+ Match</button>
 </form>
 </div>
 
@@ -890,8 +838,8 @@ grid-template-columns:1fr;
 <section id="sec-rank" class="card">
 <div class="card-header">
 <div>
-<h2>Classements</h2>
-<p>Poules distinctes ou classement général + sortie de poule</p>
+<h2>Classements &amp; Sortie de poule</h2>
+<p>Poules distinctes + choix du nombre de qualifiés / BYE</p>
 </div>
 </div>
 
@@ -899,16 +847,16 @@ grid-template-columns:1fr;
 <p class="muted">En attente de résultats</p>
 </div>
 
-<div class="qual-box">
-<label class="field-label" for="qual-per-pool">Sortie de poule (décision organisateur) :</label>
-<select id="qual-per-pool" class="select" style="margin-bottom:10px;">
-<option value="2">Top 2 par poule (4 qualifiés)</option>
-<option value="3">Top 3 par poule (6 qualifiés)</option>
-<option value="4">Top 4 par poule (8 qualifiés)</option>
-<option value="all">Tout le monde qualifié (avec BYE / tableau complet — esprit tournoi de bar)</option>
+<div class="sub-box" style="margin-top:12px;">
+<label class="field-label" for="qual-per-pool">Sortie de poule (organisateur) :</label>
+<select id="qual-per-pool" class="select">
+<option value="2">Top 2 par poule</option>
+<option value="3">Top 3 par poule</option>
+<option value="4">Top 4 par poule</option>
+<option value="all">Tout le monde qualifié (avec BYE)</option>
 </select>
-<button type="button" id="gen-knockout-btn" class="btn btn-dark" style="width:100%;">🏆 Générer le tour suivant selon la sortie choisie</button>
-<div id="qual-summary" style="margin-top:10px;font-size:12.5px;color:#1E3A8A;"></div>
+<button type="button" id="gen-knockout-btn" class="btn btn-dark" style="width:100%;">🏆 Générer le tour suivant</button>
+<div id="qual-summary" style="margin-top:8px;font-size:12.5px;color:#1E3A8A;"></div>
 </div>
 </section>
 
@@ -928,6 +876,9 @@ grid-template-columns:1fr;
   const banner = document.getElementById("banner");
   const msg = document.getElementById("msg");
 
+  const toggleSetupBtn = document.getElementById("toggle-setup-btn");
+  const setupPanel = document.getElementById("setup-panel");
+
   const compSelect = document.getElementById("comp-select");
   const newCompName = document.getElementById("new-comp-name");
   const newCompDate = document.getElementById("new-comp-date");
@@ -935,8 +886,13 @@ grid-template-columns:1fr;
   const createCompBtn = document.getElementById("create-comp-btn");
 
   const guestForm = document.getElementById("guest-form");
-  const existingSelect = document.getElementById("existing-select");
-  const addExistingBtn = document.getElementById("add-existing-btn");
+  const bulkSearch = document.getElementById("bulk-search");
+  const bulkPlayersList = document.getElementById("bulk-players-list");
+  const selectedCountEl = document.getElementById("selected-count");
+  const selectAllBtn = document.getElementById("select-all-btn");
+  const clearAllBtn = document.getElementById("clear-all-btn");
+  const addBulkBtn = document.getElementById("add-bulk-btn");
+
   const genMatchesBtn = document.getElementById("gen-matches-btn");
   const formatPillsEl = document.getElementById("format-pills");
   const formatSuggestionTitle = document.getElementById("format-suggestion-title");
@@ -955,14 +911,21 @@ grid-template-columns:1fr;
 
   let sb = null;
   let loginUrl = "index.html";
+  let allPlayers = [];
   let playersMap = {};
+  let clubsMap = {};
   let registrations = [];
   let matches = [];
   let selectedFormat = "pools_2";
+  let selectedBulkIds = new Set();
   let lastPoolA = [];
   let lastPoolB = [];
 
   newCompDate.value = new Date().toISOString().slice(0, 10);
+
+  toggleSetupBtn.addEventListener("click", () => {
+    setupPanel.style.display = setupPanel.style.display === "none" ? "block" : "none";
+  });
 
   function getPoolsFromIds(ids) {
     const poolA = [];
@@ -990,9 +953,9 @@ grid-template-columns:1fr;
         { mode: "round_robin", label: "Championnat complet" }
       ];
     } else {
-      formatSuggestionTitle.textContent = `Format recommandé (${count} inscrit(s)) :`;
+      formatSuggestionTitle.textContent = `Format (${count} inscrit(s)) :`;
       options = [
-        { mode: "round_robin", label: "Championnat (Tous contre tous)" },
+        { mode: "round_robin", label: "Championnat" },
         { mode: "knockout", label: "Élimination directe" }
       ];
     }
@@ -1031,7 +994,6 @@ grid-template-columns:1fr;
     let cfg = {};
     try { cfg = await import("./supabase-config.js"); } catch (_) {}
     if (cfg.LOGIN_REDIRECT_URL) loginUrl = cfg.LOGIN_REDIRECT_URL;
-
     try {
       const authMod = await import("./auth.js");
       if (typeof authMod.getSupabaseClient === "function") {
@@ -1040,7 +1002,6 @@ grid-template-columns:1fr;
       }
       if (authMod.supabase) return authMod.supabase;
     } catch (_) {}
-
     const url = cfg.SUPABASE_URL || "https://zawmnidaesvspegsjwov.supabase.co";
     const key = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_PUBLISHABLE_KEY || cfg.SUPABASE_KEY || "sb_publishable_ci43FWKN312DiNd0TwZAuQ_N1dXo7Bs";
     return window.supabase.createClient(url, key);
@@ -1052,22 +1013,104 @@ grid-template-columns:1fr;
     window.location.href = loginUrl;
   });
 
+  function getFilteredBulkPlayers() {
+    const q = bulkSearch.value.trim().toLowerCase();
+    return allPlayers.filter((p) => {
+      const full = `${p.first_name || ""} ${p.last_name || ""}`.toLowerCase();
+      const club = (clubsMap[p.club_id] || "").toLowerCase();
+      return !q || full.includes(q) || club.includes(q);
+    });
+  }
+
+  function renderBulkList() {
+    selectedCountEl.textContent = selectedBulkIds.size;
+    const list = getFilteredBulkPlayers();
+    if (!list.length) {
+      bulkPlayersList.innerHTML = `<p class="muted">Aucun joueur.</p>`;
+      return;
+    }
+    bulkPlayersList.innerHTML = list.map((p) => {
+      const full = `${p.first_name || ""} ${p.last_name || ""}`.trim();
+      const club = clubsMap[p.club_id] || "";
+      const checked = selectedBulkIds.has(p.id) ? "checked" : "";
+      return `
+        <label class="check-item">
+          <input type="checkbox" class="bulk-cb" value="${p.id}" ${checked}>
+          <span><strong>${full}</strong>${club ? ` <span style="color:#64748B;">(${club})</span>` : ""}</span>
+        </label>
+      `;
+    }).join("");
+
+    bulkPlayersList.querySelectorAll(".bulk-cb").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        if (cb.checked) selectedBulkIds.add(cb.value);
+        else selectedBulkIds.delete(cb.value);
+        selectedCountEl.textContent = selectedBulkIds.size;
+      });
+    });
+  }
+
+  selectAllBtn.addEventListener("click", () => {
+    getFilteredBulkPlayers().forEach((p) => selectedBulkIds.add(p.id));
+    renderBulkList();
+  });
+
+  clearAllBtn.addEventListener("click", () => {
+    selectedBulkIds.clear();
+    renderBulkList();
+  });
+
+  bulkSearch.addEventListener("input", renderBulkList);
+
+  addBulkBtn.addEventListener("click", async () => {
+    const compId = compSelect.value;
+    if (!compId) { showMsg("Sélectionnez une compétition.", true); return; }
+    if (!selectedBulkIds.size) { showMsg("Cochez au moins un joueur.", true); return; }
+
+    const existingIds = new Set(registrations.map((r) => r.player_id));
+    const toInsert = Array.from(selectedBulkIds)
+      .filter((pid) => !existingIds.has(pid))
+      .map((pid) => ({ competition_id: compId, player_id: pid, status: "confirmed" }));
+
+    if (!toInsert.length) {
+      showMsg("Les joueurs cochés sont déjà inscrits.", true);
+      return;
+    }
+
+    addBulkBtn.disabled = true;
+    try {
+      const { error } = await sb.from("registrations").insert(toInsert);
+      if (error) throw error;
+      selectedBulkIds.clear();
+      showMsg(`${toInsert.length} joueur(s) inscrit(s) d'un coup.`);
+      await loadTournament(compId);
+    } catch (err) {
+      showMsg("Erreur inscription groupée : " + (err.message || err), true);
+    } finally {
+      addBulkBtn.disabled = false;
+    }
+  });
+
   async function loadPlayers() {
     if (!sb) return;
+    const { data: cData } = await sb.from("clubs").select("id, name");
+    clubsMap = {};
+    (cData || []).forEach((c) => { clubsMap[c.id] = c.name; });
+
     const { data, error } = await sb
       .from("players")
-      .select("id, first_name, last_name, arena_id")
+      .select("id, first_name, last_name, club_id, arena_id")
       .order("last_name", { ascending: true });
 
     if (error || !data) return;
-
+    allPlayers = data;
     playersMap = {};
     data.forEach((p) => { playersMap[p.id] = p; });
 
-    const optionsHtml = data.map((p) => `<option value="${p.id}">${`${p.first_name || ""} ${p.last_name || ""}`.trim()}${p.arena_id ? " • " + p.arena_id : ""}</option>`).join("");
-    existingSelect.innerHTML = `<option value="">— Joueur déjà en base (${data.length}) —</option>` + optionsHtml;
+    const optionsHtml = data.map((p) => `<option value="${p.id}">${`${p.first_name || ""} ${p.last_name || ""}`.trim()}</option>`).join("");
     smP1.innerHTML = `<option value="">— Joueur 1 —</option>` + optionsHtml;
     smP2.innerHTML = `<option value="">— Joueur 2 —</option>` + optionsHtml;
+    renderBulkList();
   }
 
   async function loadCompetitions(selectedId = null) {
@@ -1083,7 +1126,7 @@ grid-template-columns:1fr;
       return;
     }
     if (!data || !data.length) {
-      compSelect.innerHTML = `<option value="">Aucune compétition — créez-en une</option>`;
+      compSelect.innerHTML = `<option value="">Aucune compétition</option>`;
       registrations = [];
       matches = [];
       updateFormatSuggestions(0);
@@ -1133,9 +1176,9 @@ grid-template-columns:1fr;
       return `
         <div class="roster-item">
           <span><strong>${i + 1}.</strong> ${name}</span>
-          <div class="roster-right">
+          <div style="display:flex;align-items:center;gap:6px;">
             <span class="badge-code">${p.arena_id || "INVITÉ"}</span>
-            <button type="button" class="btn-mini-del del-reg" data-reg-id="${r.id}" title="Retirer ce joueur">✕</button>
+            <button type="button" class="btn-mini-del del-reg" data-reg-id="${r.id}">✕</button>
           </div>
         </div>
       `;
@@ -1148,10 +1191,10 @@ grid-template-columns:1fr;
         try {
           const { error } = await sb.from("registrations").delete().eq("id", regId);
           if (error) throw error;
-          showMsg("Joueur retiré de l'inscription.");
+          showMsg("Joueur retiré.");
           await loadTournament(compSelect.value);
         } catch (err) {
-          showMsg("Erreur suppression inscription : " + (err.message || err), true);
+          showMsg("Erreur suppression : " + (err.message || err), true);
           btn.disabled = false;
         }
       });
@@ -1176,30 +1219,14 @@ grid-template-columns:1fr;
       <div class="pool-block">
         <div class="pool-title">
           <span>${title}</span>
-          <span class="badge-code">${rows.length} joueurs</span>
+          <span class="badge-code">${rows.length}</span>
         </div>
         <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Joueur</th>
-              <th>J</th>
-              <th>V</th>
-              <th>Pts</th>
-            </tr>
-          </thead>
+          <thead><tr><th>#</th><th>Joueur</th><th>J</th><th>V</th><th>Pts</th></tr></thead>
           <tbody>
             ${rows.map((st, i) => {
               const isQual = qualLimit === "all" || i < qualLimit;
-              return `
-                <tr>
-                  <td>${i + 1}</td>
-                  <td>${st.name}${isQual ? `<span class="qual-tag">Qualifié</span>` : ""}</td>
-                  <td>${st.played}</td>
-                  <td>${st.wins}</td>
-                  <td><strong>${st.pts}</strong></td>
-                </tr>
-              `;
+              return `<tr><td>${i + 1}</td><td>${st.name}${isQual ? `<span class="qual-tag">Qualifié</span>` : ""}</td><td>${st.played}</td><td>${st.wins}</td><td><strong>${st.pts}</strong></td></tr>`;
             }).join("")}
           </tbody>
         </table>
@@ -1238,10 +1265,7 @@ grid-template-columns:1fr;
         }
         return `
           <div class="match-card" data-id="${m.id}">
-            <div>
-              <div class="match-meta">Match ${i + 1}</div>
-              <div class="match-players">${pName(p1Id)} <span style="color:#64748B;font-weight:500;">vs</span> ${pName(p2Id)}</div>
-            </div>
+            <div class="match-players">#${i + 1} ${pName(p1Id)} <span style="color:#64748B;">vs</span> ${pName(p2Id)}</div>
             <div class="score-controls">
               <input type="number" min="0" max="99" class="score-input s1" value="${s1}">
               <span>:</span>
@@ -1279,7 +1303,6 @@ grid-template-columns:1fr;
 
     const qualVal = qualPerPoolSelect.value;
     const qualLimit = qualVal === "all" ? "all" : Number(qualVal || 2);
-
     const sortFn = (a, b) => b.pts - a.pts || b.wins - a.wins;
     const rowsA = poolA.map((id) => table[id]).filter(Boolean).sort(sortFn);
     const rowsB = poolB.map((id) => table[id]).filter(Boolean).sort(sortFn);
@@ -1293,20 +1316,16 @@ grid-template-columns:1fr;
     }
 
     if (selectedFormat === "pools_2" && uniqueIds.length >= 4) {
-      standingsContainerEl.innerHTML =
-        renderPoolTable("Poule A", rowsA, qualLimit) +
-        renderPoolTable("Poule B", rowsB, qualLimit);
+      standingsContainerEl.innerHTML = renderPoolTable("Poule A", rowsA, qualLimit) + renderPoolTable("Poule B", rowsB, qualLimit);
     } else {
-      const rankedGeneral = Object.values(table).sort(sortFn);
-      standingsContainerEl.innerHTML = renderPoolTable("Classement général", rankedGeneral, qualLimit);
+      standingsContainerEl.innerHTML = renderPoolTable("Classement général", Object.values(table).sort(sortFn), qualLimit);
     }
 
     const qA = qualLimit === "all" ? rowsA : rowsA.slice(0, qualLimit);
     const qB = qualLimit === "all" ? rowsB : rowsB.slice(0, qualLimit);
-    const totalQual = qA.length + qB.length;
     qualSummaryEl.textContent = qualLimit === "all"
-      ? `Mode tournoi de bar : tous les ${totalQual} joueurs passent à la suite (avec BYE si nombre impair).`
-      : `${qA.length} qualifié(s) Poule A + ${qB.length} qualifié(s) Poule B = ${totalQual} joueurs pour la suite.`;
+      ? `Tous les ${qA.length + qB.length} joueurs passent à la suite (avec BYE si impair).`
+      : `${qA.length} (Poule A) + ${qB.length} (Poule B) = ${qA.length + qB.length} qualifiés.`;
   }
 
   qualPerPoolSelect.addEventListener("change", renderMatchesAndRank);
@@ -1316,7 +1335,6 @@ grid-template-columns:1fr;
     if (!compId) return;
     const qualVal = qualPerPoolSelect.value;
     const qualLimit = qualVal === "all" ? "all" : Number(qualVal || 2);
-
     const qA = (qualLimit === "all" ? lastPoolA : lastPoolA.slice(0, qualLimit)).map((r) => r.id);
     const qB = (qualLimit === "all" ? lastPoolB : lastPoolB.slice(0, qualLimit)).map((r) => r.id);
 
@@ -1326,39 +1344,26 @@ grid-template-columns:1fr;
       if (qA[i]) orderedQual.push(qA[i]);
       if (qB[i]) orderedQual.push(qB[i]);
     }
-
-    if (orderedQual.length < 2) {
-      showMsg("Pas assez de joueurs qualifiés pour générer le tour suivant.", true);
-      return;
-    }
+    if (orderedQual.length < 2) { showMsg("Pas assez de qualifiés.", true); return; }
 
     genKnockoutBtn.disabled = true;
     try {
       const newMatches = [];
       for (let i = 0; i + 1 < orderedQual.length; i += 2) {
-        newMatches.push({
-          competition_id: compId,
-          player1_id: orderedQual[i],
-          player2_id: orderedQual[i + 1],
-          score1: 0,
-          score2: 0,
-          status: "pending"
-        });
+        newMatches.push({ competition_id: compId, player1_id: orderedQual[i], player2_id: orderedQual[i + 1], score1: 0, score2: 0, status: "pending" });
       }
       if (orderedQual.length % 2 === 1) {
-        const byePlayer = orderedQual[orderedQual.length - 1];
-        showMsg(`${newMatches.length} match(s) créés. ${pName(byePlayer)} bénéficie d'un BYE (exempté de ce tour).`);
+        showMsg(`${newMatches.length} match(s) créés. ${pName(orderedQual[orderedQual.length - 1])} a un BYE.`);
       } else {
-        showMsg(`${newMatches.length} match(s) de phase suivante générés.`);
+        showMsg(`${newMatches.length} match(s) générés.`);
       }
-
       if (newMatches.length) {
         const { error } = await sb.from("matches").insert(newMatches);
         if (error) throw error;
       }
       await loadTournament(compId);
     } catch (err) {
-      showMsg("Erreur génération tour suivant : " + (err.message || err), true);
+      showMsg("Erreur tour suivant : " + (err.message || err), true);
     } finally {
       genKnockoutBtn.disabled = false;
     }
@@ -1366,25 +1371,23 @@ grid-template-columns:1fr;
 
   createCompBtn.addEventListener("click", async () => {
     const name = newCompName.value.trim();
-    if (!name) { showMsg("Saisissez un nom de compétition.", true); return; }
+    if (!name) { showMsg("Nom requis.", true); return; }
     const compDate = newCompDate.value || new Date().toISOString().slice(0, 10);
-    const isPast = compDate < new Date().toISOString().slice(0, 10);
-
     createCompBtn.disabled = true;
     try {
       const { data, error } = await sb.from("competitions").insert([{
         name,
         competition_date: compDate,
-        status: isPast ? "completed" : "active",
+        status: compDate < new Date().toISOString().slice(0, 10) ? "completed" : "active",
         discipline: "darts",
         available_resources: Number(newCompBoards.value || 4)
       }]).select("id").single();
       if (error) throw error;
       newCompName.value = "";
-      showMsg(`Compétition « ${name} » créée.`);
+      showMsg(`Tournoi « ${name} » créé.`);
       await loadCompetitions(data.id);
     } catch (err) {
-      showMsg("Erreur création compétition : " + (err.message || err), true);
+      showMsg("Erreur création : " + (err.message || err), true);
     } finally {
       createCompBtn.disabled = false;
     }
@@ -1397,9 +1400,7 @@ grid-template-columns:1fr;
     const p2 = smP2.value;
     const s1 = Number(document.getElementById("sm-s1").value || 0);
     const s2 = Number(document.getElementById("sm-s2").value || 0);
-
-    if (!compId) { showMsg("Sélectionnez d'abord une compétition.", true); return; }
-    if (!p1 || !p2 || p1 === p2) { showMsg("Choisissez deux joueurs différents.", true); return; }
+    if (!compId || !p1 || !p2 || p1 === p2) { showMsg("Choisissez 2 joueurs différents.", true); return; }
 
     const btn = document.getElementById("add-single-match-btn");
     btn.disabled = true;
@@ -1409,21 +1410,12 @@ grid-template-columns:1fr;
           await sb.from("registrations").insert([{ competition_id: compId, player_id: pid, status: "confirmed" }]);
         }
       }
-
-      const { error } = await sb.from("matches").insert([{
-        competition_id: compId,
-        player1_id: p1,
-        player2_id: p2,
-        score1: s1,
-        score2: s2,
-        status: "completed"
-      }]);
+      const { error } = await sb.from("matches").insert([{ competition_id: compId, player1_id: p1, player2_id: p2, score1: s1, score2: s2, status: "completed" }]);
       if (error) throw error;
-
-      showMsg(`Match ${pName(p1)} ${s1} - ${s2} ${pName(p2)} enregistré.`);
+      showMsg("Match enregistré.");
       await loadTournament(compId);
     } catch (err) {
-      showMsg("Erreur enregistrement match : " + (err.message || err), true);
+      showMsg("Erreur match : " + (err.message || err), true);
     } finally {
       btn.disabled = false;
     }
@@ -1432,7 +1424,7 @@ grid-template-columns:1fr;
   guestForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const compId = compSelect.value;
-    if (!compId) { showMsg("Sélectionnez ou créez d'abord une compétition.", true); return; }
+    if (!compId) { showMsg("Sélectionnez un tournoi.", true); return; }
     const first = document.getElementById("g-first").value.trim();
     const last = document.getElementById("g-last").value.trim().toUpperCase();
     const nick = document.getElementById("g-nick").value.trim();
@@ -1443,69 +1435,42 @@ grid-template-columns:1fr;
     try {
       const code = "INV-" + Math.floor(100000 + Math.random() * 900000);
       const fullFirst = nick ? `${first} (${nick})` : first;
-      const { data: player, error: pErr } = await sb.from("players").insert([{
-        arena_id: code, first_name: fullFirst, last_name: last, active: true, ranking_points: 0
-      }]).select("id").single();
+      const { data: player, error: pErr } = await sb.from("players").insert([{ arena_id: code, first_name: fullFirst, last_name: last, active: true, ranking_points: 0 }]).select("id").single();
       if (pErr) throw pErr;
-
-      const { error: rErr } = await sb.from("registrations").insert([{
-        competition_id: compId, player_id: player.id, status: "confirmed"
-      }]);
+      const { error: rErr } = await sb.from("registrations").insert([{ competition_id: compId, player_id: player.id, status: "confirmed" }]);
       if (rErr) throw rErr;
-
       guestForm.reset();
-      showMsg(`${fullFirst} ${last} (${code}) inscrit.`);
+      showMsg(`${fullFirst} ${last} inscrit.`);
       await loadTournament(compId);
     } catch (err) {
-      showMsg("Erreur ajout joueur : " + (err.message || err), true);
+      showMsg("Erreur invité : " + (err.message || err), true);
     } finally {
       btn.disabled = false;
-    }
-  });
-
-  addExistingBtn.addEventListener("click", async () => {
-    const compId = compSelect.value;
-    const playerId = existingSelect.value;
-    if (!compId || !playerId) { showMsg("Choisissez une compétition et un joueur.", true); return; }
-    if (registrations.some((r) => r.player_id === playerId)) { showMsg("Déjà inscrit.", true); return; }
-    addExistingBtn.disabled = true;
-    try {
-      const { error } = await sb.from("registrations").insert([{ competition_id: compId, player_id: playerId, status: "confirmed" }]);
-      if (error) throw error;
-      showMsg("Joueur inscrit.");
-      await loadTournament(compId);
-    } catch (err) {
-      showMsg("Erreur inscription : " + (err.message || err), true);
-    } finally {
-      addExistingBtn.disabled = false;
     }
   });
 
   function buildPairingsByFormat(ids, mode) {
     const rows = [];
     const compId = compSelect.value;
-
     if (mode === "pools_2" && ids.length >= 4) {
       const { poolA, poolB } = getPoolsFromIds(ids);
-      const addGroupMatches = (group) => {
-        for (let i = 0; i < group.length; i++) {
-          for (let j = i + 1; j < group.length; j++) {
-            rows.push({ competition_id: compId, player1_id: group[i], player2_id: group[j], score1: 0, score2: 0, status: "pending" });
+      const addGroup = (g) => {
+        for (let i = 0; i < g.length; i++) {
+          for (let j = i + 1; j < g.length; j++) {
+            rows.push({ competition_id: compId, player1_id: g[i], player2_id: g[j], score1: 0, score2: 0, status: "pending" });
           }
         }
       };
-      addGroupMatches(poolA);
-      addGroupMatches(poolB);
+      addGroup(poolA);
+      addGroup(poolB);
       return rows;
     }
-
     if (mode === "knockout") {
       for (let i = 0; i + 1 < ids.length; i += 2) {
         rows.push({ competition_id: compId, player1_id: ids[i], player2_id: ids[i + 1], score1: 0, score2: 0, status: "pending" });
       }
       if (rows.length) return rows;
     }
-
     for (let i = 0; i < ids.length; i++) {
       for (let j = i + 1; j < ids.length; j++) {
         rows.push({ competition_id: compId, player1_id: ids[i], player2_id: ids[j], score1: 0, score2: 0, status: "pending" });
@@ -1521,28 +1486,18 @@ grid-template-columns:1fr;
     genMatchesBtn.disabled = true;
     try {
       const uniqueIds = Array.from(new Set(registrations.map((r) => r.player_id).filter(Boolean)));
-      const existingPairs = new Set(
-        matches.map((m) => {
-          const { p1Id, p2Id } = parseMatch(m);
-          return p1Id && p2Id ? [p1Id, p2Id].sort().join("_") : "";
-        }).filter(Boolean)
-      );
-
-      const candidateRows = buildPairingsByFormat(uniqueIds, selectedFormat);
-      const seenInBatch = new Set();
-      const rows = candidateRows.filter((row) => {
-        if (!row.player1_id || !row.player2_id || row.player1_id === row.player2_id) return false;
+      const existingPairs = new Set(matches.map((m) => {
+        const { p1Id, p2Id } = parseMatch(m);
+        return p1Id && p2Id ? [p1Id, p2Id].sort().join("_") : "";
+      }).filter(Boolean));
+      const seen = new Set();
+      const rows = buildPairingsByFormat(uniqueIds, selectedFormat).filter((row) => {
         const key = [row.player1_id, row.player2_id].sort().join("_");
-        if (existingPairs.has(key) || seenInBatch.has(key)) return false;
-        seenInBatch.add(key);
+        if (existingPairs.has(key) || seen.has(key)) return false;
+        seen.add(key);
         return true;
       });
-
-      if (!rows.length) {
-        showMsg("Tous les matchs de ce format existent déjà pour cette compétition.", true);
-        return;
-      }
-
+      if (!rows.length) { showMsg("Tous les matchs existent déjà.", true); return; }
       const { error } = await sb.from("matches").insert(rows);
       if (error) throw error;
       showMsg(`${rows.length} match(s) généré(s).`);
@@ -1566,27 +1521,23 @@ grid-template-columns:1fr;
       sb = await initClient();
       const { data: { session }, error } = await sb.auth.getSession();
       if (error) throw error;
-
       if (session && session.user) {
         sessionBadge.textContent = session.user.email || "Connecté";
         await loadPlayers();
         await loadCompetitions();
         return;
       }
-
       if (isDemo) {
         sessionBadge.textContent = "Mode démo";
-        compSelect.innerHTML = `<option value="">Aperçu démo (connexion requise pour enregistrer)</option>`;
-        showBanner("Aperçu démo : connectez-vous pour enregistrer en direct.");
+        compSelect.innerHTML = `<option value="">Aperçu démo</option>`;
+        showBanner("Aperçu démo : connectez-vous pour enregistrer.");
         return;
       }
-
       sessionBadge.textContent = "Non connecté";
       compSelect.innerHTML = `<option value="">Connexion requise</option>`;
-      showBanner("Session non active : connectez-vous pour gérer la compétition.");
+      showBanner("Session non active.");
     } catch (err) {
       sessionBadge.textContent = "Erreur";
-      compSelect.innerHTML = `<option value="">Erreur connexion</option>`;
       showBanner("Erreur Supabase : " + (err && err.message ? err.message : ""));
     }
   })();
