@@ -266,7 +266,7 @@ background:var(--danger-bg);
 color:var(--danger);
 border:1px solid #FECACA;
 border-radius:7px;
-padding:3px 8px;
+padding:4px 9px;
 font-size:12px;
 font-weight:700;
 cursor:pointer;
@@ -719,6 +719,18 @@ grid-template-columns:1fr;
 <section class="card">
 <div class="card-header">
 <div>
+<h2>Liste des tournois</h2>
+<p>Ouvrez un tournoi dans sa page dédiée ou supprimez un tournoi obsolète</p>
+</div>
+</div>
+<div id="competitions-list">
+<p class="muted">Chargement des tournois...</p>
+</div>
+</section>
+
+<section class="card">
+<div class="card-header">
+<div>
 <h2>Tournoi &amp; Inscriptions</h2>
 <p>Choisissez votre tournoi, cochez plusieurs joueurs d'un coup, puis lancez le format souhaité</p>
 </div>
@@ -876,6 +888,7 @@ grid-template-columns:1fr;
   const banner = document.getElementById("banner");
   const msg = document.getElementById("msg");
 
+  const competitionsListEl = document.getElementById("competitions-list");
   const toggleSetupBtn = document.getElementById("toggle-setup-btn");
   const setupPanel = document.getElementById("setup-panel");
 
@@ -1013,6 +1026,62 @@ grid-template-columns:1fr;
     window.location.href = loginUrl;
   });
 
+  async function deleteCompetition(compId, compName) {
+    const ok = window.confirm(`Supprimer définitivement le tournoi « ${compName} » ainsi que ses inscrits et matchs ?`);
+    if (!ok) return;
+
+    const { error: mErr } = await sb.from("matches").delete().eq("competition_id", compId);
+    if (mErr) {
+      showMsg("Erreur suppression matchs : " + mErr.message, true);
+      return;
+    }
+
+    const { error: rErr } = await sb.from("registrations").delete().eq("competition_id", compId);
+    if (rErr) {
+      showMsg("Erreur suppression inscrits : " + rErr.message, true);
+      return;
+    }
+
+    const { error: cErr } = await sb.from("competitions").delete().eq("id", compId);
+    if (cErr) {
+      showMsg("Erreur suppression tournoi : " + cErr.message, true);
+      return;
+    }
+
+    showMsg(`Tournoi « ${compName} » supprimé.`);
+    await loadCompetitions();
+  }
+
+  function renderCompetitionsList(list) {
+    if (!competitionsListEl) return;
+    if (!list || !list.length) {
+      competitionsListEl.innerHTML = `<p class="muted">Aucun tournoi enregistré.</p>`;
+      return;
+    }
+
+    competitionsListEl.innerHTML = list.map((c) => {
+      const safeName = (c.name || "Tournoi").replace(/"/g, "&quot;");
+      return `
+        <div class="roster-item" style="margin-bottom:8px;">
+          <div>
+            <strong>${c.name || "Tournoi"}</strong>
+            <span class="muted" style="margin-left:8px;">${c.competition_date || ""}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <a href="tournament.html?id=${encodeURIComponent(c.id)}" class="btn btn-dark" style="padding:6px 12px;font-size:12px;">Ouvrir</a>
+            <button type="button" class="btn-mini-del del-comp-btn" data-id="${c.id}" data-name="${safeName}">Supprimer</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    competitionsListEl.querySelectorAll(".del-comp-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        deleteCompetition(btn.getAttribute("data-id"), btn.getAttribute("data-name"));
+      });
+    });
+  }
+
   function getFilteredBulkPlayers() {
     const q = bulkSearch.value.trim().toLowerCase();
     return allPlayers.filter((p) => {
@@ -1122,9 +1191,13 @@ grid-template-columns:1fr;
 
     if (error) {
       compSelect.innerHTML = `<option value="">Erreur chargement</option>`;
+      competitionsListEl.innerHTML = `<p class="muted">Erreur de chargement.</p>`;
       showMsg("Erreur : " + error.message, true);
       return;
     }
+
+    renderCompetitionsList(data || []);
+
     if (!data || !data.length) {
       compSelect.innerHTML = `<option value="">Aucune compétition</option>`;
       registrations = [];
