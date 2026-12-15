@@ -425,6 +425,15 @@ background:#DCFCE7;
 color:#15803D;
 }
 
+.section-sublabel{
+font-size:11.5px;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:0.04em;
+color:var(--text-muted);
+margin:10px 0 6px;
+}
+
 .match-row{
 display:flex;
 justify-content:space-between;
@@ -437,6 +446,12 @@ border-radius:9px;
 padding:9px 11px;
 margin-bottom:7px;
 font-size:13.5px;
+}
+
+.match-row.finished{
+background:#F8FAFC;
+opacity:0.82;
+border-style:dashed;
 }
 
 .score-controls{
@@ -455,18 +470,80 @@ text-align:center;
 font-weight:700;
 }
 
-.bracket-match{
+/* Tableau final en arbre symétrique avec croisements (gauche -> centre <- droite) */
+.bracket-tree{
+display:grid;
+grid-template-columns:1fr 1fr 180px 1fr 1fr;
+gap:14px;
+align-items:center;
+overflow-x:auto;
+padding:10px 4px;
+}
+
+.bracket-col{
+display:flex;
+flex-direction:column;
+justify-content:space-around;
+gap:14px;
+position:relative;
+}
+
+.bracket-col-title{
+text-align:center;
+font-size:11.5px;
+font-weight:800;
+text-transform:uppercase;
+color:var(--text-muted);
+margin-bottom:6px;
+}
+
+.bracket-node{
 background:var(--bg-page);
-border:1px solid var(--border);
-border-radius:12px;
-padding:12px 14px;
-margin-bottom:9px;
+border:1.5px solid #CBD5E1;
+border-radius:10px;
+padding:8px 10px;
+font-size:12.5px;
+position:relative;
+}
+
+.bracket-node::after{
+content:"";
+position:absolute;
+top:50%;
+right:-14px;
+width:14px;
+height:2px;
+background:#94A3B8;
+}
+
+.bracket-col-right .bracket-node::after{
+right:auto;
+left:-14px;
+}
+
+.bracket-col-center .bracket-node::after{
+display:none;
+}
+
+.bracket-player{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:12px;
-flex-wrap:wrap;
-font-size:13.5px;
+gap:6px;
+padding:3px 0;
+}
+
+.bracket-player.win{
+font-weight:800;
+color:var(--success);
+}
+
+.bracket-final-box{
+background:var(--primary-soft);
+border:2px solid var(--primary);
+border-radius:14px;
+padding:14px 12px;
+text-align:center;
 }
 
 table{
@@ -546,6 +623,9 @@ grid-template-columns:repeat(2,1fr);
 }
 .grid-2{
 grid-template-columns:1fr;
+}
+.bracket-tree{
+grid-template-columns:repeat(5, minmax(170px, 1fr));
 }
 }
 
@@ -677,6 +757,7 @@ grid-template-columns:1fr;
 <h2 id="stage-heading">Poules &amp; Matchs</h2>
 <p id="stage-sub">Chaque poule dispose de son encart et de son bouton de validation</p>
 </div>
+<button type="button" id="save-all-scores-btn" class="btn btn-dark">💾 Enregistrer tous les scores</button>
 </div>
 <div id="stage-content">
 <p class="muted">Chargement...</p>
@@ -715,6 +796,7 @@ grid-template-columns:1fr;
   const poolFilterEl = document.getElementById("pool-filter");
   const qualTopEl = document.getElementById("qual-top");
   const nextBtn = document.getElementById("next-btn");
+  const saveAllScoresBtn = document.getElementById("save-all-scores-btn");
 
   const stageHeadingEl = document.getElementById("stage-heading");
   const stageSubEl = document.getElementById("stage-sub");
@@ -782,11 +864,20 @@ grid-template-columns:1fr;
     return { p1Id, p2Id, s1, s2 };
   }
 
-  function matchScoreHtml(m, locked) {
+  function isMatchFinished(m, legsGoal) {
+    const { s1, s2 } = parseMatch(m);
+    return m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
+  }
+
+  function matchScoreHtml(m, locked, legsGoal) {
     const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+    const done = isMatchFinished(m, legsGoal);
     return `
-      <div class="match-row" data-id="${m.id}">
-        <span><strong>${pName(p1Id)}</strong> <span style="color:#64748B;">vs</span> <strong>${pName(p2Id)}</strong></span>
+      <div class="match-row ${done ? "finished" : ""}" data-id="${m.id}">
+        <span>
+          <strong>${pName(p1Id)}</strong> <span style="color:#64748B;">vs</span> <strong>${pName(p2Id)}</strong>
+          ${done ? `<span class="badge badge-done" style="margin-left:6px;">Terminé</span>` : `<span class="badge badge-open" style="margin-left:6px;">À jouer</span>`}
+        </span>
         <div class="score-controls">
           <input type="number" min="0" max="8" class="score-in s1" value="${s1}" ${locked ? "disabled" : ""}>
           <span>:</span>
@@ -821,6 +912,144 @@ grid-template-columns:1fr;
     });
   }
 
+  // Enregistrement groupé de plusieurs scores en même temps
+  saveAllScoresBtn.addEventListener("click", async () => {
+    const rows = Array.from(document.querySelectorAll(".match-row[data-id]"));
+    if (!rows.length) return;
+    const legsGoal = Number(legsWinEl.value || 3);
+
+    saveAllScoresBtn.disabled = true;
+    let updatedCount = 0;
+    try {
+      for (const row of rows) {
+        const id = row.getAttribute("data-id");
+        const s1Input = row.querySelector(".s1");
+        const s2Input = row.querySelector(".s2");
+        if (!s1Input || !s2Input || s1Input.disabled) continue;
+
+        const v1 = Number(s1Input.value || 0);
+        const v2 = Number(s2Input.value || 0);
+        const original = matches.find((m) => String(m.id) === String(id));
+        const orig1 = Number(original?.score1 ?? 0);
+        const orig2 = Number(original?.score2 ?? 0);
+
+        if (v1 !== orig1 || v2 !== orig2 || (v1 >= legsGoal || v2 >= legsGoal)) {
+          const status = (v1 >= legsGoal || v2 >= legsGoal) ? "completed" : (original?.status || "pending");
+          const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status }).eq("id", id);
+          if (error) throw error;
+          updatedCount++;
+        }
+      }
+      showMsg(updatedCount ? `${updatedCount} score(s) enregistré(s) d'un coup.` : "Aucun changement détecté.");
+      await loadData();
+    } catch (err) {
+      showMsg("Erreur enregistrement groupé : " + (err.message || err), true);
+    } finally {
+      saveAllScoresBtn.disabled = false;
+    }
+  });
+
+  function renderBracketTree(knockoutMatches, legsGoal) {
+    if (!knockoutMatches.length) {
+      return `<p class="muted">Aucun duel d'élimination directe généré.</p>`;
+    }
+
+    const half = Math.ceil(knockoutMatches.length / 2);
+    const leftMatches = knockoutMatches.slice(0, half);
+    const rightMatches = knockoutMatches.slice(half);
+
+    const winnersLeft = leftMatches.map((m) => {
+      const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+      if (s1 >= legsGoal) return pName(p1Id);
+      if (s2 >= legsGoal) return pName(p2Id);
+      return "À déterminer";
+    });
+
+    const winnersRight = rightMatches.map((m) => {
+      const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+      if (s1 >= legsGoal) return pName(p1Id);
+      if (s2 >= legsGoal) return pName(p2Id);
+      return "À déterminer";
+    });
+
+    const renderDuelNode = (m, idx) => {
+      const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+      const w1 = s1 >= legsGoal;
+      const w2 = s2 >= legsGoal;
+      return `
+        <div class="bracket-node match-row" data-id="${m.id}">
+          <div style="font-size:11px;color:#64748B;font-weight:700;margin-bottom:3px;">Match #${idx + 1}</div>
+          <div class="bracket-player ${w1 ? "win" : ""}">
+            <span>${pName(p1Id)}</span>
+            <input type="number" min="0" max="8" class="score-in s1" value="${s1}" style="width:40px;padding:3px;">
+          </div>
+          <div class="bracket-player ${w2 ? "win" : ""}">
+            <span>${pName(p2Id)}</span>
+            <input type="number" min="0" max="8" class="score-in s2" value="${s2}" style="width:40px;padding:3px;">
+          </div>
+          <div style="margin-top:5px;text-align:right;">
+            <button type="button" class="btn btn-ok save-m" data-id="${m.id}" style="padding:3px 8px;font-size:11px;">OK</button>
+          </div>
+        </div>
+      `;
+    };
+
+    const leftSemi = [];
+    for (let i = 0; i < winnersLeft.length; i += 2) {
+      leftSemi.push(`
+        <div class="bracket-node">
+          <div style="font-size:11px;color:#64748B;font-weight:700;">Croisement Gauche ${Math.floor(i / 2) + 1}</div>
+          <div class="bracket-player"><span>${winnersLeft[i] || "—"}</span></div>
+          <div class="bracket-player"><span>${winnersLeft[i + 1] || "BYE"}</span></div>
+        </div>
+      `);
+    }
+
+    const rightSemi = [];
+    for (let i = 0; i < winnersRight.length; i += 2) {
+      rightSemi.push(`
+        <div class="bracket-node">
+          <div style="font-size:11px;color:#64748B;font-weight:700;">Croisement Droite ${Math.floor(i / 2) + 1}</div>
+          <div class="bracket-player"><span>${winnersRight[i] || "—"}</span></div>
+          <div class="bracket-player"><span>${winnersRight[i + 1] || "BYE"}</span></div>
+        </div>
+      `);
+    }
+
+    const finalLeft = winnersLeft[0] || "Qualifié Gauche";
+    const finalRight = winnersRight[0] || "Qualifié Droite";
+
+    return `
+      <div class="bracket-tree">
+        <div class="bracket-col">
+          <div class="bracket-col-title">Tableau Gauche</div>
+          ${leftMatches.map((m, i) => renderDuelNode(m, i)).join("")}
+        </div>
+        <div class="bracket-col">
+          <div class="bracket-col-title">Croisements Gauche</div>
+          ${leftSemi.join("") || `<div class="bracket-node muted">En attente</div>`}
+        </div>
+        <div class="bracket-col bracket-col-center">
+          <div class="bracket-col-title">Finale</div>
+          <div class="bracket-final-box">
+            <div style="font-size:11px;font-weight:800;color:#1D4ED8;margin-bottom:6px;">GRANDE FINALE</div>
+            <div style="font-weight:700;padding:4px 0;">${finalLeft}</div>
+            <div style="font-size:11px;color:#64748B;">VS</div>
+            <div style="font-weight:700;padding:4px 0;">${finalRight}</div>
+          </div>
+        </div>
+        <div class="bracket-col bracket-col-right">
+          <div class="bracket-col-title">Croisements Droite</div>
+          ${rightSemi.join("") || `<div class="bracket-node muted">En attente</div>`}
+        </div>
+        <div class="bracket-col bracket-col-right">
+          <div class="bracket-col-title">Tableau Droite</div>
+          ${rightMatches.map((m, i) => renderDuelNode(m, i + half)).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function render() {
     const mode = viewModeEl.value;
     const legsGoal = Number(legsWinEl.value || 3);
@@ -830,47 +1059,24 @@ grid-template-columns:1fr;
     document.getElementById("k-players").textContent = ids.length;
     document.getElementById("k-legs").textContent = legsGoal;
 
-    const doneMatches = matches.filter((m) => {
-      const { s1, s2 } = parseMatch(m);
-      return m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
-    }).length;
+    const doneMatches = matches.filter((m) => isMatchFinished(m, legsGoal)).length;
     document.getElementById("k-matches").textContent = `${doneMatches} / ${matches.length}`;
 
-    // 1) Mode ÉLIMINATION DIRECTE -> Tableau final dédié (sans classement de poule)
+    // 1) Mode ÉLIMINATION DIRECTE -> Tableau final en arbre avec croisements
     if (mode === "knockout") {
       document.getElementById("k-validated").textContent = "Tableau";
       stageHeadingEl.textContent = "Tableau final — Élimination directe";
-      stageSubEl.textContent = `Duels à élimination directe (${legsGoal} manche(s) gagnante(s))`;
+      stageSubEl.textContent = `Arbre à croisements (${legsGoal} manche(s) gagnante(s)) • Saisissez plusieurs scores puis cliquez sur Enregistrer tous les scores`;
 
-      stageContentEl.innerHTML = matches.length ? matches.map((m, i) => {
-        const { p1Id, p2Id, s1, s2 } = parseMatch(m);
-        const winner = s1 >= legsGoal ? pName(p1Id) : (s2 >= legsGoal ? pName(p2Id) : "En cours");
-        return `
-          <div class="bracket-match">
-            <div>
-              <strong>Duel #${i + 1}</strong> : ${pName(p1Id)} <span style="color:#64748B;">vs</span> ${pName(p2Id)}
-              <div style="font-size:12.5px;color:#16A34A;margin-top:3px;">Vainqueur (${legsGoal} gagnantes) : <strong>${winner}</strong></div>
-            </div>
-            <div class="match-row" data-id="${m.id}" style="margin-bottom:0;">
-              <div class="score-controls">
-                <input type="number" min="0" max="8" class="score-in s1" value="${s1}">
-                <span>:</span>
-                <input type="number" min="0" max="8" class="score-in s2" value="${s2}">
-                <button type="button" class="btn btn-ok save-m" data-id="${m.id}">OK</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("") : `<p class="muted">Aucun duel d'élimination directe généré.</p>`;
-
-      rankingContentEl.innerHTML = `<p class="muted">Mode élimination directe actif : le suivi s'effectue dans le tableau final ci-dessus.</p>`;
+      stageContentEl.innerHTML = renderBracketTree(matches, legsGoal);
+      rankingContentEl.innerHTML = `<p class="muted">Mode élimination directe actif : le suivi se fait directement dans l'arbre ci-dessus.</p>`;
       bindSaveButtons();
       return;
     }
 
-    // 2) Mode POULES (A & B) ou CHAMPIONNAT -> Encarts par poule + Classement séparé
+    // 2) Mode POULES (A & B) ou CHAMPIONNAT -> Matchs à faire en haut, terminés en bas
     stageHeadingEl.textContent = mode === "pools_2" ? "Poules & Rencontres" : "Rencontres du championnat";
-    stageSubEl.textContent = "Saisissez les scores puis validez chaque poule une fois terminée";
+    stageSubEl.textContent = "Les matchs à faire restent en haut ; les matchs terminés passent automatiquement en bas";
 
     const rawPools = mode === "pools_2" && ids.length >= 4
       ? [
@@ -889,10 +1095,15 @@ grid-template-columns:1fr;
         const { p1Id, p2Id } = parseMatch(m);
         return pSet.has(p1Id) && pSet.has(p2Id);
       });
-      pMatches.forEach((m) => {
+
+      // Tri : matchs à faire en premier, matchs terminés en bas
+      const pendingMatches = pMatches.filter((m) => !isMatchFinished(m, legsGoal));
+      const completedMatches = pMatches.filter((m) => isMatchFinished(m, legsGoal));
+      const orderedPoolMatches = [...pendingMatches, ...completedMatches];
+
+      completedMatches.forEach((m) => {
         const { p1Id, p2Id, s1, s2 } = parseMatch(m);
-        const finished = m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
-        if (finished && stats[p1Id] && stats[p2Id]) {
+        if (stats[p1Id] && stats[p2Id]) {
           stats[p1Id].played++;
           stats[p2Id].played++;
           stats[p1Id].diff += (s1 - s2);
@@ -901,8 +1112,9 @@ grid-template-columns:1fr;
           else if (s2 > s1) { stats[p2Id].wins++; stats[p2Id].pts += 3; }
         }
       });
+
       const standings = Object.values(stats).sort((a, b) => b.pts - a.pts || b.wins - a.wins || b.diff - a.diff);
-      return { ...pool, pMatches, standings, isDone: validated.has(pool.key) };
+      return { ...pool, pendingMatches, completedMatches, orderedPoolMatches, standings, isDone: validated.has(pool.key) };
     });
 
     const valCount = lastPools.filter((p) => p.isDone).length;
@@ -910,24 +1122,36 @@ grid-template-columns:1fr;
 
     const visible = lastPools.filter((p) => poolFilterEl.value === "ALL" || p.key === poolFilterEl.value || p.key === "ALL");
 
-    stageContentEl.innerHTML = `<div class="grid-2">` + visible.map((pool) => `
-      <div class="pool-box ${pool.isDone ? "done" : ""}">
-        <div class="pool-head">
-          <div>
-            <strong style="font-size:15px;">${pool.label}</strong>
-            <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}" style="margin-left:8px;">
-              ${pool.isDone ? "✓ Poule validée" : "● En cours"}
-            </span>
-          </div>
-          <button type="button" class="btn ${pool.isDone ? "btn-warn" : "btn-dark"} val-btn" data-key="${pool.key}">
-            ${pool.isDone ? "Déverrouiller" : "Valider la poule"}
-          </button>
-        </div>
-        ${pool.pMatches.map((m) => matchScoreHtml(m, pool.isDone)).join("") || `<p class="muted">Aucun match dans cette poule.</p>`}
-      </div>
-    `).join("") + `</div>`;
+    stageContentEl.innerHTML = `<div class="grid-2">` + visible.map((pool) => {
+      const todoHtml = pool.pendingMatches.length
+        ? pool.pendingMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
+        : `<p class="muted" style="margin-bottom:8px;">Tous les matchs de cette poule sont terminés.</p>`;
 
-    // Classement séparé dans sa propre carte
+      const doneHtml = pool.completedMatches.length
+        ? `<div class="section-sublabel">Matchs terminés (${pool.completedMatches.length})</div>` +
+          pool.completedMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
+        : "";
+
+      return `
+        <div class="pool-box ${pool.isDone ? "done" : ""}">
+          <div class="pool-head">
+            <div>
+              <strong style="font-size:15px;">${pool.label}</strong>
+              <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}" style="margin-left:8px;">
+                ${pool.isDone ? "✓ Poule validée" : "● En cours"}
+              </span>
+            </div>
+            <button type="button" class="btn ${pool.isDone ? "btn-warn" : "btn-dark"} val-btn" data-key="${pool.key}">
+              ${pool.isDone ? "Déverrouiller" : "Valider la poule"}
+            </button>
+          </div>
+          <div class="section-sublabel">À jouer (${pool.pendingMatches.length})</div>
+          ${todoHtml}
+          ${doneHtml}
+        </div>
+      `;
+    }).join("") + `</div>`;
+
     rankingContentEl.innerHTML = `<div class="grid-2">` + lastPools.map((pool) => `
       <div class="pool-box">
         <div class="pool-head">
