@@ -6,11 +6,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Arena Manager — Joueurs &amp; Historique Tournois</title>
+<title>Arena Manager — Joueurs &amp; Résultats</title>
 
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/logo-icon.png">
-<link rel="apple-touch-icon" href="/assets/logo-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo_icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/logo_icon.png">
+<link rel="apple-touch-icon" href="/assets/logo_icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,6 @@ box-sizing:border-box;
 --navy:#0F172A;
 --primary:#2563EB;
 --primary-soft:#EFF6FF;
---primary-border:#BFDBFE;
 --border:#E2E8F0;
 --text-main:#0F172A;
 --text-muted:#64748B;
@@ -57,37 +56,42 @@ font-family:'Plus Jakarta Sans', 'Inter', sans-serif;
 position:fixed;
 left:0;
 top:0;
-width:260px;
+width:250px;
 height:100vh;
 background:var(--bg-surface);
 border-right:1px solid var(--border);
-padding:26px 20px;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
+padding:24px 18px;
 z-index:30;
 }
 
 .brand{
 display:flex;
 align-items:center;
-gap:12px;
+gap:11px;
 }
 
 .sidebar .brand{
-padding-bottom:22px;
-margin-bottom:20px;
+padding-bottom:20px;
+margin-bottom:18px;
 border-bottom:1px solid var(--border);
 }
 
-.brand img{
+.logo-box{
 width:42px;
 height:42px;
-object-fit:contain;
 border-radius:12px;
 background:var(--navy);
+display:flex;
+align-items:center;
+justify-content:center;
 padding:5px;
 flex-shrink:0;
+}
+
+.logo-box img{
+width:100%;
+height:100%;
+object-fit:contain;
 }
 
 .brand-name{
@@ -109,8 +113,7 @@ background:var(--bg-surface);
 border:1px solid var(--border);
 border-radius:14px;
 padding:12px 16px;
-margin-bottom:18px;
-box-shadow:var(--shadow-sm);
+margin-bottom:16px;
 }
 
 .nav-menu{
@@ -123,79 +126,56 @@ gap:6px;
 .nav-link{
 display:flex;
 align-items:center;
-gap:12px;
-padding:11px 14px;
-border-radius:12px;
+gap:10px;
+padding:10px 13px;
+border-radius:11px;
 font-size:14px;
 font-weight:600;
 color:var(--text-muted);
 text-decoration:none;
 }
 
-.nav-link:hover{
-background:var(--bg-subtle);
-color:var(--text-main);
-}
-
-.nav-link.active{
+.nav-link:hover, .nav-link.active{
 background:var(--primary-soft);
 color:var(--primary);
 }
 
 .main{
-margin-left:260px;
-padding:32px 38px 56px;
+margin-left:250px;
+padding:28px 34px 52px;
 }
 
 .topbar{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:16px;
+gap:14px;
 flex-wrap:wrap;
-margin-bottom:28px;
+margin-bottom:22px;
 }
 
 .topbar h1{
-font-size:28px;
+font-size:26px;
 font-weight:800;
-letter-spacing:-0.025em;
+letter-spacing:-0.02em;
 }
 
 .topbar p{
-font-size:14px;
+font-size:13.5px;
 color:var(--text-muted);
-margin-top:3px;
-}
-
-.header-actions{
-display:flex;
-align-items:center;
-gap:10px;
-flex-wrap:wrap;
-}
-
-.user-pill{
-background:var(--bg-surface);
-border:1px solid var(--border);
-padding:8px 14px;
-border-radius:999px;
-font-size:13px;
-font-weight:600;
-box-shadow:var(--shadow-sm);
 }
 
 .btn{
 border:none;
 border-radius:10px;
 font-family:'Inter', sans-serif;
-font-size:13.5px;
+font-size:13px;
 font-weight:600;
 cursor:pointer;
 display:inline-flex;
 align-items:center;
 justify-content:center;
-gap:7px;
+gap:6px;
 text-decoration:none;
 }
 
@@ -203,56 +183,54 @@ text-decoration:none;
 background:var(--bg-surface);
 color:var(--text-main);
 border:1px solid var(--border);
-padding:9px 14px;
-box-shadow:var(--shadow-sm);
+padding:8px 13px;
 }
 
 .btn-dark{
 background:var(--navy);
 color:#FFFFFF;
-padding:9px 15px;
+padding:8px 14px;
 }
 
 .btn-primary{
 background:var(--primary);
 color:#FFFFFF;
-padding:11px 18px;
-font-size:14px;
+padding:10px 16px;
 width:100%;
 }
 
 .card{
 background:var(--bg-surface);
 border:1px solid var(--border);
-border-radius:18px;
-padding:26px 28px;
-margin-bottom:24px;
+border-radius:16px;
+padding:22px 24px;
+margin-bottom:20px;
 box-shadow:var(--shadow-sm);
 }
 
 .grid-2{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:22px;
+gap:18px;
 }
 
 .sub-box{
 background:var(--bg-page);
 border:1px solid var(--border);
-border-radius:14px;
-padding:20px;
+border-radius:12px;
+padding:16px;
 }
 
 .sub-box h3{
-font-size:15px;
+font-size:14.5px;
 font-weight:700;
-margin-bottom:14px;
+margin-bottom:10px;
 }
 
 .row-2{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:12px;
+gap:10px;
 }
 
 .row-3{
@@ -263,30 +241,29 @@ gap:10px;
 
 .field-label{
 display:block;
-font-size:12.5px;
+font-size:12px;
 font-weight:600;
 color:var(--text-muted);
-margin-bottom:5px;
+margin-bottom:4px;
 }
 
 .input, .select{
 width:100%;
-padding:10px 13px;
-border-radius:10px;
+padding:9px 12px;
+border-radius:9px;
 border:1px solid #CBD5E1;
 background:var(--bg-surface);
 color:var(--text-main);
 font-family:'Inter', sans-serif;
-font-size:14px;
-margin-bottom:12px;
+font-size:13.5px;
+margin-bottom:10px;
 }
 
 .toast{
-margin-top:12px;
-padding:11px 14px;
-border-radius:10px;
-font-size:13.5px;
-font-weight:500;
+margin-top:10px;
+padding:10px 13px;
+border-radius:9px;
+font-size:13px;
 display:none;
 }
 
@@ -294,38 +271,20 @@ display:none;
 display:block;
 background:var(--success-bg);
 color:#15803D;
-border:1px solid #BBF7D0;
 }
 
 .toast.err{
 display:block;
 background:var(--danger-bg);
 color:var(--danger);
-border:1px solid #FECACA;
-}
-
-.invite-box{
-background:var(--primary-soft);
-border:1px solid var(--primary-border);
-border-radius:12px;
-padding:14px 16px;
-margin-bottom:14px;
-font-size:13.5px;
-}
-
-.invite-link-row{
-display:flex;
-gap:8px;
-margin-top:8px;
 }
 
 .player-list{
-max-height:360px;
+max-height:330px;
 overflow-y:auto;
 display:flex;
 flex-direction:column;
-gap:8px;
-margin-top:12px;
+gap:6px;
 }
 
 .player-row{
@@ -335,9 +294,8 @@ align-items:center;
 gap:10px;
 background:var(--bg-surface);
 border:1px solid var(--border);
-padding:11px 14px;
-border-radius:10px;
-font-size:14px;
+padding:10px 12px;
+border-radius:9px;
 cursor:pointer;
 }
 
@@ -349,34 +307,34 @@ background:var(--primary-soft);
 .badge-code{
 background:var(--primary-soft);
 color:var(--primary);
-padding:3px 10px;
+padding:2px 8px;
 border-radius:999px;
-font-size:11.5px;
+font-size:11px;
 font-weight:700;
-white-space:nowrap;
 }
 
-.detail-list{
-display:flex;
-flex-direction:column;
-gap:8px;
-margin-top:12px;
-}
-
-.detail-item{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-background:var(--bg-page);
-border:1px solid var(--border);
-border-radius:10px;
-padding:10px 14px;
+table{
+width:100%;
+border-collapse:collapse;
 font-size:13.5px;
 }
 
+th{
+text-align:left;
+font-size:12px;
+text-transform:uppercase;
+color:var(--text-muted);
+padding:9px 10px;
+border-bottom:1px solid var(--border);
+}
+
+td{
+padding:9px 10px;
+border-bottom:1px solid var(--bg-subtle);
+}
+
 .muted{
-font-size:14px;
+font-size:13.5px;
 color:var(--text-muted);
 }
 
@@ -389,7 +347,7 @@ display:flex;
 }
 .main{
 margin-left:0;
-padding:18px 20px 48px;
+padding:16px 18px 44px;
 }
 .grid-2, .row-2, .row-3{
 grid-template-columns:1fr;
@@ -405,7 +363,7 @@ grid-template-columns:1fr;
 <aside class="sidebar">
 <div>
 <div class="brand">
-<img src="/assets/logo-icon.png" alt="Arena Manager">
+<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager"></div>
 <div>
 <div class="brand-name">Arena Manager</div>
 <div class="brand-tag">by GSERV</div>
@@ -413,8 +371,8 @@ grid-template-columns:1fr;
 </div>
 
 <ul class="nav-menu">
-<li><a href="dashboard.html" class="nav-link">🏆 Compétition</a></li>
-<li><a href="players.html" class="nav-link active">🎯 Joueurs &amp; Historique</a></li>
+<li><a href="dashboard.html" class="nav-link">🏆 Direct Tournoi</a></li>
+<li><a href="players.html" class="nav-link active">🎯 Joueurs &amp; Résultats</a></li>
 </ul>
 </div>
 </aside>
@@ -423,90 +381,78 @@ grid-template-columns:1fr;
 
 <div class="top-logo-bar">
 <div class="brand">
-<img src="/assets/logo-icon.png" alt="Arena Manager">
+<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager"></div>
 <div>
 <div class="brand-name">Arena Manager</div>
 <div class="brand-tag">by GSERV</div>
 </div>
 </div>
-<a href="dashboard.html" class="btn btn-white">← Compétition</a>
+<a href="dashboard.html" class="btn btn-white">← Tournoi</a>
 </div>
 
 <header class="topbar">
+<div style="display:flex;align-items:center;gap:14px;">
+<img src="/assets/logo.png" alt="Logo Arena Manager" style="height:44px;width:auto;object-fit:contain;display:none;" onload="this.style.display='block'">
 <div>
-<h1>Joueurs, Clubs &amp; Historique</h1>
-<p>Consultez le détail par tournoi (OC / OL, points et place) et l'accès de vos amis</p>
+<h1>Joueurs &amp; Résultats Tournois</h1>
+<p>Gestion des fiches et historique par saison</p>
 </div>
-
-<div class="header-actions">
-<span id="session-badge" class="user-pill">Vérification...</span>
-<a href="dashboard.html" class="btn btn-white">← Retour Compétition</a>
 </div>
+<a href="dashboard.html" class="btn btn-white">← Retour Tournoi</a>
 </header>
 
 <section class="card">
 <div class="grid-2">
 
 <div class="sub-box">
-<h3>Ajouter / Enregistrer un joueur</h3>
+<h3>Fiche joueur</h3>
 <form id="full-player-form">
 <div class="row-2">
 <div>
 <label class="field-label">Prénom *</label>
-<input type="text" id="fp-first" class="input" placeholder="Ex: Thomas" required>
+<input type="text" id="fp-first" class="input" required>
 </div>
 <div>
 <label class="field-label">NOM *</label>
-<input type="text" id="fp-last" class="input" placeholder="Ex: GOUJON" required>
+<input type="text" id="fp-last" class="input" required>
 </div>
 </div>
-
 <div class="row-2">
 <div>
 <label class="field-label">Club</label>
-<select id="fp-club" class="select">
-<option value="">— Sans club —</option>
-</select>
+<select id="fp-club" class="select"><option value="">— Sans club —</option></select>
 </div>
 <div>
-<label class="field-label">E-mail (accès joueur)</label>
-<input type="email" id="fp-email" class="input" placeholder="joueur@email.com">
+<label class="field-label">E-mail</label>
+<input type="email" id="fp-email" class="input" placeholder="ami@email.com">
 </div>
 </div>
-
 <div class="row-3">
 <div>
-<label class="field-label">Points saison</label>
+<label class="field-label">Points</label>
 <input type="number" id="fp-points" class="input" value="0" min="0">
 </div>
 <div>
-<label class="field-label">Rang Régional</label>
-<input type="number" id="fp-reg-rank" class="input" min="1" placeholder="Ex: 12">
+<label class="field-label">Rang Rég.</label>
+<input type="number" id="fp-reg-rank" class="input" min="1">
 </div>
 <div>
-<label class="field-label">Rang National</label>
-<input type="number" id="fp-nat-rank" class="input" min="1" placeholder="Ex: 95">
+<label class="field-label">Rang Nat.</label>
+<input type="number" id="fp-nat-rank" class="input" min="1">
 </div>
 </div>
-
 <button type="submit" id="save-full-player-btn" class="btn btn-primary">Enregistrer la fiche joueur</button>
 </form>
 <div id="fp-msg" class="toast"></div>
 </div>
 
 <div class="sub-box">
-<h3>Accès joueur &amp; Annuaire (<span id="players-total">0</span>)</h3>
-
-<div class="invite-box">
-<strong>Lien à envoyer à ton ami pour créer son compte joueur :</strong>
-<div class="invite-link-row">
+<h3>Annuaire (<span id="players-total">0</span>) &amp; Lien ami</h3>
+<div style="display:flex;gap:8px;margin-bottom:10px;">
 <input type="text" id="invite-link-input" class="input" style="margin-bottom:0;" readonly>
 <button type="button" id="copy-link-btn" class="btn btn-dark">Copier</button>
 </div>
-</div>
-
-<input type="text" id="search-player" class="input" placeholder="Rechercher un joueur ou un club...">
-
+<input type="text" id="search-player" class="input" placeholder="Rechercher un joueur ou club...">
 <div id="players-directory" class="player-list">
 <p class="muted">Chargement...</p>
 </div>
@@ -516,16 +462,30 @@ grid-template-columns:1fr;
 </section>
 
 <section class="card">
-<h3 style="font-size:17px;font-weight:800;margin-bottom:6px;" id="detail-player-title">Détail par tournoi — Sélectionnez un joueur</h3>
-<p class="muted" id="detail-player-subtitle">Cliquez sur un joueur (par exemple Thomas Goujon) pour voir ses points et sa place sur chaque Open de Comité (OC) ou Open de Ligue (OL).</p>
-<div id="player-tournament-history" class="detail-list"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+<div>
+<h3 style="font-size:17px;font-weight:800;" id="detail-player-title">Détail par tournoi — Sélectionnez un joueur</h3>
+<p class="muted" id="detail-player-meta">OC = Open de Comité • OL = Open de Ligue</p>
+</div>
+<div style="display:flex;align-items:center;gap:8px;">
+<label for="season-filter" style="font-size:13px;font-weight:600;color:#334155;">Saison :</label>
+<select id="season-filter" class="select" style="width:auto;margin-bottom:0;">
+<option value="ALL">Toutes les saisons</option>
+<option value="2025-2026" selected>2025-2026</option>
+<option value="2026-2027">2026-2027</option>
+</select>
+</div>
+</div>
+
+<div id="player-results-table-wrap">
+<p class="muted">Aucun historique détaillé disponible pour le moment.</p>
+</div>
 </section>
 
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="module">
-  const sessionBadge = document.getElementById("session-badge");
   const fullPlayerForm = document.getElementById("full-player-form");
   const fpClubSelect = document.getElementById("fp-club");
   const fpMsg = document.getElementById("fp-msg");
@@ -535,13 +495,15 @@ grid-template-columns:1fr;
   const playersDirectoryEl = document.getElementById("players-directory");
   const playersTotalEl = document.getElementById("players-total");
   const detailTitleEl = document.getElementById("detail-player-title");
-  const detailSubtitleEl = document.getElementById("detail-player-subtitle");
-  const detailHistoryEl = document.getElementById("player-tournament-history");
+  const detailMetaEl = document.getElementById("detail-player-meta");
+  const seasonFilterEl = document.getElementById("season-filter");
+  const resultsWrapEl = document.getElementById("player-results-table-wrap");
 
   let sb = null;
   let clubsMap = {};
   let allPlayers = [];
-  let selectedPlayerId = null;
+  let selectedPlayer = null;
+  let loadedPlayerResults = [];
 
   inviteLinkInput.value = window.location.origin + "/index.html";
 
@@ -549,10 +511,8 @@ grid-template-columns:1fr;
     try {
       await navigator.clipboard.writeText(inviteLinkInput.value);
       copyLinkBtn.textContent = "Copié !";
-      setTimeout(() => { copyLinkBtn.textContent = "Copier"; }, 2000);
-    } catch (_) {
-      inviteLinkInput.select();
-    }
+      setTimeout(() => { copyLinkBtn.textContent = "Copier"; }, 1800);
+    } catch (_) {}
   });
 
   function showFpMsg(text, isError = false) {
@@ -577,42 +537,87 @@ grid-template-columns:1fr;
       (data || []).map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
   }
 
-  async function loadPlayerHistory(player) {
-    selectedPlayerId = player.id;
-    const full = `${player.first_name || ""} ${player.last_name || ""}`.trim();
+  function formatDateFr(dateStr) {
+    if (!dateStr) return "—";
+    const d = new Date(dateStr);
+    if (Number.isNaN(d.getTime())) return String(dateStr);
+    return d.toLocaleDateString("fr-FR");
+  }
+
+  function renderPlayerResultsBySeason() {
+    if (!selectedPlayer) return;
+
+    const selectedSeason = seasonFilterEl.value;
+    const rows = loadedPlayerResults
+      .filter((r) => selectedSeason === "ALL" || (r.season || "2025-2026") === selectedSeason)
+      .sort((a, b) => new Date(b.event_date || 0) - new Date(a.event_date || 0));
+
+    const totalPts = rows.reduce((sum, r) => sum + Number(r.points || 0), 0);
+    detailMetaEl.textContent = `Total affiché : ${totalPts} pts • ${rows.length} résultat(s) • OC = Open de Comité • OL = Open de Ligue`;
+
+    if (!rows.length) {
+      resultsWrapEl.innerHTML = `<p class="muted">Aucun historique détaillé disponible pour le moment.</p>`;
+      return;
+    }
+
+    resultsWrapEl.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Résultat</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map((r) => {
+            const dateTxt = formatDateFr(r.event_date);
+            const resultTxt = r.placement_label
+              ? `${r.event_code} — ${r.placement_label} (${r.points ?? 0} pts)`
+              : `${r.event_code} — ${r.points ?? 0} pts`;
+            return `
+              <tr>
+                <td style="white-space:nowrap;font-weight:500;">${dateTxt}</td>
+                <td style="font-weight:600;">${resultTxt}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  seasonFilterEl.addEventListener("change", renderPlayerResultsBySeason);
+
+  async function openPlayerDetail(player) {
+    selectedPlayer = player;
+    const fullName = `${player.first_name || ""} ${player.last_name || ""}`.trim();
     const clubName = clubsMap[player.club_id] || "Sans club";
-    detailTitleEl.textContent = `Détail par tournoi — ${full} (${clubName})`;
-    detailSubtitleEl.textContent = `Total cumulé enregistré : ${player.ranking_points ?? 0} pts • OC = Open de Comité • OL = Open de Ligue`;
-    detailHistoryEl.innerHTML = `<p class="muted">Chargement des résultats...</p>`;
+
+    detailTitleEl.textContent = `Détail par tournoi — ${fullName} (${clubName})`;
+    resultsWrapEl.innerHTML = `<p class="muted">Chargement...</p>`;
 
     const { data, error } = await sb
       .from("tournament_results")
       .select("*")
-      .eq("player_id", player.id)
-      .order("event_date", { ascending: true });
+      .eq("player_id", player.id);
 
-    if (error) {
-      detailHistoryEl.innerHTML = `<p class="muted">Aucun historique détaillé disponible pour le moment.</p>`;
-      return;
+    loadedPlayerResults = !error && Array.isArray(data) ? data : [];
+
+    const seasons = Array.from(new Set(loadedPlayerResults.map((x) => x.season || "2025-2026"))).sort().reverse();
+    const currentVal = seasonFilterEl.value;
+    seasonFilterEl.innerHTML =
+      `<option value="ALL">Toutes les saisons</option>` +
+      seasons.map((s) => `<option value="${s}">${s}</option>`).join("");
+
+    if (seasons.includes(currentVal)) {
+      seasonFilterEl.value = currentVal;
+    } else if (seasons.length) {
+      seasonFilterEl.value = seasons[0];
+    } else {
+      seasonFilterEl.value = "ALL";
     }
 
-    if (!data || !data.length) {
-      detailHistoryEl.innerHTML = `<p class="muted">Aucun détail tournoi enregistré pour ce joueur sur cette vue.</p>`;
-      return;
-    }
-
-    detailHistoryEl.innerHTML = data.map((item) => `
-      <div class="detail-item">
-        <div>
-          <strong>${item.event_code}</strong>
-          <span style="color:#64748B;font-size:12.5px;margin-left:8px;">(${item.event_type})</span>
-        </div>
-        <div style="text-align:right;">
-          <strong>${item.points} pts</strong>
-          <div style="font-size:12px;color:#2563EB;font-weight:600;">${item.placement_label}</div>
-        </div>
-      </div>
-    `).join("");
+    renderPlayerResultsBySeason();
   }
 
   function renderDirectory() {
@@ -625,7 +630,7 @@ grid-template-columns:1fr;
 
     playersTotalEl.textContent = filtered.length;
     if (!filtered.length) {
-      playersDirectoryEl.innerHTML = `<p class="muted">Aucun joueur trouvé.</p>`;
+      playersDirectoryEl.innerHTML = `<p class="muted">Aucun joueur.</p>`;
       return;
     }
 
@@ -633,14 +638,14 @@ grid-template-columns:1fr;
       const full = `${p.first_name || ""} ${p.last_name || ""}`.trim();
       const clubName = clubsMap[p.club_id] || "Sans club";
       const pts = p.ranking_points ?? 0;
-      const isSel = p.id === selectedPlayerId ? "selected" : "";
+      const isSel = selectedPlayer && p.id === selectedPlayer.id ? "selected" : "";
       return `
         <div class="player-row ${isSel}" data-id="${p.id}">
           <div>
             <strong>${full}</strong>
             <div style="font-size:12px;color:#64748B;">${clubName} • ${pts} pts</div>
           </div>
-          <span class="badge-code">Voir tournois</span>
+          <span class="badge-code">Voir</span>
         </div>
       `;
     }).join("");
@@ -651,7 +656,7 @@ grid-template-columns:1fr;
         const found = allPlayers.find((x) => x.id === pid);
         if (found) {
           renderDirectory();
-          loadPlayerHistory(found);
+          openPlayerDetail(found);
         }
       });
     });
@@ -670,7 +675,7 @@ grid-template-columns:1fr;
         (p.first_name || "").toLowerCase().trim() === "thomas" &&
         (p.last_name || "").toLowerCase().trim() === "goujon"
       );
-      if (thomas) loadPlayerHistory(thomas);
+      if (thomas) openPlayerDetail(thomas);
     }
   }
 
@@ -702,7 +707,7 @@ grid-template-columns:1fr;
       if (error) throw error;
       fullPlayerForm.reset();
       document.getElementById("fp-points").value = "0";
-      showFpMsg(`Fiche de ${first} ${last} enregistrée.`);
+      showFpMsg(`${first} ${last} enregistré.`);
       await loadAllPlayers();
     } catch (err) {
       showFpMsg("Erreur : " + (err.message || err), true);
@@ -715,8 +720,6 @@ grid-template-columns:1fr;
 
   (async () => {
     sb = await initClient();
-    const { data: { session } } = await sb.auth.getSession();
-    sessionBadge.textContent = session && session.user ? session.user.email : "Connecté / Visiteur";
     await loadClubs();
     await loadAllPlayers();
   })();
