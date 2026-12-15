@@ -657,6 +657,7 @@ grid-template-columns:1fr;
 
 <ul class="nav-menu">
 <li><a href="dashboard.html" class="nav-link active">🏆 Direct Tournoi</a></li>
+<li><a href="#sec-competitions" class="nav-link">📋 Tournois</a></li>
 <li><a href="#sec-matches" class="nav-link">⚡ Matchs &amp; Scores</a></li>
 <li><a href="#sec-rank" class="nav-link">📈 Poules &amp; Classement</a></li>
 <li><a href="players.html" class="nav-link">🎯 Joueurs &amp; Résultats</a></li>
@@ -716,7 +717,7 @@ grid-template-columns:1fr;
 </div>
 </section>
 
-<section class="card">
+<section id="sec-competitions" class="card">
 <div class="card-header">
 <div>
 <h2>Liste des tournois</h2>
@@ -789,7 +790,27 @@ grid-template-columns:1fr;
 </div>
 
 <div class="sub-box">
-<h3>Inscrits (<span id="reg-count">0</span>) &amp; Format</h3>
+<h3>Inscrits (<span id="reg-count">0</span>), Manches &amp; Format</h3>
+
+<div class="row-2" style="margin-bottom:10px;">
+<div>
+<label class="field-label" for="legs-select">Manches victorieuses (1 à 8)</label>
+<select id="legs-select" class="select" style="margin-bottom:0;">
+<option value="1">1 manche gagnante</option>
+<option value="2">2 manches gagnantes</option>
+<option value="3" selected>3 manches gagnantes</option>
+<option value="4">4 manches gagnantes</option>
+<option value="5">5 manches gagnantes</option>
+<option value="6">6 manches gagnantes</option>
+<option value="7">7 manches gagnantes</option>
+<option value="8">8 manches gagnantes</option>
+</select>
+</div>
+<div>
+<label class="field-label" for="open-tournament-link">Page dédiée</label>
+<a id="open-tournament-link" href="tournament.html" class="btn btn-soft" style="width:100%;height:37px;">Ouvrir le tournoi →</a>
+</div>
+</div>
 
 <div class="format-box">
 <div class="format-title" id="format-suggestion-title">Propositions de format :</div>
@@ -800,7 +821,7 @@ grid-template-columns:1fr;
 </div>
 </div>
 
-<button type="button" id="gen-matches-btn" class="btn btn-primary">⚡ Générer les matchs</button>
+<button type="button" id="gen-matches-btn" class="btn btn-primary">⚡ Générer les matchs (remplace anciens)</button>
 
 <div id="roster" class="roster-list">
 <p class="muted">Aucun joueur inscrit.</p>
@@ -906,6 +927,8 @@ grid-template-columns:1fr;
   const clearAllBtn = document.getElementById("clear-all-btn");
   const addBulkBtn = document.getElementById("add-bulk-btn");
 
+  const legsSelect = document.getElementById("legs-select");
+  const openTournamentLink = document.getElementById("open-tournament-link");
   const genMatchesBtn = document.getElementById("gen-matches-btn");
   const formatPillsEl = document.getElementById("format-pills");
   const formatSuggestionTitle = document.getElementById("format-suggestion-title");
@@ -939,6 +962,14 @@ grid-template-columns:1fr;
   toggleSetupBtn.addEventListener("click", () => {
     setupPanel.style.display = setupPanel.style.display === "none" ? "block" : "none";
   });
+
+  function syncTournamentLinks() {
+    const id = compSelect.value;
+    const legs = Number(legsSelect.value || 3);
+    openTournamentLink.href = id
+      ? `tournament.html?id=${encodeURIComponent(id)}&legs=${legs}&mode=${encodeURIComponent(selectedFormat)}`
+      : "tournament.html";
+  }
 
   function getPoolsFromIds(ids) {
     const poolA = [];
@@ -988,9 +1019,12 @@ grid-template-columns:1fr;
         selectedFormat = b.getAttribute("data-mode");
         formatPillsEl.querySelectorAll(".format-btn").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
+        syncTournamentLinks();
         renderMatchesAndRank();
       });
     });
+
+    syncTournamentLinks();
   }
 
   function showMsg(text, isError = false) {
@@ -1059,6 +1093,7 @@ grid-template-columns:1fr;
       return;
     }
 
+    const legs = Number(legsSelect.value || 3);
     competitionsListEl.innerHTML = list.map((c) => {
       const safeName = (c.name || "Tournoi").replace(/"/g, "&quot;");
       return `
@@ -1068,7 +1103,7 @@ grid-template-columns:1fr;
             <span class="muted" style="margin-left:8px;">${c.competition_date || ""}</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <a href="tournament.html?id=${encodeURIComponent(c.id)}" class="btn btn-dark" style="padding:6px 12px;font-size:12px;">Ouvrir</a>
+            <a href="tournament.html?id=${encodeURIComponent(c.id)}&legs=${legs}&mode=${encodeURIComponent(selectedFormat)}" class="btn btn-dark" style="padding:6px 12px;font-size:12px;">Ouvrir</a>
             <button type="button" class="btn-mini-del del-comp-btn" data-id="${c.id}" data-name="${safeName}">Supprimer</button>
           </div>
         </div>
@@ -1182,6 +1217,8 @@ grid-template-columns:1fr;
     renderBulkList();
   }
 
+  let competitionsCache = [];
+
   async function loadCompetitions(selectedId = null) {
     if (!sb) return;
     const { data, error } = await sb
@@ -1196,9 +1233,10 @@ grid-template-columns:1fr;
       return;
     }
 
-    renderCompetitionsList(data || []);
+    competitionsCache = data || [];
+    renderCompetitionsList(competitionsCache);
 
-    if (!data || !data.length) {
+    if (!competitionsCache.length) {
       compSelect.innerHTML = `<option value="">Aucune compétition</option>`;
       registrations = [];
       matches = [];
@@ -1207,8 +1245,9 @@ grid-template-columns:1fr;
       renderMatchesAndRank();
       return;
     }
-    compSelect.innerHTML = data.map((c) => `<option value="${c.id}">${c.name}${c.competition_date ? " (" + c.competition_date + ")" : ""}</option>`).join("");
+    compSelect.innerHTML = competitionsCache.map((c) => `<option value="${c.id}">${c.name}${c.competition_date ? " (" + c.competition_date + ")" : ""}</option>`).join("");
     if (selectedId) compSelect.value = selectedId;
+    syncTournamentLinks();
     await loadTournament(compSelect.value);
   }
 
@@ -1310,6 +1349,7 @@ grid-template-columns:1fr;
   function renderMatchesAndRank() {
     const uniqueIds = Array.from(new Set(registrations.map((r) => r.player_id).filter(Boolean)));
     const { poolA, poolB } = getPoolsFromIds(uniqueIds);
+    const legsGoal = Number(legsSelect.value || 3);
 
     const table = {};
     uniqueIds.forEach((pid) => {
@@ -1327,7 +1367,7 @@ grid-template-columns:1fr;
         if (p1Id && !table[p1Id]) table[p1Id] = { id: p1Id, name: pName(p1Id), played: 0, wins: 0, pts: 0 };
         if (p2Id && !table[p2Id]) table[p2Id] = { id: p2Id, name: pName(p2Id), played: 0, wins: 0, pts: 0 };
 
-        const isDone = (s1 > 0 || s2 > 0) || m.status === "completed" || m.status === "finished";
+        const isDone = (s1 >= legsGoal || s2 >= legsGoal) || (s1 > 0 || s2 > 0) || m.status === "completed" || m.status === "finished";
         if (isDone) done++;
         if (table[p1Id] && table[p2Id] && isDone) {
           table[p1Id].played++;
@@ -1340,9 +1380,9 @@ grid-template-columns:1fr;
           <div class="match-card" data-id="${m.id}">
             <div class="match-players">#${i + 1} ${pName(p1Id)} <span style="color:#64748B;">vs</span> ${pName(p2Id)}</div>
             <div class="score-controls">
-              <input type="number" min="0" max="99" class="score-input s1" value="${s1}">
+              <input type="number" min="0" max="8" class="score-input s1" value="${s1}">
               <span>:</span>
-              <input type="number" min="0" max="99" class="score-input s2" value="${s2}">
+              <input type="number" min="0" max="8" class="score-input s2" value="${s2}">
               <button type="button" class="btn btn-ok save-s" data-id="${m.id}">OK</button>
             </div>
           </div>
@@ -1355,9 +1395,10 @@ grid-template-columns:1fr;
           const row = btn.closest(".match-card");
           const v1 = Number(row.querySelector(".s1").value || 0);
           const v2 = Number(row.querySelector(".s2").value || 0);
+          const status = (v1 >= legsGoal || v2 >= legsGoal) ? "completed" : "pending";
           btn.disabled = true;
           try {
-            const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status: "completed" }).eq("id", id);
+            const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status }).eq("id", id);
             if (error) throw error;
             showMsg("Score enregistré.");
             await loadTournament(compSelect.value);
@@ -1402,6 +1443,11 @@ grid-template-columns:1fr;
   }
 
   qualPerPoolSelect.addEventListener("change", renderMatchesAndRank);
+  legsSelect.addEventListener("change", () => {
+    syncTournamentLinks();
+    renderCompetitionsList(competitionsCache);
+    renderMatchesAndRank();
+  });
 
   genKnockoutBtn.addEventListener("click", async () => {
     const compId = compSelect.value;
@@ -1558,22 +1604,17 @@ grid-template-columns:1fr;
     if (registrations.length < 2) { showMsg("Il faut au moins 2 joueurs.", true); return; }
     genMatchesBtn.disabled = true;
     try {
+      // Supprime d'abord les anciens matchs du tournoi pour éviter l'accumulation
+      const { error: delErr } = await sb.from("matches").delete().eq("competition_id", compId);
+      if (delErr) throw delErr;
+
       const uniqueIds = Array.from(new Set(registrations.map((r) => r.player_id).filter(Boolean)));
-      const existingPairs = new Set(matches.map((m) => {
-        const { p1Id, p2Id } = parseMatch(m);
-        return p1Id && p2Id ? [p1Id, p2Id].sort().join("_") : "";
-      }).filter(Boolean));
-      const seen = new Set();
-      const rows = buildPairingsByFormat(uniqueIds, selectedFormat).filter((row) => {
-        const key = [row.player1_id, row.player2_id].sort().join("_");
-        if (existingPairs.has(key) || seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      });
-      if (!rows.length) { showMsg("Tous les matchs existent déjà.", true); return; }
+      const rows = buildPairingsByFormat(uniqueIds, selectedFormat);
+      if (!rows.length) { showMsg("Aucun match à générer.", true); return; }
       const { error } = await sb.from("matches").insert(rows);
       if (error) throw error;
-      showMsg(`${rows.length} match(s) généré(s).`);
+      syncTournamentLinks();
+      showMsg(`${rows.length} match(s) généré(s) (${legsSelect.value} manche(s) gagnante(s)).`);
       await loadTournament(compId);
     } catch (err) {
       showMsg("Erreur génération : " + (err.message || err), true);
@@ -1582,7 +1623,10 @@ grid-template-columns:1fr;
     }
   });
 
-  compSelect.addEventListener("change", () => loadTournament(compSelect.value));
+  compSelect.addEventListener("change", () => {
+    syncTournamentLinks();
+    loadTournament(compSelect.value);
+  });
   refreshBtn.addEventListener("click", async () => {
     await loadPlayers();
     await loadCompetitions(compSelect.value || null);
