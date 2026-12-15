@@ -51,7 +51,7 @@ line-height:1.5;
 -webkit-font-smoothing:antialiased;
 }
 
-h1, h2, h3, .brand-name, .stat-value{
+h1, h2, h3, h4, .brand-name, .stat-value{
 font-family:'Plus Jakarta Sans', 'Inter', sans-serif;
 }
 
@@ -607,26 +607,62 @@ font-weight:700;
 font-size:14px;
 }
 
+.pool-block{
+margin-bottom:20px;
+background:var(--bg-page);
+border:1px solid var(--border);
+border-radius:14px;
+padding:16px;
+}
+
+.pool-title{
+font-size:14px;
+font-weight:800;
+color:var(--navy);
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.qual-box{
+margin-top:16px;
+background:var(--primary-soft);
+border:1px solid var(--primary-border);
+border-radius:14px;
+padding:16px;
+}
+
 table{
 width:100%;
 border-collapse:collapse;
-font-size:14px;
+font-size:13.5px;
 }
 
 th{
 text-align:left;
-font-size:11.5px;
+font-size:11px;
 font-weight:700;
 text-transform:uppercase;
 letter-spacing:0.04em;
 color:var(--text-muted);
-padding:11px 12px;
+padding:9px 10px;
 border-bottom:1px solid var(--border);
 }
 
 td{
-padding:12px;
+padding:10px;
 border-bottom:1px solid var(--bg-subtle);
+}
+
+.qual-tag{
+background:#DCFCE7;
+color:#15803D;
+padding:2px 8px;
+border-radius:999px;
+font-size:11px;
+font-weight:700;
+margin-left:6px;
 }
 
 .muted{
@@ -791,8 +827,8 @@ grid-template-columns:1fr;
 <div class="format-box">
 <div class="format-title" id="format-suggestion-title">Propositions de format selon le nombre d'inscrits :</div>
 <div class="format-pills" id="format-pills">
-<button type="button" class="format-btn active" data-mode="round_robin">Championnat (Tous contre tous)</button>
-<button type="button" class="format-btn" data-mode="pools_2">2 Poules</button>
+<button type="button" class="format-btn active" data-mode="pools_2">2 Poules</button>
+<button type="button" class="format-btn" data-mode="round_robin">Championnat (Tous contre tous)</button>
 <button type="button" class="format-btn" data-mode="knockout">Élimination directe</button>
 </div>
 </div>
@@ -854,24 +890,26 @@ grid-template-columns:1fr;
 <section id="sec-rank" class="card">
 <div class="card-header">
 <div>
-<h2>Classement</h2>
-<p>Calculé automatiquement</p>
+<h2>Classements</h2>
+<p>Poules distinctes ou classement général + sortie de poule</p>
 </div>
 </div>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Joueur</th>
-<th>J</th>
-<th>V</th>
-<th>Pts</th>
-</tr>
-</thead>
-<tbody id="rank-body">
-<tr><td colspan="5" class="muted">En attente de résultats</td></tr>
-</tbody>
-</table>
+
+<div id="standings-container">
+<p class="muted">En attente de résultats</p>
+</div>
+
+<div class="qual-box">
+<label class="field-label" for="qual-per-pool">Sortie de poule (décision organisateur) :</label>
+<select id="qual-per-pool" class="select" style="margin-bottom:10px;">
+<option value="2">Top 2 par poule (4 qualifiés)</option>
+<option value="3">Top 3 par poule (6 qualifiés)</option>
+<option value="4">Top 4 par poule (8 qualifiés)</option>
+<option value="all">Tout le monde qualifié (avec BYE / tableau complet — esprit tournoi de bar)</option>
+</select>
+<button type="button" id="gen-knockout-btn" class="btn btn-dark" style="width:100%;">🏆 Générer le tour suivant selon la sortie choisie</button>
+<div id="qual-summary" style="margin-top:10px;font-size:12.5px;color:#1E3A8A;"></div>
+</div>
 </section>
 
 </div>
@@ -910,16 +948,28 @@ grid-template-columns:1fr;
   const rosterEl = document.getElementById("roster");
   const regCountEl = document.getElementById("reg-count");
   const matchesEl = document.getElementById("matches");
-  const rankBodyEl = document.getElementById("rank-body");
+  const standingsContainerEl = document.getElementById("standings-container");
+  const qualPerPoolSelect = document.getElementById("qual-per-pool");
+  const genKnockoutBtn = document.getElementById("gen-knockout-btn");
+  const qualSummaryEl = document.getElementById("qual-summary");
 
   let sb = null;
   let loginUrl = "index.html";
   let playersMap = {};
   let registrations = [];
   let matches = [];
-  let selectedFormat = "round_robin";
+  let selectedFormat = "pools_2";
+  let lastPoolA = [];
+  let lastPoolB = [];
 
   newCompDate.value = new Date().toISOString().slice(0, 10);
+
+  function getPoolsFromIds(ids) {
+    const poolA = [];
+    const poolB = [];
+    ids.forEach((id, idx) => (idx % 2 === 0 ? poolA : poolB).push(id));
+    return { poolA, poolB };
+  }
 
   function updateFormatSuggestions(count) {
     let options = [];
@@ -962,6 +1012,7 @@ grid-template-columns:1fr;
         selectedFormat = b.getAttribute("data-mode");
         formatPillsEl.querySelectorAll(".format-btn").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
+        renderMatchesAndRank();
       });
     });
   }
@@ -1120,10 +1171,49 @@ grid-template-columns:1fr;
     return p ? (`${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur") : "Joueur";
   }
 
+  function renderPoolTable(title, rows, qualLimit) {
+    return `
+      <div class="pool-block">
+        <div class="pool-title">
+          <span>${title}</span>
+          <span class="badge-code">${rows.length} joueurs</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Joueur</th>
+              <th>J</th>
+              <th>V</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((st, i) => {
+              const isQual = qualLimit === "all" || i < qualLimit;
+              return `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${st.name}${isQual ? `<span class="qual-tag">Qualifié</span>` : ""}</td>
+                  <td>${st.played}</td>
+                  <td>${st.wins}</td>
+                  <td><strong>${st.pts}</strong></td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
   function renderMatchesAndRank() {
+    const uniqueIds = Array.from(new Set(registrations.map((r) => r.player_id).filter(Boolean)));
+    const { poolA, poolB } = getPoolsFromIds(uniqueIds);
+
     const table = {};
-    registrations.forEach((r) => {
-      table[r.player_id] = { id: r.player_id, name: pName(r.player_id), played: 0, wins: 0, pts: 0 };
+    uniqueIds.forEach((pid) => {
+      table[pid] = { id: pid, name: pName(pid), played: 0, wins: 0, pts: 0 };
     });
 
     let done = 0;
@@ -1131,68 +1221,148 @@ grid-template-columns:1fr;
       matchesEl.innerHTML = `<p class="muted">Aucun match généré.</p>`;
       document.getElementById("k-matches").textContent = "0 / 0";
       document.getElementById("k-leader").textContent = "—";
-      const rows = Object.values(table);
-      rankBodyEl.innerHTML = rows.length
-        ? rows.map((st, i) => `<tr><td>${i + 1}</td><td>${st.name}</td><td>0</td><td>0</td><td>0</td></tr>`).join("")
-        : `<tr><td colspan="5" class="muted">En attente de résultats</td></tr>`;
+    } else {
+      matchesEl.innerHTML = matches.map((m, i) => {
+        const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+        if (p1Id && !table[p1Id]) table[p1Id] = { id: p1Id, name: pName(p1Id), played: 0, wins: 0, pts: 0 };
+        if (p2Id && !table[p2Id]) table[p2Id] = { id: p2Id, name: pName(p2Id), played: 0, wins: 0, pts: 0 };
+
+        const isDone = (s1 > 0 || s2 > 0) || m.status === "completed" || m.status === "finished";
+        if (isDone) done++;
+        if (table[p1Id] && table[p2Id] && isDone) {
+          table[p1Id].played++;
+          table[p2Id].played++;
+          if (s1 > s2) { table[p1Id].wins++; table[p1Id].pts += 3; }
+          else if (s2 > s1) { table[p2Id].wins++; table[p2Id].pts += 3; }
+          else { table[p1Id].pts += 1; table[p2Id].pts += 1; }
+        }
+        return `
+          <div class="match-card" data-id="${m.id}">
+            <div>
+              <div class="match-meta">Match ${i + 1}</div>
+              <div class="match-players">${pName(p1Id)} <span style="color:#64748B;font-weight:500;">vs</span> ${pName(p2Id)}</div>
+            </div>
+            <div class="score-controls">
+              <input type="number" min="0" max="99" class="score-input s1" value="${s1}">
+              <span>:</span>
+              <input type="number" min="0" max="99" class="score-input s2" value="${s2}">
+              <button type="button" class="btn btn-ok save-s" data-id="${m.id}">OK</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".save-s").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-id");
+          const row = btn.closest(".match-card");
+          const v1 = Number(row.querySelector(".s1").value || 0);
+          const v2 = Number(row.querySelector(".s2").value || 0);
+          btn.disabled = true;
+          try {
+            const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status: "completed" }).eq("id", id);
+            if (error) throw error;
+            showMsg("Score enregistré.");
+            await loadTournament(compSelect.value);
+          } catch (err) {
+            showMsg("Erreur score : " + (err.message || err), true);
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+
+      document.getElementById("k-matches").textContent = `${done} / ${matches.length}`;
+      const rankedAll = Object.values(table).sort((a, b) => b.pts - a.pts || b.wins - a.wins);
+      document.getElementById("k-leader").textContent = rankedAll[0] ? rankedAll[0].name : "—";
+    }
+
+    const qualVal = qualPerPoolSelect.value;
+    const qualLimit = qualVal === "all" ? "all" : Number(qualVal || 2);
+
+    const sortFn = (a, b) => b.pts - a.pts || b.wins - a.wins;
+    const rowsA = poolA.map((id) => table[id]).filter(Boolean).sort(sortFn);
+    const rowsB = poolB.map((id) => table[id]).filter(Boolean).sort(sortFn);
+    lastPoolA = rowsA;
+    lastPoolB = rowsB;
+
+    if (!uniqueIds.length) {
+      standingsContainerEl.innerHTML = `<p class="muted">En attente de résultats</p>`;
+      qualSummaryEl.textContent = "";
       return;
     }
 
-    matchesEl.innerHTML = matches.map((m, i) => {
-      const { p1Id, p2Id, s1, s2 } = parseMatch(m);
-      if (p1Id && !table[p1Id]) table[p1Id] = { id: p1Id, name: pName(p1Id), played: 0, wins: 0, pts: 0 };
-      if (p2Id && !table[p2Id]) table[p2Id] = { id: p2Id, name: pName(p2Id), played: 0, wins: 0, pts: 0 };
+    if (selectedFormat === "pools_2" && uniqueIds.length >= 4) {
+      standingsContainerEl.innerHTML =
+        renderPoolTable("Poule A", rowsA, qualLimit) +
+        renderPoolTable("Poule B", rowsB, qualLimit);
+    } else {
+      const rankedGeneral = Object.values(table).sort(sortFn);
+      standingsContainerEl.innerHTML = renderPoolTable("Classement général", rankedGeneral, qualLimit);
+    }
 
-      const isDone = (s1 > 0 || s2 > 0) || m.status === "completed" || m.status === "finished";
-      if (isDone) done++;
-      if (table[p1Id] && table[p2Id] && isDone) {
-        table[p1Id].played++;
-        table[p2Id].played++;
-        if (s1 > s2) { table[p1Id].wins++; table[p1Id].pts += 3; }
-        else if (s2 > s1) { table[p2Id].wins++; table[p2Id].pts += 3; }
-        else { table[p1Id].pts += 1; table[p2Id].pts += 1; }
-      }
-      return `
-        <div class="match-card" data-id="${m.id}">
-          <div>
-            <div class="match-meta">Match ${i + 1}</div>
-            <div class="match-players">${pName(p1Id)} <span style="color:#64748B;font-weight:500;">vs</span> ${pName(p2Id)}</div>
-          </div>
-          <div class="score-controls">
-            <input type="number" min="0" max="99" class="score-input s1" value="${s1}">
-            <span>:</span>
-            <input type="number" min="0" max="99" class="score-input s2" value="${s2}">
-            <button type="button" class="btn btn-ok save-s" data-id="${m.id}">OK</button>
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    document.querySelectorAll(".save-s").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const id = btn.getAttribute("data-id");
-        const row = btn.closest(".match-card");
-        const v1 = Number(row.querySelector(".s1").value || 0);
-        const v2 = Number(row.querySelector(".s2").value || 0);
-        btn.disabled = true;
-        try {
-          const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status: "completed" }).eq("id", id);
-          if (error) throw error;
-          showMsg("Score enregistré.");
-          await loadTournament(compSelect.value);
-        } catch (err) {
-          showMsg("Erreur score : " + (err.message || err), true);
-        } finally {
-          btn.disabled = false;
-        }
-      });
-    });
-
-    document.getElementById("k-matches").textContent = `${done} / ${matches.length}`;
-    const ranked = Object.values(table).sort((a, b) => b.pts - a.pts || b.wins - a.wins);
-    document.getElementById("k-leader").textContent = ranked[0] ? ranked[0].name : "—";
-    rankBodyEl.innerHTML = ranked.map((st, i) => `<tr><td>${i + 1}</td><td>${st.name}</td><td>${st.played}</td><td>${st.wins}</td><td>${st.pts}</td></tr>`).join("");
+    const qA = qualLimit === "all" ? rowsA : rowsA.slice(0, qualLimit);
+    const qB = qualLimit === "all" ? rowsB : rowsB.slice(0, qualLimit);
+    const totalQual = qA.length + qB.length;
+    qualSummaryEl.textContent = qualLimit === "all"
+      ? `Mode tournoi de bar : tous les ${totalQual} joueurs passent à la suite (avec BYE si nombre impair).`
+      : `${qA.length} qualifié(s) Poule A + ${qB.length} qualifié(s) Poule B = ${totalQual} joueurs pour la suite.`;
   }
+
+  qualPerPoolSelect.addEventListener("change", renderMatchesAndRank);
+
+  genKnockoutBtn.addEventListener("click", async () => {
+    const compId = compSelect.value;
+    if (!compId) return;
+    const qualVal = qualPerPoolSelect.value;
+    const qualLimit = qualVal === "all" ? "all" : Number(qualVal || 2);
+
+    const qA = (qualLimit === "all" ? lastPoolA : lastPoolA.slice(0, qualLimit)).map((r) => r.id);
+    const qB = (qualLimit === "all" ? lastPoolB : lastPoolB.slice(0, qualLimit)).map((r) => r.id);
+
+    const orderedQual = [];
+    const maxLen = Math.max(qA.length, qB.length);
+    for (let i = 0; i < maxLen; i++) {
+      if (qA[i]) orderedQual.push(qA[i]);
+      if (qB[i]) orderedQual.push(qB[i]);
+    }
+
+    if (orderedQual.length < 2) {
+      showMsg("Pas assez de joueurs qualifiés pour générer le tour suivant.", true);
+      return;
+    }
+
+    genKnockoutBtn.disabled = true;
+    try {
+      const newMatches = [];
+      for (let i = 0; i + 1 < orderedQual.length; i += 2) {
+        newMatches.push({
+          competition_id: compId,
+          player1_id: orderedQual[i],
+          player2_id: orderedQual[i + 1],
+          score1: 0,
+          score2: 0,
+          status: "pending"
+        });
+      }
+      if (orderedQual.length % 2 === 1) {
+        const byePlayer = orderedQual[orderedQual.length - 1];
+        showMsg(`${newMatches.length} match(s) créés. ${pName(byePlayer)} bénéficie d'un BYE (exempté de ce tour).`);
+      } else {
+        showMsg(`${newMatches.length} match(s) de phase suivante générés.`);
+      }
+
+      if (newMatches.length) {
+        const { error } = await sb.from("matches").insert(newMatches);
+        if (error) throw error;
+      }
+      await loadTournament(compId);
+    } catch (err) {
+      showMsg("Erreur génération tour suivant : " + (err.message || err), true);
+    } finally {
+      genKnockoutBtn.disabled = false;
+    }
+  });
 
   createCompBtn.addEventListener("click", async () => {
     const name = newCompName.value.trim();
@@ -1316,10 +1486,7 @@ grid-template-columns:1fr;
     const compId = compSelect.value;
 
     if (mode === "pools_2" && ids.length >= 4) {
-      const poolA = [];
-      const poolB = [];
-      ids.forEach((id, idx) => (idx % 2 === 0 ? poolA : poolB).push(id));
-
+      const { poolA, poolB } = getPoolsFromIds(ids);
       const addGroupMatches = (group) => {
         for (let i = 0; i < group.length; i++) {
           for (let j = i + 1; j < group.length; j++) {
@@ -1353,8 +1520,29 @@ grid-template-columns:1fr;
     if (registrations.length < 2) { showMsg("Il faut au moins 2 joueurs.", true); return; }
     genMatchesBtn.disabled = true;
     try {
-      const ids = registrations.map((r) => r.player_id);
-      const rows = buildPairingsByFormat(ids, selectedFormat);
+      const uniqueIds = Array.from(new Set(registrations.map((r) => r.player_id).filter(Boolean)));
+      const existingPairs = new Set(
+        matches.map((m) => {
+          const { p1Id, p2Id } = parseMatch(m);
+          return p1Id && p2Id ? [p1Id, p2Id].sort().join("_") : "";
+        }).filter(Boolean)
+      );
+
+      const candidateRows = buildPairingsByFormat(uniqueIds, selectedFormat);
+      const seenInBatch = new Set();
+      const rows = candidateRows.filter((row) => {
+        if (!row.player1_id || !row.player2_id || row.player1_id === row.player2_id) return false;
+        const key = [row.player1_id, row.player2_id].sort().join("_");
+        if (existingPairs.has(key) || seenInBatch.has(key)) return false;
+        seenInBatch.add(key);
+        return true;
+      });
+
+      if (!rows.length) {
+        showMsg("Tous les matchs de ce format existent déjà pour cette compétition.", true);
+        return;
+      }
+
       const { error } = await sb.from("matches").insert(rows);
       if (error) throw error;
       showMsg(`${rows.length} match(s) généré(s).`);
