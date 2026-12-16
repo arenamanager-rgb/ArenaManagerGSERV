@@ -5,7 +5,66 @@ import {
   LOGIN_REDIRECT_URL
 } from "./supabase-config.js";
 
+const ARENA_SESSION_KEY = "arena_access_session";
+
+export function getArenaSession() {
+  try {
+    const raw = sessionStorage.getItem(ARENA_SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+export function setArenaSession(sessionData) {
+  sessionStorage.setItem(ARENA_SESSION_KEY, JSON.stringify(sessionData));
+}
+
+export function clearArenaSession() {
+  sessionStorage.removeItem(ARENA_SESSION_KEY);
+}
+
+export async function signInWithAccessCode({ loginCode, secret }) {
+  const supabase = getSupabaseClient();
+  const cleanCode = String(loginCode || "").trim().toUpperCase();
+  const cleanSecret = String(secret || "");
+
+  if (!cleanCode || !cleanSecret) {
+    throw new Error("Saisissez votre identifiant et votre code d'accès.");
+  }
+
+  const { data, error } = await supabase.rpc("verify_access_code", {
+    p_login_code: cleanCode,
+    p_plain_secret: cleanSecret
+  });
+
+  if (error) {
+    throw error;
+  }
+
+  const account = Array.isArray(data) ? data[0] : data;
+  if (!account) {
+    throw new Error("Identifiant ou code d'accès invalide.");
+  }
+
+  const sessionObj = {
+    account_id: account.account_id,
+    login_code: account.login_code,
+    role: account.role,
+    player_id: account.player_id || null,
+    label: account.label || account.login_code
+  };
+
+  setArenaSession(sessionObj);
+  return sessionObj;
+}
+
 export async function getCurrentSession() {
+  const arenaSession = getArenaSession();
+  if (arenaSession) {
+    return { user: null, arena: arenaSession };
+  }
+
   const supabase = getSupabaseClient();
   const { data, error } = await supabase.auth.getSession();
   if (error) {
@@ -16,7 +75,16 @@ export async function getCurrentSession() {
 
 export async function getCurrentUser() {
   const session = await getCurrentSession();
-  return session ? session.user : null;
+  if (!session) return null;
+  if (session.arena) {
+    return {
+      email: session.arena.login_code,
+      role: session.arena.role,
+      label: session.arena.label,
+      player_id: session.arena.player_id
+    };
+  }
+  return session.user || null;
 }
 
 export async function signUpWithEmail({ email, password, fullName = "" }) {
@@ -42,6 +110,7 @@ export async function signUpWithEmail({ email, password, fullName = "" }) {
 }
 
 export async function signInWithEmail({ email, password }) {
+  clearArenaSession();
   const supabase = getSupabaseClient();
   const cleanEmail = String(email || "").trim().toLowerCase();
 
@@ -58,11 +127,11 @@ export async function signInWithEmail({ email, password }) {
 }
 
 export async function signOutUser(redirectTo = LOGIN_REDIRECT_URL) {
+  clearArenaSession();
   const supabase = getSupabaseClient();
-  const { error } = await supabase.auth.signOut();
-  if (error) {
-    throw error;
-  }
+  try {
+    await supabase.auth.signOut();
+  } catch (_) {}
   if (redirectTo) {
     window.location.href = redirectTo;
   }
