@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arena Manager by GSERV</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo_icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/logo_icon.png">
+  <link rel="apple-touch-icon" href="/assets/logo_icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
@@ -21,20 +24,17 @@
       position: relative;
     }
 
-    body::before {
-      content: "";
-      position: absolute;
+    .bg-watermark {
+      position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 650px;
       height: 650px;
-      background-image: url("assets/logo-icon.png");
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: contain;
+      object-fit: contain;
       opacity: 0.05;
       pointer-events: none;
+      z-index: 0;
     }
 
     nav {
@@ -46,9 +46,16 @@
       z-index: 5;
     }
 
-    .logo img {
-      height: 120px;
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img.nav-main-logo {
+      height: 76px;
       width: auto;
+      object-fit: contain;
     }
 
     nav ul {
@@ -66,7 +73,7 @@
     .hero {
       max-width: 1450px;
       margin: auto;
-      min-height: calc(100vh - 160px);
+      min-height: calc(100vh - 140px);
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       align-items: center;
@@ -164,30 +171,53 @@
       width: 100%;
     }
 
+    .card-brand-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-brand-top img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .card-brand-top span {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #0f172a;
+      text-transform: uppercase;
+    }
+
     .login-card h2 {
-      font-size: 32px;
-      margin-bottom: 8px;
+      font-size: 30px;
+      margin-bottom: 6px;
     }
 
     .login-card p {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       color: #64748B;
+      font-size: 14px;
     }
 
     .mode-switch {
-      display: flex;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       margin-bottom: 16px;
     }
 
     .mode-btn {
-      flex: 1;
-      padding: 10px;
+      padding: 9px 6px;
       border-radius: 10px;
       border: 1px solid #CBD5E1;
       background: #F8FAFC;
       color: #0f172a;
       font-weight: 700;
+      font-size: 12.5px;
       cursor: pointer;
     }
 
@@ -217,6 +247,11 @@
       background: #2563EB;
       color: white;
       font-size: 15px;
+    }
+
+    button.connexion:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .extra-actions {
@@ -257,28 +292,30 @@
     }
 
     .partner {
-      margin-top: 22px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid #E5E7EB;
+      font-size: 14px;
     }
 
     .partner strong {
       display: block;
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     .features {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 18px;
+      gap: 10px;
+      margin-top: 16px;
     }
 
     .feature {
       background: #F8FAFC;
-      padding: 12px;
+      padding: 11px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
     }
 
     @media(max-width: 1200px) {
@@ -303,9 +340,11 @@
   </style>
 </head>
 <body>
+  <img src="/assets/logo_icon_blanc.png" alt="" class="bg-watermark" onerror="this.onerror=null;this.src='/assets/logo_icon.png';">
+
   <nav>
     <div class="logo">
-      <img src="assets/logo-icon.png" alt="Arena Manager">
+      <img src="/assets/logo_icon_blanc.png" alt="Arena Manager" class="nav-main-logo" onerror="this.onerror=null;this.src='/assets/logo.png';">
     </div>
     <ul>
       <li><a href="#fonctionnalites">Fonctionnalités</a></li>
@@ -356,24 +395,31 @@
     </div>
 
     <div class="login-card" id="connexion">
+      <div class="card-brand-top">
+        <img src="/assets/logo_icon.png" alt="Arena Manager" onerror="this.style.display='none'">
+        <span>Arena Manager</span>
+      </div>
+
       <h2 id="card-title">Connexion</h2>
-      <p id="card-subtitle">Accédez à votre espace Arena Manager.</p>
+      <p id="card-subtitle">Admin &amp; Organisateur : identifiant dédié.</p>
 
       <div class="mode-switch">
-        <button type="button" id="btn-mode-login" class="mode-btn active">Connexion</button>
-        <button type="button" id="btn-mode-signup" class="mode-btn">Créer un compte</button>
+        <button type="button" id="btn-mode-code" class="mode-btn active">Identifiant</button>
+        <button type="button" id="btn-mode-login" class="mode-btn">E-mail joueur</button>
+        <button type="button" id="btn-mode-signup" class="mode-btn">Inscription</button>
       </div>
 
       <form id="login-form">
+        <input type="text" id="code-input" placeholder="Identifiant (ex: ADMIN-TG, ORG-01)" autocomplete="username" required>
         <input type="text" id="fullname-input" placeholder="Nom complet" style="display: none;">
-        <input type="email" id="email-input" placeholder="Adresse email" required>
-        <input type="password" id="password-input" placeholder="Mot de passe" required minlength="6">
+        <input type="email" id="email-input" placeholder="Adresse email" style="display: none;">
+        <input type="password" id="password-input" placeholder="Code d'accès" required minlength="4">
         <button type="submit" id="submit-auth-btn" class="connexion">
           Se connecter
         </button>
       </form>
 
-      <div class="extra-actions">
+      <div class="extra-actions" id="extra-actions" style="display: none;">
         <button type="button" id="forgot-password-btn" class="link-btn">Mot de passe oublié ?</button>
       </div>
 
@@ -396,6 +442,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script type="module">
     import {
+      signInWithAccessCode,
       signInWithEmail,
       signUpWithEmail,
       requestPasswordReset,
@@ -403,19 +450,22 @@
     } from "./auth.js";
     import { DASHBOARD_REDIRECT_URL } from "./supabase-config.js";
 
+    const btnCode = document.getElementById("btn-mode-code");
     const btnLogin = document.getElementById("btn-mode-login");
     const btnSignup = document.getElementById("btn-mode-signup");
     const cardTitle = document.getElementById("card-title");
     const cardSubtitle = document.getElementById("card-subtitle");
+    const codeInput = document.getElementById("code-input");
     const fullnameInput = document.getElementById("fullname-input");
     const emailInput = document.getElementById("email-input");
     const passwordInput = document.getElementById("password-input");
     const submitBtn = document.getElementById("submit-auth-btn");
+    const extraActions = document.getElementById("extra-actions");
     const forgotBtn = document.getElementById("forgot-password-btn");
     const form = document.getElementById("login-form");
     const msgBox = document.getElementById("auth-message");
 
-    let mode = "login";
+    let mode = "code";
 
     function setMessage(text, isError = false) {
       msgBox.textContent = text;
@@ -430,23 +480,49 @@
     function switchMode(nextMode) {
       mode = nextMode;
       clearMessage();
-      if (mode === "login") {
-        btnLogin.classList.add("active");
-        btnSignup.classList.remove("active");
+      [btnCode, btnLogin, btnSignup].forEach((b) => b.classList.remove("active"));
+
+      codeInput.style.display = "none";
+      codeInput.required = false;
+      fullnameInput.style.display = "none";
+      fullnameInput.required = false;
+      emailInput.style.display = "none";
+      emailInput.required = false;
+      extraActions.style.display = "none";
+
+      if (mode === "code") {
+        btnCode.classList.add("active");
         cardTitle.textContent = "Connexion";
-        cardSubtitle.textContent = "Accédez à votre espace Arena Manager.";
-        fullnameInput.style.display = "none";
+        cardSubtitle.textContent = "Admin & Organisateur : identifiant dédié.";
+        codeInput.style.display = "block";
+        codeInput.required = true;
+        passwordInput.placeholder = "Code d'accès";
+        passwordInput.minLength = 4;
+        submitBtn.textContent = "Se connecter";
+      } else if (mode === "login") {
+        btnLogin.classList.add("active");
+        cardTitle.textContent = "Connexion Joueur";
+        cardSubtitle.textContent = "Accédez à vos tournois inscrits.";
+        emailInput.style.display = "block";
+        emailInput.required = true;
+        passwordInput.placeholder = "Mot de passe";
+        passwordInput.minLength = 6;
+        extraActions.style.display = "block";
         submitBtn.textContent = "Se connecter";
       } else {
         btnSignup.classList.add("active");
-        btnLogin.classList.remove("active");
         cardTitle.textContent = "Créer un compte";
-        cardSubtitle.textContent = "Inscrivez-vous sur Arena Manager.";
+        cardSubtitle.textContent = "Inscription joueur sur Arena Manager.";
         fullnameInput.style.display = "block";
+        emailInput.style.display = "block";
+        emailInput.required = true;
+        passwordInput.placeholder = "Mot de passe (6 car. min)";
+        passwordInput.minLength = 6;
         submitBtn.textContent = "Créer mon compte";
       }
     }
 
+    btnCode.addEventListener("click", () => switchMode("code"));
     btnLogin.addEventListener("click", () => switchMode("login"));
     btnSignup.addEventListener("click", () => switchMode("signup"));
 
@@ -456,7 +532,13 @@
       submitBtn.disabled = true;
 
       try {
-        if (mode === "login") {
+        if (mode === "code") {
+          await signInWithAccessCode({
+            loginCode: codeInput.value,
+            secret: passwordInput.value
+          });
+          window.location.href = DASHBOARD_REDIRECT_URL;
+        } else if (mode === "login") {
           await signInWithEmail({
             email: emailInput.value,
             password: passwordInput.value
