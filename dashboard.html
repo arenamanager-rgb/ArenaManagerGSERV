@@ -199,6 +199,17 @@ font-size:12.5px;
 font-weight:600;
 }
 
+.role-pill{
+background:var(--primary-soft);
+color:var(--primary);
+border:1px solid var(--primary-border);
+padding:6px 11px;
+border-radius:999px;
+font-size:11.5px;
+font-weight:700;
+text-transform:uppercase;
+}
+
 .btn{
 border:none;
 border-radius:10px;
@@ -620,6 +631,10 @@ font-size:13.5px;
 color:var(--text-muted);
 }
 
+.hidden-by-role{
+display:none !important;
+}
+
 @media(max-width:1080px){
 .sidebar{
 display:none;
@@ -648,7 +663,7 @@ grid-template-columns:1fr;
 <aside class="sidebar">
 <div>
 <div class="brand">
-<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager"></div>
+<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager" onerror="this.onerror=null;this.src='/assets/logo_icon.png';"></div>
 <div>
 <div class="brand-name">Arena Manager</div>
 <div class="brand-tag">by GSERV</div>
@@ -669,7 +684,7 @@ grid-template-columns:1fr;
 
 <div class="top-logo-bar">
 <div class="brand">
-<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager"></div>
+<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager" onerror="this.onerror=null;this.src='/assets/logo_icon.png';"></div>
 <div>
 <div class="brand-name">Arena Manager</div>
 <div class="brand-tag">by GSERV</div>
@@ -683,12 +698,13 @@ grid-template-columns:1fr;
 <img src="/assets/logo.png" alt="Logo Arena Manager" style="height:44px;width:auto;object-fit:contain;display:none;" id="header-full-logo" onload="this.style.display='block'">
 <div>
 <h1>Arena Manager</h1>
-<p>Pilotage clair du tournoi en cours</p>
+<p>Pilotage des tournois</p>
 </div>
 </div>
 
 <div class="header-actions">
 <span id="session-badge" class="user-pill">Vérification...</span>
+<span id="role-badge" class="role-pill" style="display:none;">Rôle</span>
 <a href="players.html" class="btn btn-white">🎯 Joueurs</a>
 <button type="button" id="refresh-btn" class="btn btn-white">↻ Actualiser</button>
 <button type="button" id="tv-btn" class="btn btn-dark">⛶ Affichage</button>
@@ -721,7 +737,7 @@ grid-template-columns:1fr;
 <div class="card-header">
 <div>
 <h2>Liste des tournois</h2>
-<p>Ouvrez un tournoi dans sa page dédiée ou supprimez un tournoi obsolète</p>
+<p id="competitions-subtitle">Accès direct aux compétitions</p>
 </div>
 </div>
 <div id="competitions-list">
@@ -729,16 +745,16 @@ grid-template-columns:1fr;
 </div>
 </section>
 
-<section class="card">
+<section id="sec-setup-card" class="card">
 <div class="card-header">
 <div>
 <h2>Tournoi &amp; Inscriptions</h2>
-<p>Choisissez votre tournoi, cochez plusieurs joueurs d'un coup, puis lancez le format souhaité</p>
+<p>Sélection du tournoi, inscriptions et format</p>
 </div>
-<button type="button" id="toggle-setup-btn" class="btn btn-soft">+ Nouveau tournoi / Invité</button>
+<button type="button" id="toggle-setup-btn" class="btn btn-soft role-admin-only">+ Nouveau tournoi / Invité</button>
 </div>
 
-<div id="setup-panel" style="display:none;margin-bottom:18px;" class="sub-box">
+<div id="setup-panel" style="display:none;margin-bottom:18px;" class="sub-box role-admin-only">
 <div class="grid-2">
 <div>
 <h3>Créer un tournoi</h3>
@@ -765,7 +781,7 @@ grid-template-columns:1fr;
 
 <div class="grid-2">
 
-<div class="sub-box">
+<div id="left-reg-box" class="sub-box role-staff-only">
 <label class="field-label" for="comp-select">Compétition active</label>
 <select id="comp-select" class="select">
 <option value="">Chargement...</option>
@@ -790,10 +806,15 @@ grid-template-columns:1fr;
 </div>
 
 <div class="sub-box">
+<div id="player-comp-selector" style="display:none;margin-bottom:10px;">
+<label class="field-label" for="comp-select-player">Mes tournois inscrits</label>
+<select id="comp-select-player" class="select" style="margin-bottom:0;"></select>
+</div>
+
 <h3>Inscrits (<span id="reg-count">0</span>), Manches &amp; Format</h3>
 
 <div class="row-2" style="margin-bottom:10px;">
-<div>
+<div class="role-staff-only">
 <label class="field-label" for="legs-select">Manches victorieuses (1 à 8)</label>
 <select id="legs-select" class="select" style="margin-bottom:0;">
 <option value="1">1 manche gagnante</option>
@@ -812,7 +833,7 @@ grid-template-columns:1fr;
 </div>
 </div>
 
-<div class="format-box">
+<div class="format-box role-staff-only">
 <div class="format-title" id="format-suggestion-title">Propositions de format :</div>
 <div class="format-pills" id="format-pills">
 <button type="button" class="format-btn active" data-mode="pools_2">2 Poules</button>
@@ -821,7 +842,7 @@ grid-template-columns:1fr;
 </div>
 </div>
 
-<button type="button" id="gen-matches-btn" class="btn btn-primary">⚡ Générer les matchs (remplace anciens)</button>
+<button type="button" id="gen-matches-btn" class="btn btn-primary role-staff-only">⚡ Générer les matchs (remplace anciens)</button>
 
 <div id="roster" class="roster-list">
 <p class="muted">Aucun joueur inscrit.</p>
@@ -837,11 +858,11 @@ grid-template-columns:1fr;
 <div class="card-header">
 <div>
 <h2>Matchs &amp; Scores</h2>
-<p>Saisie directe ou ajout rapide d'une rencontre</p>
+<p id="matches-subtitle">Rencontres et résultats</p>
 </div>
 </div>
 
-<div class="sub-box" style="margin-bottom:14px;">
+<div class="sub-box role-staff-only" style="margin-bottom:14px;">
 <form id="single-match-form" class="row-3" style="grid-template-columns:1fr 1fr 70px 70px auto;align-items:end;">
 <div>
 <label class="field-label">Joueur 1</label>
@@ -872,7 +893,7 @@ grid-template-columns:1fr;
 <div class="card-header">
 <div>
 <h2>Classements &amp; Sortie de poule</h2>
-<p>Poules distinctes + choix du nombre de qualifiés / BYE</p>
+<p>Poules et qualification</p>
 </div>
 </div>
 
@@ -880,8 +901,8 @@ grid-template-columns:1fr;
 <p class="muted">En attente de résultats</p>
 </div>
 
-<div class="sub-box" style="margin-top:12px;">
-<label class="field-label" for="qual-per-pool">Sortie de poule (organisateur) :</label>
+<div class="sub-box role-staff-only" style="margin-top:12px;">
+<label class="field-label" for="qual-per-pool">Sortie de poule :</label>
 <select id="qual-per-pool" class="select">
 <option value="2">Top 2 par poule</option>
 <option value="3">Top 3 par poule</option>
@@ -899,10 +920,17 @@ grid-template-columns:1fr;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script type="module">
+  import {
+    getArenaSession,
+    getCurrentSession,
+    signOutUser
+  } from "./auth.js";
+
   const params = new URLSearchParams(window.location.search);
   const isDemo = params.get("demo") === "1";
 
   const sessionBadge = document.getElementById("session-badge");
+  const roleBadge = document.getElementById("role-badge");
   const logoutBtn = document.getElementById("logout-btn");
   const tvBtn = document.getElementById("tv-btn");
   const refreshBtn = document.getElementById("refresh-btn");
@@ -910,10 +938,14 @@ grid-template-columns:1fr;
   const msg = document.getElementById("msg");
 
   const competitionsListEl = document.getElementById("competitions-list");
+  const competitionsSubtitle = document.getElementById("competitions-subtitle");
   const toggleSetupBtn = document.getElementById("toggle-setup-btn");
   const setupPanel = document.getElementById("setup-panel");
 
   const compSelect = document.getElementById("comp-select");
+  const compSelectPlayer = document.getElementById("comp-select-player");
+  const playerCompSelector = document.getElementById("player-comp-selector");
+
   const newCompName = document.getElementById("new-comp-name");
   const newCompDate = document.getElementById("new-comp-date");
   const newCompBoards = document.getElementById("new-comp-boards");
@@ -940,6 +972,7 @@ grid-template-columns:1fr;
   const rosterEl = document.getElementById("roster");
   const regCountEl = document.getElementById("reg-count");
   const matchesEl = document.getElementById("matches");
+  const matchesSubtitle = document.getElementById("matches-subtitle");
   const standingsContainerEl = document.getElementById("standings-container");
   const qualPerPoolSelect = document.getElementById("qual-per-pool");
   const genKnockoutBtn = document.getElementById("gen-knockout-btn");
@@ -947,6 +980,8 @@ grid-template-columns:1fr;
 
   let sb = null;
   let loginUrl = "index.html";
+  let currentRole = "guest"; // 'admin' | 'organizer' | 'player' | 'demo' | 'guest'
+  let activePlayerId = null;
   let allPlayers = [];
   let playersMap = {};
   let clubsMap = {};
@@ -956,6 +991,7 @@ grid-template-columns:1fr;
   let selectedBulkIds = new Set();
   let lastPoolA = [];
   let lastPoolB = [];
+  let competitionsCache = [];
 
   newCompDate.value = new Date().toISOString().slice(0, 10);
 
@@ -963,8 +999,55 @@ grid-template-columns:1fr;
     setupPanel.style.display = setupPanel.style.display === "none" ? "block" : "none";
   });
 
+  function getActiveCompetitionId() {
+    if (currentRole === "player") {
+      return compSelectPlayer.value || "";
+    }
+    return compSelect.value || "";
+  }
+
+  function applyRolePermissions() {
+    const isAdmin = currentRole === "admin";
+    const isStaff = currentRole === "admin" || currentRole === "organizer";
+    const isPlayer = currentRole === "player";
+
+    roleBadge.style.display = "inline-flex";
+    if (isAdmin) {
+      roleBadge.textContent = "Admin";
+    } else if (currentRole === "organizer") {
+      roleBadge.textContent = "Organisateur";
+    } else if (isPlayer) {
+      roleBadge.textContent = "Joueur";
+    } else if (currentRole === "demo") {
+      roleBadge.textContent = "Démo";
+    } else {
+      roleBadge.textContent = "Invité";
+    }
+
+    document.querySelectorAll(".role-admin-only").forEach((el) => {
+      el.classList.toggle("hidden-by-role", !isAdmin);
+    });
+
+    document.querySelectorAll(".role-staff-only").forEach((el) => {
+      el.classList.toggle("hidden-by-role", !isStaff);
+    });
+
+    playerCompSelector.style.display = isPlayer ? "block" : "none";
+
+    if (isPlayer) {
+      competitionsSubtitle.textContent = "Tournois auxquels vous êtes inscrit";
+      matchesSubtitle.textContent = "Vos rencontres et résultats";
+    } else if (currentRole === "organizer") {
+      competitionsSubtitle.textContent = "Pilotage des tournois en cours";
+      matchesSubtitle.textContent = "Saisie des scores";
+    } else if (isAdmin) {
+      competitionsSubtitle.textContent = "Gestion complète des tournois";
+      matchesSubtitle.textContent = "Saisie et gestion des rencontres";
+    }
+  }
+
   function syncTournamentLinks() {
-    const id = compSelect.value;
+    const id = getActiveCompetitionId();
     const legs = Number(legsSelect.value || 3);
     openTournamentLink.href = id
       ? `tournament.html?id=${encodeURIComponent(id)}&legs=${legs}&mode=${encodeURIComponent(selectedFormat)}`
@@ -1056,11 +1139,15 @@ grid-template-columns:1fr;
 
   tvBtn.addEventListener("click", () => document.body.classList.toggle("tv-mode"));
   logoutBtn.addEventListener("click", async () => {
-    try { if (sb) await sb.auth.signOut(); } catch (_) {}
-    window.location.href = loginUrl;
+    try {
+      await signOutUser(loginUrl);
+    } catch (_) {
+      window.location.href = loginUrl;
+    }
   });
 
   async function deleteCompetition(compId, compName) {
+    if (currentRole !== "admin") return;
     const ok = window.confirm(`Supprimer définitivement le tournoi « ${compName} » ainsi que ses inscrits et matchs ?`);
     if (!ok) return;
 
@@ -1089,11 +1176,14 @@ grid-template-columns:1fr;
   function renderCompetitionsList(list) {
     if (!competitionsListEl) return;
     if (!list || !list.length) {
-      competitionsListEl.innerHTML = `<p class="muted">Aucun tournoi enregistré.</p>`;
+      competitionsListEl.innerHTML = currentRole === "player"
+        ? `<p class="muted">Aucun tournoi auquel vous êtes inscrit.</p>`
+        : `<p class="muted">Aucun tournoi enregistré.</p>`;
       return;
     }
 
     const legs = Number(legsSelect.value || 3);
+    const canDelete = currentRole === "admin";
     competitionsListEl.innerHTML = list.map((c) => {
       const safeName = (c.name || "Tournoi").replace(/"/g, "&quot;");
       return `
@@ -1104,17 +1194,19 @@ grid-template-columns:1fr;
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <a href="tournament.html?id=${encodeURIComponent(c.id)}&legs=${legs}&mode=${encodeURIComponent(selectedFormat)}" class="btn btn-dark" style="padding:6px 12px;font-size:12px;">Ouvrir</a>
-            <button type="button" class="btn-mini-del del-comp-btn" data-id="${c.id}" data-name="${safeName}">Supprimer</button>
+            ${canDelete ? `<button type="button" class="btn-mini-del del-comp-btn" data-id="${c.id}" data-name="${safeName}">Supprimer</button>` : ""}
           </div>
         </div>
       `;
     }).join("");
 
-    competitionsListEl.querySelectorAll(".del-comp-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        deleteCompetition(btn.getAttribute("data-id"), btn.getAttribute("data-name"));
+    if (canDelete) {
+      competitionsListEl.querySelectorAll(".del-comp-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          deleteCompetition(btn.getAttribute("data-id"), btn.getAttribute("data-name"));
+        });
       });
-    });
+    }
   }
 
   function getFilteredBulkPlayers() {
@@ -1167,7 +1259,8 @@ grid-template-columns:1fr;
   bulkSearch.addEventListener("input", renderBulkList);
 
   addBulkBtn.addEventListener("click", async () => {
-    const compId = compSelect.value;
+    if (currentRole !== "admin" && currentRole !== "organizer") return;
+    const compId = getActiveCompetitionId();
     if (!compId) { showMsg("Sélectionnez une compétition.", true); return; }
     if (!selectedBulkIds.size) { showMsg("Cochez au moins un joueur.", true); return; }
 
@@ -1203,7 +1296,7 @@ grid-template-columns:1fr;
 
     const { data, error } = await sb
       .from("players")
-      .select("id, first_name, last_name, club_id, arena_id")
+      .select("id, first_name, last_name, club_id, arena_id, email")
       .order("last_name", { ascending: true });
 
     if (error || !data) return;
@@ -1217,7 +1310,15 @@ grid-template-columns:1fr;
     renderBulkList();
   }
 
-  let competitionsCache = [];
+  async function resolvePlayerIdForUser(user) {
+    if (!sb || !user) return null;
+    if (user.player_id) return user.player_id;
+    if (user.email) {
+      const match = allPlayers.find((p) => (p.email || "").toLowerCase() === String(user.email).toLowerCase());
+      if (match) return match.id;
+    }
+    return null;
+  }
 
   async function loadCompetitions(selectedId = null) {
     if (!sb) return;
@@ -1233,11 +1334,27 @@ grid-template-columns:1fr;
       return;
     }
 
-    competitionsCache = data || [];
+    let list = data || [];
+
+    if (currentRole === "player") {
+      if (activePlayerId) {
+        const { data: myRegs } = await sb
+          .from("registrations")
+          .select("competition_id")
+          .eq("player_id", activePlayerId);
+        const allowedCompIds = new Set((myRegs || []).map((r) => r.competition_id));
+        list = list.filter((c) => allowedCompIds.has(c.id));
+      } else {
+        list = [];
+      }
+    }
+
+    competitionsCache = list;
     renderCompetitionsList(competitionsCache);
 
     if (!competitionsCache.length) {
       compSelect.innerHTML = `<option value="">Aucune compétition</option>`;
+      compSelectPlayer.innerHTML = `<option value="">Aucun tournoi inscrit</option>`;
       registrations = [];
       matches = [];
       updateFormatSuggestions(0);
@@ -1245,10 +1362,21 @@ grid-template-columns:1fr;
       renderMatchesAndRank();
       return;
     }
-    compSelect.innerHTML = competitionsCache.map((c) => `<option value="${c.id}">${c.name}${c.competition_date ? " (" + c.competition_date + ")" : ""}</option>`).join("");
-    if (selectedId) compSelect.value = selectedId;
+
+    const optsHtml = competitionsCache
+      .map((c) => `<option value="${c.id}">${c.name}${c.competition_date ? " (" + c.competition_date + ")" : ""}</option>`)
+      .join("");
+
+    compSelect.innerHTML = optsHtml;
+    compSelectPlayer.innerHTML = optsHtml;
+
+    if (selectedId && competitionsCache.some((c) => c.id === selectedId)) {
+      compSelect.value = selectedId;
+      compSelectPlayer.value = selectedId;
+    }
+
     syncTournamentLinks();
-    await loadTournament(compSelect.value);
+    await loadTournament(getActiveCompetitionId());
   }
 
   async function loadTournament(compId) {
@@ -1282,6 +1410,7 @@ grid-template-columns:1fr;
       rosterEl.innerHTML = `<p class="muted">Aucun joueur inscrit.</p>`;
       return;
     }
+    const canRemove = currentRole === "admin" || currentRole === "organizer";
     rosterEl.innerHTML = registrations.map((r, i) => {
       const p = playersMap[r.player_id] || {};
       const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
@@ -1290,27 +1419,29 @@ grid-template-columns:1fr;
           <span><strong>${i + 1}.</strong> ${name}</span>
           <div style="display:flex;align-items:center;gap:6px;">
             <span class="badge-code">${p.arena_id || "INVITÉ"}</span>
-            <button type="button" class="btn-mini-del del-reg" data-reg-id="${r.id}">✕</button>
+            ${canRemove ? `<button type="button" class="btn-mini-del del-reg" data-reg-id="${r.id}">✕</button>` : ""}
           </div>
         </div>
       `;
     }).join("");
 
-    rosterEl.querySelectorAll(".del-reg").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const regId = btn.getAttribute("data-reg-id");
-        btn.disabled = true;
-        try {
-          const { error } = await sb.from("registrations").delete().eq("id", regId);
-          if (error) throw error;
-          showMsg("Joueur retiré.");
-          await loadTournament(compSelect.value);
-        } catch (err) {
-          showMsg("Erreur suppression : " + (err.message || err), true);
-          btn.disabled = false;
-        }
+    if (canRemove) {
+      rosterEl.querySelectorAll(".del-reg").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const regId = btn.getAttribute("data-reg-id");
+          btn.disabled = true;
+          try {
+            const { error } = await sb.from("registrations").delete().eq("id", regId);
+            if (error) throw error;
+            showMsg("Joueur retiré.");
+            await loadTournament(getActiveCompetitionId());
+          } catch (err) {
+            showMsg("Erreur suppression : " + (err.message || err), true);
+            btn.disabled = false;
+          }
+        });
       });
-    });
+    }
   }
 
   function parseMatch(m) {
@@ -1350,6 +1481,7 @@ grid-template-columns:1fr;
     const uniqueIds = Array.from(new Set(registrations.map((r) => r.player_id).filter(Boolean)));
     const { poolA, poolB } = getPoolsFromIds(uniqueIds);
     const legsGoal = Number(legsSelect.value || 3);
+    const canEditScores = currentRole === "admin" || currentRole === "organizer";
 
     const table = {};
     uniqueIds.forEach((pid) => {
@@ -1376,39 +1508,48 @@ grid-template-columns:1fr;
           else if (s2 > s1) { table[p2Id].wins++; table[p2Id].pts += 3; }
           else { table[p1Id].pts += 1; table[p2Id].pts += 1; }
         }
-        return `
-          <div class="match-card" data-id="${m.id}">
-            <div class="match-players">#${i + 1} ${pName(p1Id)} <span style="color:#64748B;">vs</span> ${pName(p2Id)}</div>
+
+        const scoreControlsHtml = canEditScores
+          ? `
             <div class="score-controls">
               <input type="number" min="0" max="8" class="score-input s1" value="${s1}">
               <span>:</span>
               <input type="number" min="0" max="8" class="score-input s2" value="${s2}">
               <button type="button" class="btn btn-ok save-s" data-id="${m.id}">OK</button>
             </div>
+          `
+          : `<span class="badge-code">${s1} : ${s2}</span>`;
+
+        return `
+          <div class="match-card" data-id="${m.id}">
+            <div class="match-players">#${i + 1} ${pName(p1Id)} <span style="color:#64748B;">vs</span> ${pName(p2Id)}</div>
+            ${scoreControlsHtml}
           </div>
         `;
       }).join("");
 
-      document.querySelectorAll(".save-s").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.getAttribute("data-id");
-          const row = btn.closest(".match-card");
-          const v1 = Number(row.querySelector(".s1").value || 0);
-          const v2 = Number(row.querySelector(".s2").value || 0);
-          const status = (v1 >= legsGoal || v2 >= legsGoal) ? "completed" : "pending";
-          btn.disabled = true;
-          try {
-            const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status }).eq("id", id);
-            if (error) throw error;
-            showMsg("Score enregistré.");
-            await loadTournament(compSelect.value);
-          } catch (err) {
-            showMsg("Erreur score : " + (err.message || err), true);
-          } finally {
-            btn.disabled = false;
-          }
+      if (canEditScores) {
+        document.querySelectorAll(".save-s").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-id");
+            const row = btn.closest(".match-card");
+            const v1 = Number(row.querySelector(".s1").value || 0);
+            const v2 = Number(row.querySelector(".s2").value || 0);
+            const status = (v1 >= legsGoal || v2 >= legsGoal) ? "completed" : "pending";
+            btn.disabled = true;
+            try {
+              const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status }).eq("id", id);
+              if (error) throw error;
+              showMsg("Score enregistré.");
+              await loadTournament(getActiveCompetitionId());
+            } catch (err) {
+              showMsg("Erreur score : " + (err.message || err), true);
+            } finally {
+              btn.disabled = false;
+            }
+          });
         });
-      });
+      }
 
       document.getElementById("k-matches").textContent = `${done} / ${matches.length}`;
       const rankedAll = Object.values(table).sort((a, b) => b.pts - a.pts || b.wins - a.wins);
@@ -1450,7 +1591,8 @@ grid-template-columns:1fr;
   });
 
   genKnockoutBtn.addEventListener("click", async () => {
-    const compId = compSelect.value;
+    if (currentRole !== "admin" && currentRole !== "organizer") return;
+    const compId = getActiveCompetitionId();
     if (!compId) return;
     const qualVal = qualPerPoolSelect.value;
     const qualLimit = qualVal === "all" ? "all" : Number(qualVal || 2);
@@ -1489,6 +1631,7 @@ grid-template-columns:1fr;
   });
 
   createCompBtn.addEventListener("click", async () => {
+    if (currentRole !== "admin") return;
     const name = newCompName.value.trim();
     if (!name) { showMsg("Nom requis.", true); return; }
     const compDate = newCompDate.value || new Date().toISOString().slice(0, 10);
@@ -1514,7 +1657,8 @@ grid-template-columns:1fr;
 
   singleMatchForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const compId = compSelect.value;
+    if (currentRole !== "admin" && currentRole !== "organizer") return;
+    const compId = getActiveCompetitionId();
     const p1 = smP1.value;
     const p2 = smP2.value;
     const s1 = Number(document.getElementById("sm-s1").value || 0);
@@ -1542,7 +1686,8 @@ grid-template-columns:1fr;
 
   guestForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const compId = compSelect.value;
+    if (currentRole !== "admin") return;
+    const compId = getActiveCompetitionId();
     if (!compId) { showMsg("Sélectionnez un tournoi.", true); return; }
     const first = document.getElementById("g-first").value.trim();
     const last = document.getElementById("g-last").value.trim().toUpperCase();
@@ -1570,7 +1715,7 @@ grid-template-columns:1fr;
 
   function buildPairingsByFormat(ids, mode) {
     const rows = [];
-    const compId = compSelect.value;
+    const compId = getActiveCompetitionId();
     if (mode === "pools_2" && ids.length >= 4) {
       const { poolA, poolB } = getPoolsFromIds(ids);
       const addGroup = (g) => {
@@ -1599,12 +1744,12 @@ grid-template-columns:1fr;
   }
 
   genMatchesBtn.addEventListener("click", async () => {
-    const compId = compSelect.value;
+    if (currentRole !== "admin" && currentRole !== "organizer") return;
+    const compId = getActiveCompetitionId();
     if (!compId) return;
     if (registrations.length < 2) { showMsg("Il faut au moins 2 joueurs.", true); return; }
     genMatchesBtn.disabled = true;
     try {
-      // Supprime d'abord les anciens matchs du tournoi pour éviter l'accumulation
       const { error: delErr } = await sb.from("matches").delete().eq("competition_id", compId);
       if (delErr) throw delErr;
 
@@ -1624,33 +1769,67 @@ grid-template-columns:1fr;
   });
 
   compSelect.addEventListener("change", () => {
+    compSelectPlayer.value = compSelect.value;
     syncTournamentLinks();
-    loadTournament(compSelect.value);
+    loadTournament(getActiveCompetitionId());
   });
+
+  compSelectPlayer.addEventListener("change", () => {
+    compSelect.value = compSelectPlayer.value;
+    syncTournamentLinks();
+    loadTournament(getActiveCompetitionId());
+  });
+
   refreshBtn.addEventListener("click", async () => {
     await loadPlayers();
-    await loadCompetitions(compSelect.value || null);
+    await loadCompetitions(getActiveCompetitionId() || null);
     showMsg("Actualisé.");
   });
 
   (async () => {
     try {
       sb = await initClient();
-      const { data: { session }, error } = await sb.auth.getSession();
-      if (error) throw error;
-      if (session && session.user) {
-        sessionBadge.textContent = session.user.email || "Connecté";
+      const arenaSession = getArenaSession();
+      const supabaseSession = await getCurrentSession();
+
+      if (arenaSession) {
+        currentRole = arenaSession.role || "organizer";
+        activePlayerId = arenaSession.player_id || null;
+        sessionBadge.textContent = arenaSession.login_code || arenaSession.label || "Connecté";
+        applyRolePermissions();
         await loadPlayers();
+        if (!activePlayerId && currentRole === "player" && arenaSession.label) {
+          const matchByLabel = allPlayers.find((p) =>
+            `${p.first_name || ""} ${p.last_name || ""}`.trim().toLowerCase() === String(arenaSession.label).toLowerCase()
+          );
+          if (matchByLabel) activePlayerId = matchByLabel.id;
+        }
         await loadCompetitions();
         return;
       }
+
+      if (supabaseSession && supabaseSession.user) {
+        currentRole = "player";
+        sessionBadge.textContent = supabaseSession.user.email || "Joueur";
+        applyRolePermissions();
+        await loadPlayers();
+        activePlayerId = await resolvePlayerIdForUser(supabaseSession.user);
+        await loadCompetitions();
+        return;
+      }
+
       if (isDemo) {
+        currentRole = "demo";
         sessionBadge.textContent = "Mode démo";
+        applyRolePermissions();
         compSelect.innerHTML = `<option value="">Aperçu démo</option>`;
         showBanner("Aperçu démo : connectez-vous pour enregistrer.");
         return;
       }
+
+      currentRole = "guest";
       sessionBadge.textContent = "Non connecté";
+      applyRolePermissions();
       compSelect.innerHTML = `<option value="">Connexion requise</option>`;
       showBanner("Session non active.");
     } catch (err) {
