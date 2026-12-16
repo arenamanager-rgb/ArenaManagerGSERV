@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Arena Manager — Pilotage Tournoi</title>
+<title>Arena Manager — Tournoi</title>
 
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo_icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/logo_icon.png">
@@ -29,11 +29,10 @@ box-sizing:border-box;
 --bg-surface:#0F172A;
 --bg-elevated:#162238;
 --bg-subtle:#1E293B;
---navy:#070D19;
 --primary:#3B82F6;
 --primary-hover:#2563EB;
 --primary-soft:rgba(59,130,246,0.14);
---primary-border:rgba(59,130,246,0.35);
+--primary-border:rgba(59,130,246,0.38);
 --border:rgba(148,163,184,0.16);
 --border-strong:rgba(148,163,184,0.28);
 --text-main:#F8FAFC;
@@ -50,10 +49,10 @@ box-sizing:border-box;
 }
 
 body{
-background:radial-gradient(circle at top right, rgba(37,99,235,0.12), transparent 42%), var(--bg-page);
+background:radial-gradient(circle at top right, rgba(37,99,235,0.14), transparent 45%), var(--bg-page);
 color:var(--text-main);
 font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-line-height:1.5;
+line-height:1.45;
 min-height:100vh;
 font-variant-numeric:tabular-nums;
 }
@@ -75,7 +74,7 @@ display:flex;
 flex-direction:column;
 justify-content:space-between;
 z-index:30;
-transition:transform 0.22s ease;
+transition:transform 0.2s ease;
 }
 
 body.tv-mode .sidebar{
@@ -84,7 +83,7 @@ transform:translateX(-100%);
 
 body.tv-mode .main{
 margin-left:0;
-max-width:1480px;
+max-width:1600px;
 margin-inline:auto;
 }
 
@@ -159,19 +158,20 @@ font-size:14px;
 font-weight:600;
 color:var(--text-muted);
 text-decoration:none;
+border:1px solid transparent;
 transition:all 0.15s ease;
 }
 
 .nav-link:hover, .nav-link.active{
 background:var(--primary-soft);
 color:#93C5FD;
-border:1px solid var(--primary-border);
+border-color:var(--primary-border);
 }
 
 .main{
 margin-left:254px;
-padding:28px 34px 56px;
-transition:margin-left 0.22s ease;
+padding:26px 32px 48px;
+transition:margin-left 0.2s ease;
 }
 
 .topbar{
@@ -180,21 +180,35 @@ justify-content:space-between;
 align-items:center;
 gap:14px;
 flex-wrap:wrap;
-margin-bottom:22px;
+margin-bottom:20px;
 padding-bottom:18px;
 border-bottom:1px solid var(--border);
 }
 
+.header-brand-wrap{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.header-logo-img{
+height:44px;
+width:auto;
+object-fit:contain;
+border-radius:8px;
+}
+
 .topbar h1{
-font-size:26px;
+font-size:24px;
 font-weight:800;
 letter-spacing:-0.02em;
 color:var(--text-main);
 }
 
-.topbar p{
-font-size:13.5px;
+.topbar-meta{
+font-size:13px;
 color:var(--text-muted);
+margin-top:2px;
 }
 
 .header-actions{
@@ -249,7 +263,7 @@ background:var(--bg-subtle);
 background:#1E293B;
 color:#F8FAFC;
 border:1px solid var(--border-strong);
-padding:9px 14px;
+padding:8px 14px;
 }
 
 .btn-dark:hover:not(:disabled){
@@ -259,7 +273,7 @@ background:#334155;
 .btn-primary{
 background:var(--primary);
 color:#FFFFFF;
-padding:9px 15px;
+padding:8px 15px;
 box-shadow:0 4px 14px rgba(59,130,246,0.3);
 }
 
@@ -271,7 +285,7 @@ background:var(--primary-hover);
 background:var(--warn-bg);
 color:#FCD34D;
 border:1px solid rgba(245,158,11,0.35);
-padding:8px 12px;
+padding:7px 12px;
 }
 
 .btn-danger{
@@ -285,8 +299,9 @@ padding:8px 13px;
 background:var(--success);
 color:#052E16;
 font-weight:700;
-padding:5px 11px;
+padding:4px 9px;
 font-size:11.5px;
+border-radius:7px;
 }
 
 .btn-ok:hover:not(:disabled){
@@ -297,10 +312,10 @@ background:#4ADE80;
 background:var(--danger-bg);
 border:1px solid rgba(239,68,68,0.4);
 color:#FECACA;
-padding:12px 16px;
+padding:11px 15px;
 border-radius:12px;
-font-size:13.5px;
-margin-bottom:20px;
+font-size:13px;
+margin-bottom:18px;
 display:none;
 }
 
@@ -313,19 +328,19 @@ font-weight:700;
 display:grid;
 grid-template-columns:repeat(4,1fr);
 gap:14px;
-margin-bottom:22px;
+margin-bottom:18px;
 }
 
 .stat-card{
 background:var(--bg-surface);
 border:1px solid var(--border);
 border-radius:14px;
-padding:16px 18px;
+padding:15px 18px;
 box-shadow:var(--shadow-card);
 }
 
 .stat-label{
-font-size:12px;
+font-size:11.5px;
 font-weight:600;
 color:var(--text-muted);
 text-transform:uppercase;
@@ -333,12 +348,9 @@ letter-spacing:0.04em;
 }
 
 .stat-value{
-font-size:26px;
+font-size:24px;
 font-weight:800;
-margin-top:4px;
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
+margin-top:3px;
 color:var(--text-main);
 }
 
@@ -354,8 +366,8 @@ color:#60A5FA;
 background:var(--bg-surface);
 border:1px solid var(--border);
 border-radius:16px;
-padding:22px 24px;
-margin-bottom:20px;
+padding:20px 22px;
+margin-bottom:18px;
 box-shadow:var(--shadow-card);
 }
 
@@ -365,18 +377,13 @@ justify-content:space-between;
 align-items:center;
 gap:12px;
 flex-wrap:wrap;
-margin-bottom:16px;
+margin-bottom:14px;
 }
 
 .card-header h2{
-font-size:18px;
+font-size:17px;
 font-weight:800;
 color:var(--text-main);
-}
-
-.card-header p{
-font-size:13px;
-color:var(--text-muted);
 }
 
 .toolbar{
@@ -410,6 +417,60 @@ font-family:'Inter', sans-serif;
 font-size:13px;
 }
 
+/* Panneau Têtes de série */
+.seeds-drawer{
+margin-top:14px;
+padding-top:14px;
+border-top:1px solid var(--border);
+display:none;
+}
+
+.seeds-drawer.open{
+display:block;
+}
+
+.seeds-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+gap:8px;
+margin-top:10px;
+max-height:240px;
+overflow-y:auto;
+padding-right:4px;
+}
+
+.seed-item{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+background:var(--bg-elevated);
+border:1px solid var(--border);
+border-radius:9px;
+padding:7px 10px;
+font-size:12.5px;
+}
+
+.seed-item span{
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+font-weight:600;
+color:var(--text-main);
+}
+
+.seed-in{
+width:54px;
+padding:4px 6px;
+border-radius:6px;
+border:1px solid var(--border-strong);
+background:var(--bg-page);
+color:var(--text-main);
+text-align:center;
+font-weight:700;
+font-size:12px;
+}
+
 .grid-2{
 display:grid;
 grid-template-columns:1fr 1fr;
@@ -420,7 +481,7 @@ gap:18px;
 background:var(--bg-elevated);
 border:1px solid var(--border);
 border-radius:14px;
-padding:16px;
+padding:15px;
 }
 
 .pool-box.done{
@@ -433,17 +494,16 @@ display:flex;
 justify-content:space-between;
 align-items:center;
 gap:8px;
-margin-bottom:12px;
-padding-bottom:10px;
+margin-bottom:10px;
+padding-bottom:9px;
 border-bottom:1px solid var(--border);
 }
 
 .badge{
-padding:3px 9px;
+padding:2px 8px;
 border-radius:999px;
 font-size:11px;
 font-weight:700;
-letter-spacing:0.02em;
 }
 
 .badge-open{
@@ -464,6 +524,15 @@ color:#C7D2FE;
 border:1px solid rgba(129,140,248,0.35);
 }
 
+.badge-seed{
+background:var(--primary);
+color:#FFFFFF;
+font-size:10px;
+padding:1px 6px;
+border-radius:5px;
+margin-right:5px;
+}
+
 .section-sublabel{
 font-size:11px;
 font-weight:700;
@@ -481,115 +550,184 @@ gap:8px;
 flex-wrap:wrap;
 background:var(--bg-surface);
 border:1px solid var(--border);
-border-radius:10px;
-padding:9px 12px;
-margin-bottom:7px;
-font-size:13.5px;
+border-radius:9px;
+padding:8px 11px;
+margin-bottom:6px;
+font-size:13px;
 }
 
 .match-row.finished{
 background:rgba(15,23,42,0.55);
-opacity:0.84;
+opacity:0.86;
 border-style:dashed;
 }
 
 .score-controls{
 display:flex;
 align-items:center;
-gap:6px;
+gap:5px;
 flex-shrink:0;
 }
 
 .score-in{
-width:46px;
-padding:5px 4px;
-border-radius:7px;
+width:44px;
+padding:4px;
+border-radius:6px;
 border:1px solid var(--border-strong);
 background:var(--bg-page);
 color:var(--text-main);
 text-align:center;
 font-weight:700;
-font-size:12.5px;
+font-size:12px;
 }
 
-.ko-round-bar{
+/* Arbre éliminatoire complet avec connecteurs */
+.bracket-toolbar{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:10px;
 flex-wrap:wrap;
+margin-bottom:14px;
+padding:10px 14px;
 background:var(--bg-elevated);
 border:1px solid var(--border);
-border-radius:12px;
-padding:10px 14px;
-margin-bottom:14px;
+border-radius:11px;
 }
 
-.ko-grid{
-display:grid;
-grid-template-columns:repeat(auto-fill, minmax(265px, 1fr));
-gap:12px;
+.bracket-viewport{
+overflow-x:auto;
+padding-bottom:12px;
 }
 
-.ko-card{
-background:var(--bg-elevated);
-border:1px solid var(--border-strong);
-border-radius:12px;
-padding:11px 13px;
+.bracket-tree{
+display:flex;
+align-items:stretch;
+gap:34px;
+min-width:max-content;
+padding:6px 4px;
+}
+
+.bracket-col{
+width:260px;
 display:flex;
 flex-direction:column;
-justify-content:space-between;
-min-height:114px;
 }
 
-.ko-card.bye-card{
+.bracket-col-title{
+font-size:12px;
+font-weight:800;
+text-transform:uppercase;
+letter-spacing:0.04em;
+color:#93C5FD;
+background:var(--bg-elevated);
+border:1px solid var(--primary-border);
+border-radius:8px;
+padding:7px 10px;
+text-align:center;
+margin-bottom:12px;
+}
+
+.bracket-col-matches{
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:space-around;
+gap:14px;
+}
+
+.b-card{
+position:relative;
+background:var(--bg-elevated);
+border:1.5px solid var(--border-strong);
+border-radius:10px;
+padding:8px 10px;
+box-shadow:var(--shadow-card);
+}
+
+.b-card.bye{
 background:rgba(30,27,75,0.35);
 border-style:dashed;
 border-color:rgba(129,140,248,0.45);
 }
 
-.ko-player{
+.b-card.done{
+border-color:rgba(34,197,94,0.5);
+}
+
+.bracket-col:not(:last-child) .b-card::after{
+content:"";
+position:absolute;
+right:-18px;
+top:50%;
+width:18px;
+height:2px;
+background:var(--border-strong);
+}
+
+.bracket-col:not(:first-child) .b-card::before{
+content:"";
+position:absolute;
+left:-18px;
+top:50%;
+width:18px;
+height:2px;
+background:var(--border-strong);
+}
+
+.b-head{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:8px;
-padding:3px 0;
-font-size:13px;
+font-size:10.5px;
+font-weight:700;
+color:var(--text-muted);
+margin-bottom:5px;
 }
 
-.ko-player span{
+.b-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:6px;
+padding:3px 0;
+font-size:12.5px;
+}
+
+.b-name{
 white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
+max-width:175px;
 }
 
-.ko-player.win{
+.b-row.winner .b-name{
 font-weight:800;
 color:#4ADE80;
 }
 
-.ko-foot{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-top:8px;
-padding-top:6px;
-border-top:1px solid var(--border);
-font-size:11.5px;
+.b-row.empty .b-name{
 color:var(--text-muted);
+font-style:italic;
+}
+
+.b-foot{
+display:flex;
+justify-content:flex-end;
+margin-top:6px;
+padding-top:5px;
+border-top:1px solid var(--border);
 }
 
 .champion-banner{
-margin-top:16px;
+margin-top:14px;
 background:var(--success-bg);
 border:1.5px solid var(--success);
-border-radius:14px;
-padding:14px 18px;
+border-radius:12px;
+padding:12px 16px;
 display:flex;
-justify-content:space-between;
 align-items:center;
-gap:12px;
-flex-wrap:wrap;
+justify-content:space-between;
 }
 
 table{
@@ -597,7 +735,7 @@ width:100%;
 border-collapse:collapse;
 font-size:13px;
 background:var(--bg-surface);
-border-radius:10px;
+border-radius:8px;
 overflow:hidden;
 }
 
@@ -606,12 +744,12 @@ text-align:left;
 font-size:11px;
 text-transform:uppercase;
 color:var(--text-muted);
-padding:9px 8px;
+padding:8px;
 border-bottom:1px solid var(--border);
 }
 
 td{
-padding:9px 8px;
+padding:8px;
 border-bottom:1px solid var(--border);
 color:var(--text-main);
 }
@@ -629,7 +767,7 @@ margin-left:6px;
 
 .toast{
 margin-top:10px;
-padding:10px 13px;
+padding:9px 13px;
 border-radius:9px;
 font-size:13px;
 font-weight:500;
@@ -651,8 +789,25 @@ border:1px solid rgba(239,68,68,0.35);
 }
 
 .muted{
-font-size:13.5px;
+font-size:13px;
 color:var(--text-muted);
+}
+
+.sidebar-footer{
+padding-top:14px;
+border-top:1px solid var(--border);
+display:flex;
+align-items:center;
+gap:10px;
+font-size:12px;
+color:var(--text-muted);
+}
+
+.sidebar-footer img{
+width:24px;
+height:24px;
+object-fit:contain;
+border-radius:6px;
 }
 
 @media(max-width:1080px){
@@ -683,7 +838,7 @@ grid-template-columns:1fr;
 <aside class="sidebar">
 <div>
 <div class="brand">
-<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager"></div>
+<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager" onerror="this.src='/assets/logo_icon.png'"></div>
 <div>
 <div class="brand-name">Arena Manager</div>
 <div class="brand-tag">by GSERV</div>
@@ -693,9 +848,14 @@ grid-template-columns:1fr;
 <ul class="nav-menu">
 <li><a href="dashboard.html" class="nav-link">🏆 Tous les tournois</a></li>
 <li><a href="#sec-stage" class="nav-link active">⚡ Poules &amp; Tableau</a></li>
-<li><a href="#sec-ranking" class="nav-link">📈 Classement &amp; Suite</a></li>
+<li><a href="#sec-ranking" class="nav-link">📈 Classements</a></li>
 <li><a href="players.html" class="nav-link">🎯 Joueurs &amp; Résultats</a></li>
 </ul>
+</div>
+
+<div class="sidebar-footer">
+<img src="/assets/logo_icon.png" alt="GSERV">
+<span>Arena Manager • GSERV</span>
 </div>
 </aside>
 
@@ -703,7 +863,7 @@ grid-template-columns:1fr;
 
 <div class="top-logo-bar">
 <div class="brand">
-<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager"></div>
+<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager" onerror="this.src='/assets/logo_icon.png'"></div>
 <div>
 <div class="brand-name">Arena Manager</div>
 <div class="brand-tag">by GSERV</div>
@@ -713,19 +873,19 @@ grid-template-columns:1fr;
 </div>
 
 <header class="topbar">
-<div style="display:flex;align-items:center;gap:14px;">
-<img src="/assets/logo.png" alt="Logo Arena Manager" style="height:44px;width:auto;object-fit:contain;display:none;" id="header-full-logo" onload="this.style.display='block'">
+<div class="header-brand-wrap">
+<img src="/assets/logo.png" alt="Arena Manager" class="header-logo-img" id="header-full-logo" onerror="this.src='/assets/logo_icon_blanc.png'">
 <div>
-<h1 id="t-title">Tournoi en cours</h1>
-<p id="t-sub">Pilotage des poules, manches et qualification</p>
+<h1 id="t-title">Tournoi</h1>
+<div class="topbar-meta" id="t-sub">—</div>
 </div>
 </div>
 
 <div class="header-actions">
-<span id="session-badge" class="user-pill">Vérification...</span>
-<a href="dashboard.html" class="btn btn-white">← Tous les tournois</a>
+<span id="session-badge" class="user-pill">...</span>
+<a href="dashboard.html" class="btn btn-white">← Tournois</a>
 <button type="button" id="reload-btn" class="btn btn-white">↻ Actualiser</button>
-<button type="button" id="tv-btn" class="btn btn-dark">⛶ Affichage</button>
+<button type="button" id="tv-btn" class="btn btn-dark">⛶ Plein écran</button>
 <button type="button" id="logout-btn" class="btn btn-danger">Déconnexion</button>
 </div>
 </header>
@@ -734,7 +894,7 @@ grid-template-columns:1fr;
 
 <section class="stats-grid">
 <div class="stat-card highlight">
-<div class="stat-label">Joueurs inscrits</div>
+<div class="stat-label">Inscrits</div>
 <div class="stat-value" id="k-players">0</div>
 </div>
 <div class="stat-card">
@@ -754,26 +914,26 @@ grid-template-columns:1fr;
 <section class="card">
 <div class="toolbar">
 <div class="controls-row">
-<label class="field-label" for="view-mode">Phase / Format :</label>
+<label class="field-label" for="view-mode">Phase :</label>
 <select id="view-mode" class="select">
 <option value="pools_2">Poules (A &amp; B)</option>
-<option value="knockout">Élimination directe (Tableau final)</option>
+<option value="knockout">Tableau final</option>
 <option value="round_robin">Championnat</option>
 </select>
 
-<label class="field-label" for="legs-win">Manches victorieuses :</label>
+<label class="field-label" for="legs-win">Manches :</label>
 <select id="legs-win" class="select">
-<option value="1">1 manche gagnante</option>
-<option value="2">2 manches gagnantes</option>
-<option value="3" selected>3 manches gagnantes</option>
-<option value="4">4 manches gagnantes</option>
-<option value="5">5 manches gagnantes</option>
-<option value="6">6 manches gagnantes</option>
-<option value="7">7 manches gagnantes</option>
-<option value="8">8 manches gagnantes</option>
+<option value="1">1 gagnante</option>
+<option value="2">2 gagnantes</option>
+<option value="3" selected>3 gagnantes</option>
+<option value="4">4 gagnantes</option>
+<option value="5">5 gagnantes</option>
+<option value="6">6 gagnantes</option>
+<option value="7">7 gagnantes</option>
+<option value="8">8 gagnantes</option>
 </select>
 
-<label class="field-label" for="pool-filter">Aller sur :</label>
+<label class="field-label" for="pool-filter">Filtre :</label>
 <select id="pool-filter" class="select">
 <option value="ALL">Toutes les poules</option>
 <option value="A">Poule A</option>
@@ -782,27 +942,34 @@ grid-template-columns:1fr;
 </div>
 
 <div class="controls-row">
-<label class="field-label" for="qual-top">Sortie par poule :</label>
+<label class="field-label" for="qual-top">Qualifiés / poule :</label>
 <select id="qual-top" class="select">
-<option value="1">Top 1 (gain de temps / retard)</option>
+<option value="1">Top 1</option>
 <option value="2" selected>Top 2</option>
 <option value="3">Top 3</option>
 <option value="4">Top 4</option>
-<option value="999">Tous les inscrits (KO direct / BYE)</option>
+<option value="999">Tous (KO direct)</option>
 </select>
-<button type="button" id="next-btn" class="btn btn-primary">🏆 Générer le tour suivant</button>
+<button type="button" id="toggle-seeds-btn" class="btn btn-white">🎯 Têtes de série</button>
+<button type="button" id="next-btn" class="btn btn-primary">🏆 Générer le tableau</button>
 </div>
 </div>
+
+<div id="seeds-drawer" class="seeds-drawer">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+<strong style="font-size:13px;">Têtes de série (1 = TDS #1, vide = non classé)</strong>
+<button type="button" id="clear-seeds-btn" class="btn btn-white" style="padding:4px 10px;font-size:12px;">Réinitialiser</button>
+</div>
+<div id="seeds-list" class="seeds-grid"></div>
+</div>
+
 <div id="msg" class="toast"></div>
 </section>
 
 <section id="sec-stage" class="card">
 <div class="card-header">
-<div>
 <h2 id="stage-heading">Poules &amp; Matchs</h2>
-<p id="stage-sub">Chaque poule dispose de son encart et de son bouton de validation</p>
-</div>
-<button type="button" id="save-all-scores-btn" class="btn btn-dark">💾 Enregistrer tous les scores</button>
+<button type="button" id="save-all-scores-btn" class="btn btn-dark">💾 Enregistrer les scores</button>
 </div>
 <div id="stage-content">
 <p class="muted">Chargement...</p>
@@ -811,13 +978,10 @@ grid-template-columns:1fr;
 
 <section id="sec-ranking" class="card">
 <div class="card-header">
-<div>
-<h2>Classement par poule</h2>
-<p>Mis à jour automatiquement selon les manches validées (uniquement sur les matchs de poule)</p>
-</div>
+<h2>Classements de poule</h2>
 </div>
 <div id="ranking-content">
-<p class="muted">En attente de résultats...</p>
+<p class="muted">—</p>
 </div>
 </section>
 
@@ -841,9 +1005,12 @@ grid-template-columns:1fr;
   const qualTopEl = document.getElementById("qual-top");
   const nextBtn = document.getElementById("next-btn");
   const saveAllScoresBtn = document.getElementById("save-all-scores-btn");
+  const toggleSeedsBtn = document.getElementById("toggle-seeds-btn");
+  const clearSeedsBtn = document.getElementById("clear-seeds-btn");
+  const seedsDrawer = document.getElementById("seeds-drawer");
+  const seedsListEl = document.getElementById("seeds-list");
 
   const stageHeadingEl = document.getElementById("stage-heading");
-  const stageSubEl = document.getElementById("stage-sub");
   const stageContentEl = document.getElementById("stage-content");
   const rankingContentEl = document.getElementById("ranking-content");
 
@@ -861,9 +1028,11 @@ grid-template-columns:1fr;
   let regs = [];
   let matches = [];
   const validated = new Set();
+  const seedsMap = {};
   let lastPools = [];
   let knockoutIds = new Set();
-  let selectedRound = null;
+  let bracketScope = "ALL";
+  let activeRoundFilter = 1;
 
   function showMsg(text, isError = false) {
     msgEl.textContent = text;
@@ -871,7 +1040,7 @@ grid-template-columns:1fr;
   }
 
   function showBanner(text) {
-    banner.innerHTML = `${text} <a href="${loginUrl}">Se connecter</a> ou <a href="dashboard.html">Retour aux tournois</a>.`;
+    banner.innerHTML = `${text} <a href="${loginUrl}">Connexion</a> • <a href="dashboard.html">Tournois</a>`;
     banner.style.display = "block";
   }
 
@@ -902,6 +1071,16 @@ grid-template-columns:1fr;
     window.location.href = loginUrl;
   });
 
+  toggleSeedsBtn.addEventListener("click", () => {
+    seedsDrawer.classList.toggle("open");
+    renderSeedsDrawer();
+  });
+
+  clearSeedsBtn.addEventListener("click", () => {
+    Object.keys(seedsMap).forEach((k) => delete seedsMap[k]);
+    renderSeedsDrawer();
+  });
+
   function nextPowerOfTwo(n) {
     let p = 1;
     while (p < n) p *= 2;
@@ -916,14 +1095,19 @@ grid-template-columns:1fr;
     if (remaining === 4) return "1/8 de finale";
     if (remaining === 5) return "1/16 de finale";
     if (remaining === 6) return "1/32 de finale";
-    if (remaining === 7) return "1/64 de finale";
     return `Tour ${r}`;
   }
 
-  function pName(id, isByeSlot = false) {
-    if (!id) return isByeSlot ? "BYE (Exempt)" : "En attente";
+  function pName(id, fallbackLabel = "En attente") {
+    if (!id) return fallbackLabel;
     const p = playersMap[id];
     return p ? `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur" : "Joueur";
+  }
+
+  function isKnockoutMatch(m) {
+    if (m.stage_type === "knockout") return true;
+    if (m.stage_type === "pool" || m.stage_type === "round_robin") return false;
+    return Boolean(Number(m.round_number) > 1 || m.bracket_slot || m.is_bye || knockoutIds.has(String(m.id)));
   }
 
   function parseMatch(m) {
@@ -931,36 +1115,33 @@ grid-template-columns:1fr;
     const p2Id = m.player2_id || m.away_player_id || m.player_b_id || null;
     const s1 = Number(m.score1 ?? m.home_score ?? m.player1_score ?? 0);
     const s2 = Number(m.score2 ?? m.away_score ?? m.player2_score ?? 0);
-    const isBye = Boolean(m.is_bye) || Boolean((p1Id && !p2Id) || (!p1Id && p2Id));
-    return { p1Id, p2Id, s1, s2, isBye };
+    const r = Number(m.round_number || 1);
+    const isBye = isKnockoutMatch(m) && r === 1 && (Boolean(m.is_bye) || Boolean((p1Id && !p2Id) || (!p1Id && p2Id)));
+    return { p1Id, p2Id, s1, s2, isBye, round: r };
   }
 
   function getWinnerId(m, legsGoal) {
     if (!m) return null;
     const { p1Id, p2Id, s1, s2, isBye } = parseMatch(m);
     if (isBye) return p1Id || p2Id || null;
+    if (!p1Id || !p2Id) return null;
     if (s1 >= legsGoal && s1 > s2) return p1Id;
     if (s2 >= legsGoal && s2 > s1) return p2Id;
     return null;
   }
 
   function isMatchFinished(m, legsGoal) {
-    const { s1, s2, isBye } = parseMatch(m);
-    return isBye || m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
-  }
-
-  function isKnockoutMatch(m) {
-    if (!m) return false;
-    if (m.stage_type === "knockout") return true;
-    if (Boolean(Number(m.round_number) > 1 || m.bracket_slot || m.is_bye || knockoutIds.has(String(m.id)))) return true;
-    return false;
+    const { p1Id, p2Id, s1, s2, isBye } = parseMatch(m);
+    if (isBye) return true;
+    if (!p1Id || !p2Id) return false;
+    return m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
   }
 
   function splitPoolAndKnockoutMatches() {
     const sortedByOrder = [...matches].sort((a, b) => {
-      const ra = Number(a.round_number || 0);
-      const rb = Number(b.round_number || 0);
-      if (ra && rb && ra !== rb) return ra - rb;
+      const ra = Number(a.round_number || 1);
+      const rb = Number(b.round_number || 1);
+      if (ra !== rb) return ra - rb;
       const ia = Number(a.match_index ?? 999999);
       const ib = Number(b.match_index ?? 999999);
       if (ia !== ib) return ia - ib;
@@ -975,16 +1156,34 @@ grid-template-columns:1fr;
     };
   }
 
-  function buildSeededSlots(playerIds, bracketSize) {
-    const slots = new Array(bracketSize).fill(null);
-    const step = bracketSize / Math.max(1, playerIds.length);
-    const used = new Set();
+  function standardSeedPositions(bracketSize) {
+    let rounds = [1];
+    while (rounds.length < bracketSize) {
+      const next = [];
+      const sum = rounds.length * 2 + 1;
+      for (const s of rounds) {
+        next.push(s);
+        next.push(sum - s);
+      }
+      rounds = next;
+    }
+    return rounds;
+  }
 
-    playerIds.forEach((pid, i) => {
-      let pos = Math.min(bracketSize - 1, Math.floor(i * step));
-      while (used.has(pos)) pos = (pos + 1) % bracketSize;
-      used.add(pos);
-      slots[pos] = pid;
+  function buildFederalSlots(playerIds, bracketSize) {
+    const ordered = [...playerIds].sort((a, b) => {
+      const sa = Number(seedsMap[a] || 9999);
+      const sb = Number(seedsMap[b] || 9999);
+      return sa - sb;
+    });
+
+    const positions = standardSeedPositions(bracketSize);
+    const slots = new Array(bracketSize).fill(null);
+
+    positions.forEach((seedRank, slotIndex) => {
+      if (seedRank <= ordered.length) {
+        slots[slotIndex] = ordered[seedRank - 1];
+      }
     });
 
     return slots;
@@ -992,17 +1191,17 @@ grid-template-columns:1fr;
 
   async function generateFullBracketWithByes(playerIds, legsGoal) {
     const cleanIds = Array.from(new Set(playerIds.filter(Boolean)));
-    if (cleanIds.length < 2) throw new Error("Il faut au moins 2 joueurs qualifiés.");
+    if (cleanIds.length < 2) throw new Error("2 joueurs minimum.");
 
     const size = nextPowerOfTwo(cleanIds.length);
     const totalRounds = Math.log2(size);
-    const seeded = buildSeededSlots(cleanIds, size);
+    const seededSlots = buildFederalSlots(cleanIds, size);
 
     const rowsToInsert = [];
 
     for (let mIdx = 0; mIdx < size / 2; mIdx++) {
-      const p1 = seeded[mIdx * 2] || null;
-      const p2 = seeded[mIdx * 2 + 1] || null;
+      const p1 = seededSlots[mIdx * 2] || null;
+      const p2 = seededSlots[mIdx * 2 + 1] || null;
       const isBye = Boolean(p1 && !p2) || Boolean(!p1 && p2);
 
       rowsToInsert.push({
@@ -1012,6 +1211,8 @@ grid-template-columns:1fr;
         match_index: mIdx,
         player1_id: p1,
         player2_id: p2,
+        seed1: p1 ? (Number(seedsMap[p1]) || null) : null,
+        seed2: p2 ? (Number(seedsMap[p2]) || null) : null,
         score1: isBye && p1 ? legsGoal : 0,
         score2: isBye && p2 ? legsGoal : 0,
         status: isBye ? "completed" : "pending",
@@ -1029,6 +1230,8 @@ grid-template-columns:1fr;
           match_index: mIdx,
           player1_id: null,
           player2_id: null,
+          seed1: null,
+          seed2: null,
           score1: 0,
           score2: 0,
           status: "pending",
@@ -1039,8 +1242,8 @@ grid-template-columns:1fr;
 
     const { data: inserted, error } = await sb.from("matches").insert(rowsToInsert).select("id");
     if (error) {
-      const fallbackRows = rowsToInsert.map(({ stage_type, round_number, match_index, is_bye, ...rest }) => rest);
-      const { data: fbIns, error: fbErr } = await sb.from("matches").insert(fallbackRows).select("id");
+      const minimalRows = rowsToInsert.map(({ stage_type, round_number, match_index, is_bye, seed1, seed2, ...rest }) => rest);
+      const { data: fbIns, error: fbErr } = await sb.from("matches").insert(minimalRows).select("id");
       if (fbErr) throw fbErr;
       knockoutIds = new Set((fbIns || []).map((r) => String(r.id)));
     } else {
@@ -1052,12 +1255,11 @@ grid-template-columns:1fr;
 
   async function propagateBracketWinners(legsGoal) {
     const { koMatches } = splitPoolAndKnockoutMatches();
-    const withRounds = koMatches.filter((m) => Number(m.round_number) > 0);
-    if (!withRounds.length) return;
+    if (!koMatches.length) return;
 
     const byRound = {};
-    withRounds.forEach((m) => {
-      const r = Number(m.round_number);
+    koMatches.forEach((m) => {
+      const r = Number(m.round_number || 1);
       if (!byRound[r]) byRound[r] = [];
       byRound[r].push(m);
     });
@@ -1072,20 +1274,46 @@ grid-template-columns:1fr;
 
       for (const m of currMatches) {
         const winnerId = getWinnerId(m, legsGoal);
-        if (!winnerId) continue;
-
         const idx = Number(m.match_index || 0);
         const targetMatch = nextMatches[Math.floor(idx / 2)];
         if (!targetMatch) continue;
 
         const isFirstSlot = idx % 2 === 0;
         const currentVal = isFirstSlot ? targetMatch.player1_id : targetMatch.player2_id;
-        if (currentVal !== winnerId) {
-          const patch = isFirstSlot ? { player1_id: winnerId } : { player2_id: winnerId };
+        const nextVal = winnerId || null;
+
+        if (currentVal !== nextVal) {
+          const patch = isFirstSlot
+            ? { player1_id: nextVal, seed1: nextVal ? (Number(seedsMap[nextVal]) || null) : null }
+            : { player2_id: nextVal, seed2: nextVal ? (Number(seedsMap[nextVal]) || null) : null };
           await sb.from("matches").update(patch).eq("id", targetMatch.id);
         }
       }
     }
+  }
+
+  function renderSeedsDrawer() {
+    const regIds = Array.from(new Set(regs.map((r) => r.player_id).filter(Boolean)));
+    const ids = regIds.length ? regIds : Object.keys(playersMap);
+    if (!ids.length) {
+      seedsListEl.innerHTML = `<span class="muted">Aucun joueur inscrit.</span>`;
+      return;
+    }
+    seedsListEl.innerHTML = ids.map((pid) => `
+      <div class="seed-item">
+        <span title="${pName(pid)}">${pName(pid)}</span>
+        <input type="number" min="1" max="512" placeholder="TDS" class="seed-in" data-pid="${pid}" value="${seedsMap[pid] || ""}">
+      </div>
+    `).join("");
+
+    seedsListEl.querySelectorAll(".seed-in").forEach((inp) => {
+      inp.addEventListener("change", () => {
+        const pid = inp.dataset.pid;
+        const val = Number(inp.value);
+        if (val >= 1) seedsMap[pid] = val;
+        else delete seedsMap[pid];
+      });
+    });
   }
 
   function matchScoreHtml(m, locked, legsGoal) {
@@ -1094,8 +1322,10 @@ grid-template-columns:1fr;
     return `
       <div class="match-row ${done ? "finished" : ""}" data-id="${m.id}">
         <span>
-          <strong>${pName(p1Id, isBye)}</strong> <span style="color:#94A3B8;">vs</span> <strong>${pName(p2Id, isBye)}</strong>
-          ${isBye ? `<span class="badge badge-bye" style="margin-left:6px;">BYE auto</span>` : (done ? `<span class="badge badge-done" style="margin-left:6px;">Terminé</span>` : `<span class="badge badge-open" style="margin-left:6px;">À jouer</span>`)}
+          <strong>${pName(p1Id, isBye ? "BYE" : "En attente")}</strong>
+          <span style="color:#94A3B8;">vs</span>
+          <strong>${pName(p2Id, isBye ? "BYE" : "En attente")}</strong>
+          ${isBye ? `<span class="badge badge-bye" style="margin-left:6px;">BYE</span>` : (done ? `<span class="badge badge-done" style="margin-left:6px;">Terminé</span>` : `<span class="badge badge-open" style="margin-left:6px;">À jouer</span>`)}
         </span>
         <div class="score-controls">
           <input type="number" min="0" max="99" class="score-in s1" value="${s1}" ${(locked || isBye) ? "disabled" : ""}>
@@ -1120,7 +1350,7 @@ grid-template-columns:1fr;
         try {
           const { error } = await sb.from("matches").update({ score1: s1, score2: s2, status }).eq("id", id);
           if (error) throw error;
-          showMsg(`Score enregistré (${s1}-${s2}) • Objectif : ${legsGoal} manche(s) gagnante(s).`);
+          showMsg(`Score enregistré (${s1}-${s2})`);
           await loadData();
         } catch (err) {
           showMsg("Erreur : " + (err.message || err), true);
@@ -1158,18 +1388,18 @@ grid-template-columns:1fr;
           updatedCount++;
         }
       }
-      showMsg(updatedCount ? `${updatedCount} score(s) enregistré(s) d'un coup.` : "Aucun score modifié.");
+      showMsg(updatedCount ? `${updatedCount} score(s) enregistré(s).` : "Aucune modification.");
       await loadData();
     } catch (err) {
-      showMsg("Erreur enregistrement groupé : " + (err.message || err), true);
+      showMsg("Erreur : " + (err.message || err), true);
     } finally {
       saveAllScoresBtn.disabled = false;
     }
   });
 
-  function renderKnockoutView(koMatches, legsGoal) {
+  function renderKnockoutTree(koMatches, legsGoal) {
     if (!koMatches.length) {
-      return `<p class="muted">Aucun tableau éliminatoire généré. Validez vos poules (ou choisissez « Tous les inscrits (KO direct / BYE) ») puis cliquez sur « 🏆 Générer le tour suivant ».</p>`;
+      return `<p class="muted">Aucun tableau généré.</p>`;
     }
 
     const roundsMap = {};
@@ -1179,75 +1409,99 @@ grid-template-columns:1fr;
       roundsMap[r].push(m);
     });
 
-    const roundNums = Object.keys(roundsMap).map(Number).sort((a, b) => a - b);
-    const totalRounds = Math.max(roundNums[roundNums.length - 1] || 1, 1);
+    const allRounds = Object.keys(roundsMap).map(Number).sort((a, b) => a - b);
+    const totalRounds = Math.max(allRounds[allRounds.length - 1] || 1, 1);
 
-    if (!selectedRound || !roundNums.includes(selectedRound)) {
-      selectedRound = roundNums[0];
+    if (!allRounds.includes(activeRoundFilter)) {
+      activeRoundFilter = allRounds[0];
     }
 
-    const activeMatches = (roundsMap[selectedRound] || []).sort(
-      (a, b) => Number(a.match_index || 0) - Number(b.match_index || 0)
-    );
+    const visibleRounds = bracketScope === "ACTIVE"
+      ? allRounds.filter((r) => r === activeRoundFilter || r === activeRoundFilter + 1)
+      : allRounds;
 
-    const byeCount = activeMatches.filter((m) => parseMatch(m).isBye).length;
-    const finalRoundMatches = roundsMap[totalRounds] || [];
-    const champId = finalRoundMatches[0] ? getWinnerId(finalRoundMatches[0], legsGoal) : null;
+    const finalMatch = (roundsMap[totalRounds] || [])[0];
+    const champId = finalMatch ? getWinnerId(finalMatch, legsGoal) : null;
 
-    const roundOptionsHtml = roundNums.map((r) => {
-      const count = (roundsMap[r] || []).length;
-      return `<option value="${r}" ${r === selectedRound ? "selected" : ""}>${roundLabel(r, totalRounds)} (${count} match${count > 1 ? "s" : ""})</option>`;
-    }).join("");
+    const roundSelectorHtml = allRounds.map((r) =>
+      `<option value="${r}" ${r === activeRoundFilter ? "selected" : ""}>${roundLabel(r, totalRounds)}</option>`
+    ).join("");
 
-    const cardsHtml = activeMatches.map((m, idx) => {
-      const { p1Id, p2Id, s1, s2, isBye } = parseMatch(m);
-      const winId = getWinnerId(m, legsGoal);
-      const w1 = winId && winId === p1Id;
-      const w2 = winId && winId === p2Id;
-      const canEdit = !isBye && Boolean(p1Id || p2Id);
+    const colsHtml = visibleRounds.map((r) => {
+      const roundMatches = (roundsMap[r] || []).sort(
+        (a, b) => Number(a.match_index || 0) - Number(b.match_index || 0)
+      );
+
+      const cards = roundMatches.map((m, idx) => {
+        const { p1Id, p2Id, s1, s2, isBye } = parseMatch(m);
+        const winId = getWinnerId(m, legsGoal);
+        const w1 = winId && winId === p1Id;
+        const w2 = winId && winId === p2Id;
+        const canEdit = !isBye && Boolean(p1Id && p2Id);
+        const seed1 = m.seed1 || seedsMap[p1Id];
+        const seed2 = m.seed2 || seedsMap[p2Id];
+
+        return `
+          <div class="b-card ${isBye ? "bye" : (winId ? "done" : "")}" data-id="${m.id}">
+            <div class="b-head">
+              <span>#${idx + 1}</span>
+              <span>${isBye ? "BYE" : (winId ? "Validé" : (canEdit ? "À jouer" : "En attente"))}</span>
+            </div>
+
+            <div class="b-row ${w1 ? "winner" : (!p1Id ? "empty" : "")}">
+              <span class="b-name" title="${pName(p1Id, isBye ? "BYE" : "En attente")}">
+                ${seed1 ? `<span class="badge-seed">#${seed1}</span>` : ""}${pName(p1Id, isBye ? "BYE" : "En attente")}
+              </span>
+              <input type="number" min="0" max="99" class="score-in s1" value="${s1}" ${canEdit ? "" : "disabled"}>
+            </div>
+
+            <div class="b-row ${w2 ? "winner" : (!p2Id ? "empty" : "")}">
+              <span class="b-name" title="${pName(p2Id, isBye ? "BYE" : "En attente")}">
+                ${seed2 ? `<span class="badge-seed">#${seed2}</span>` : ""}${pName(p2Id, isBye ? "BYE" : "En attente")}
+              </span>
+              <input type="number" min="0" max="99" class="score-in s2" value="${s2}" ${canEdit ? "" : "disabled"}>
+            </div>
+
+            ${canEdit ? `
+              <div class="b-foot">
+                <button type="button" class="btn btn-ok save-m" data-id="${m.id}">OK</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
 
       return `
-        <div class="ko-card ${isBye ? "bye-card" : ""}" data-id="${m.id}">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span style="font-size:11px;font-weight:800;color:#60A5FA;">${roundLabel(selectedRound, totalRounds)} #${idx + 1}</span>
-            ${isBye ? `<span class="badge badge-bye">BYE</span>` : (winId ? `<span class="badge badge-done">Qualifié</span>` : `<span class="badge badge-open">À jouer</span>`)}
-          </div>
-
-          <div class="ko-player ${w1 ? "win" : ""}">
-            <span title="${pName(p1Id, isBye)}">${pName(p1Id, isBye)}</span>
-            <input type="number" min="0" max="99" class="score-in s1" value="${s1}" ${canEdit ? "" : "disabled"}>
-          </div>
-
-          <div class="ko-player ${w2 ? "win" : ""}">
-            <span title="${pName(p2Id, isBye)}">${pName(p2Id, isBye)}</span>
-            <input type="number" min="0" max="99" class="score-in s2" value="${s2}" ${canEdit ? "" : "disabled"}>
-          </div>
-
-          <div class="ko-foot">
-            <span>${winId ? `Vainqueur : ${pName(winId)}` : "En attente"}</span>
-            <button type="button" class="btn btn-ok save-m" data-id="${m.id}" ${canEdit ? "" : "disabled"}>OK</button>
-          </div>
+        <div class="bracket-col">
+          <div class="bracket-col-title">${roundLabel(r, totalRounds)} (${roundMatches.length})</div>
+          <div class="bracket-col-matches">${cards}</div>
         </div>
       `;
     }).join("");
 
     return `
-      <div class="ko-round-bar">
+      <div class="bracket-toolbar">
         <div class="controls-row">
-          <label class="field-label" for="round-selector">Tour affiché :</label>
-          <select id="round-selector" class="select">${roundOptionsHtml}</select>
-          <span class="muted">${activeMatches.length} duel(s) • ${byeCount} BYE automatique(s) sur ce tour</span>
+          <label class="field-label" for="bracket-scope">Affichage arbre :</label>
+          <select id="bracket-scope" class="select">
+            <option value="ALL" ${bracketScope === "ALL" ? "selected" : ""}>Arbre complet</option>
+            <option value="ACTIVE" ${bracketScope === "ACTIVE" ? "selected" : ""}>Tour en cours + Tour suivant</option>
+          </select>
+
+          ${bracketScope === "ACTIVE" ? `
+            <label class="field-label" for="active-round-sel">Tour :</label>
+            <select id="active-round-sel" class="select">${roundSelectorHtml}</select>
+          ` : ""}
         </div>
       </div>
 
-      <div class="ko-grid">${cardsHtml}</div>
+      <div class="bracket-viewport">
+        <div class="bracket-tree">${colsHtml}</div>
+      </div>
 
       ${champId ? `
         <div class="champion-banner">
-          <div>
-            <div style="font-size:12px;font-weight:800;color:#86EFAC;text-transform:uppercase;">Vainqueur du tournoi</div>
-            <div style="font-size:20px;font-weight:800;color:#F8FAFC;">🏆 ${pName(champId)}</div>
-          </div>
+          <strong style="font-size:16px;color:#86EFAC;">🏆 Vainqueur du tournoi : ${pName(champId)}</strong>
         </div>
       ` : ""}
     `;
@@ -1275,14 +1529,12 @@ grid-template-columns:1fr;
       const doneMatches = matches.filter((m) => isMatchFinished(m, legsGoal)).length;
       document.getElementById("k-matches").textContent = `${doneMatches} / ${matches.length}`;
 
-      const strictlyPoolMatches = poolMatches.filter((m) => !isKnockoutMatch(m));
-
       const rawPools = ids.length >= 4
         ? [
             { key: "A", label: "Poule A", playerIds: ids.filter((_, idx) => idx % 2 === 0) },
             { key: "B", label: "Poule B", playerIds: ids.filter((_, idx) => idx % 2 === 1) }
           ]
-        : [{ key: "ALL", label: "Rencontres du tournoi", playerIds: ids }];
+        : [{ key: "ALL", label: "Championnat", playerIds: ids }];
 
       const assignedMatchIds = new Set();
 
@@ -1293,7 +1545,7 @@ grid-template-columns:1fr;
           stats[pid] = { id: pid, name: pName(pid), played: 0, wins: 0, diff: 0, pts: 0 };
         });
 
-        const pMatches = strictlyPoolMatches.filter((m) => {
+        const pMatches = poolMatches.filter((m) => {
           const { p1Id, p2Id } = parseMatch(m);
           const matchInPool = (pSet.has(p1Id) && pSet.has(p2Id)) || rawPools.length === 1;
           if (matchInPool) assignedMatchIds.add(String(m.id));
@@ -1319,11 +1571,11 @@ grid-template-columns:1fr;
         return { ...pool, pendingMatches, completedMatches, standings, isDone: validated.has(pool.key) };
       });
 
-      const orphanPoolMatches = strictlyPoolMatches.filter((m) => !assignedMatchIds.has(String(m.id)));
+      const orphanPoolMatches = poolMatches.filter((m) => !assignedMatchIds.has(String(m.id)));
       if (orphanPoolMatches.length) {
         lastPools.push({
           key: "EXTRA",
-          label: "Autres matchs / Croisements",
+          label: "Autres rencontres",
           playerIds: [],
           pendingMatches: orphanPoolMatches.filter((m) => !isMatchFinished(m, legsGoal)),
           completedMatches: orphanPoolMatches.filter((m) => isMatchFinished(m, legsGoal)),
@@ -1334,28 +1586,25 @@ grid-template-columns:1fr;
 
       if (mode === "knockout") {
         document.getElementById("k-validated").textContent = `${koMatches.length} match(s)`;
-        stageHeadingEl.textContent = "Tableau final — Élimination directe";
-        stageSubEl.textContent = `Arbre puissance de 2 avec BYE automatiques • Classements de poule figés sur la phase de poules`;
-        stageContentEl.innerHTML = renderKnockoutView(koMatches, legsGoal);
+        stageHeadingEl.textContent = "Tableau final";
+        stageContentEl.innerHTML = renderKnockoutTree(koMatches, legsGoal);
       } else {
-        stageHeadingEl.textContent = mode === "pools_2" ? "Poules & Rencontres" : "Rencontres du championnat";
-        stageSubEl.textContent = "Saisissez les scores puis cliquez sur OK ou sur « Enregistrer tous les scores »";
-
+        stageHeadingEl.textContent = mode === "pools_2" ? "Poules & Matchs" : "Rencontres";
         const valCount = lastPools.filter((p) => p.isDone).length;
         document.getElementById("k-validated").textContent = `${valCount} / ${lastPools.length}`;
 
-        if (!strictlyPoolMatches.length) {
-          stageContentEl.innerHTML = `<p class="muted">Aucun match de poule trouvé pour ce tournoi. Vérifiez que les matchs ont bien été générés ou cliquez sur « 🏆 Générer le tour suivant » pour lancer un tableau éliminatoire.</p>`;
+        if (!poolMatches.length) {
+          stageContentEl.innerHTML = `<p class="muted">Aucun match de poule.</p>`;
         } else {
           const visible = lastPools.filter((p) => poolFilterEl.value === "ALL" || p.key === poolFilterEl.value || p.key === "ALL" || p.key === "EXTRA");
 
           stageContentEl.innerHTML = `<div class="grid-2">` + visible.map((pool) => {
             const todoHtml = pool.pendingMatches.length
               ? pool.pendingMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
-              : `<p class="muted" style="margin-bottom:8px;">Aucun match en attente dans cet encart.</p>`;
+              : `<p class="muted" style="margin-bottom:6px;">Terminé</p>`;
 
             const doneHtml = pool.completedMatches.length
-              ? `<div class="section-sublabel">Matchs terminés (${pool.completedMatches.length})</div>` +
+              ? `<div class="section-sublabel">Terminés (${pool.completedMatches.length})</div>` +
                 pool.completedMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
               : "";
 
@@ -1365,12 +1614,12 @@ grid-template-columns:1fr;
                   <div>
                     <strong style="font-size:15px;">${pool.label}</strong>
                     <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}" style="margin-left:8px;">
-                      ${pool.isDone ? "✓ Poule validée" : "● En cours"}
+                      ${pool.isDone ? "Validée" : "En cours"}
                     </span>
                   </div>
                   ${pool.key !== "EXTRA" ? `
                     <button type="button" class="btn ${pool.isDone ? "btn-warn" : "btn-dark"} val-btn" data-key="${pool.key}">
-                      ${pool.isDone ? "Déverrouiller" : "Valider la poule"}
+                      ${pool.isDone ? "Déverrouiller" : "Valider"}
                     </button>
                   ` : ""}
                 </div>
@@ -1388,7 +1637,7 @@ grid-template-columns:1fr;
         rankingContentEl.innerHTML = `<div class="grid-2">` + poolsWithStandings.map((pool) => `
           <div class="pool-box">
             <div class="pool-head">
-              <strong>Classement — ${pool.label}</strong>
+              <strong>${pool.label}</strong>
               <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}">${pool.isDone ? "Validé" : "Provisoire"}</span>
             </div>
             <table>
@@ -1409,16 +1658,25 @@ grid-template-columns:1fr;
           </div>
         `).join("") + `</div>`;
       } else {
-        rankingContentEl.innerHTML = `<p class="muted">En attente de joueurs ou de résultats de poule...</p>`;
+        rankingContentEl.innerHTML = `<p class="muted">—</p>`;
       }
 
-      const roundSel = document.getElementById("round-selector");
-      if (roundSel) {
-        roundSel.addEventListener("change", () => {
-          selectedRound = Number(roundSel.value);
+      const scopeSel = document.getElementById("bracket-scope");
+      if (scopeSel) {
+        scopeSel.addEventListener("change", () => {
+          bracketScope = scopeSel.value;
           render();
         });
       }
+
+      const roundSel = document.getElementById("active-round-sel");
+      if (roundSel) {
+        roundSel.addEventListener("change", () => {
+          activeRoundFilter = Number(roundSel.value);
+          render();
+        });
+      }
+
       bindSaveButtons();
       document.querySelectorAll(".val-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1428,16 +1686,15 @@ grid-template-columns:1fr;
         });
       });
     } catch (err) {
-      showBanner("Erreur d'affichage : " + (err && err.message ? err.message : err));
+      showBanner("Erreur : " + (err && err.message ? err.message : err));
     }
   }
 
   async function loadData() {
     hideBanner();
     if (!compId) {
-      document.getElementById("t-title").textContent = "Aucun tournoi sélectionné";
-      document.getElementById("t-sub").textContent = "Ouvrez un tournoi depuis la liste sur dashboard.html.";
-      stageContentEl.innerHTML = `<p class="muted">Aucun tournoi sélectionné.</p>`;
+      document.getElementById("t-title").textContent = "Aucun tournoi";
+      stageContentEl.innerHTML = `<p class="muted">—</p>`;
       return;
     }
 
@@ -1446,7 +1703,7 @@ grid-template-columns:1fr;
       if (compErr) throw compErr;
       if (comp) {
         document.getElementById("t-title").textContent = comp.name || "Tournoi";
-        document.getElementById("t-sub").textContent = `Date : ${comp.competition_date || "—"} • Statut : ${comp.status || "en cours"}`;
+        document.getElementById("t-sub").textContent = `${comp.competition_date || "—"} • ${comp.status || "en cours"}`;
       }
 
       const { data: pData, error: pErr } = await sb.from("players").select("*");
@@ -1464,16 +1721,18 @@ grid-template-columns:1fr;
 
       const legsGoal = Number(legsWinEl.value || 3);
       const { koMatches } = splitPoolAndKnockoutMatches();
-      if (koMatches.some((m) => Number(m.round_number) > 0)) {
+      if (koMatches.length) {
         await propagateBracketWinners(legsGoal);
         const { data: mRefreshed } = await sb.from("matches").select("*").eq("competition_id", compId);
         matches = mRefreshed || matches;
       }
 
+      if (seedsDrawer.classList.contains("open")) {
+        renderSeedsDrawer();
+      }
       render();
     } catch (err) {
-      showBanner("Erreur de chargement Supabase : " + (err && err.message ? err.message : err));
-      stageContentEl.innerHTML = `<p class="muted">Impossible de charger les données de ce tournoi.</p>`;
+      showBanner("Erreur Supabase : " + (err && err.message ? err.message : err));
     }
   }
 
@@ -1497,12 +1756,12 @@ grid-template-columns:1fr;
     } else if (donePools.length === 1) {
       qualifiedIds = donePools[0].standings.slice(0, qualTop).map((s) => s.id);
     } else {
-      showMsg("Validez d'abord au moins une poule, ou sélectionnez « Tous les inscrits (KO direct / BYE) ».", true);
+      showMsg("Validez au moins une poule ou sélectionnez « Tous (KO direct) ».", true);
       return;
     }
 
     if (qualifiedIds.length < 2) {
-      showMsg("Il faut au moins 2 joueurs qualifiés pour générer le tableau éliminatoire.", true);
+      showMsg("2 joueurs minimum requis.", true);
       return;
     }
 
@@ -1514,15 +1773,14 @@ grid-template-columns:1fr;
       }
 
       await generateFullBracketWithByes(qualifiedIds, legsGoal);
-      selectedRound = 1;
+      activeRoundFilter = 1;
       viewModeEl.value = "knockout";
 
       const size = nextPowerOfTwo(qualifiedIds.length);
-      const byeTotal = size - qualifiedIds.length;
-      showMsg(`Tableau généré (${qualifiedIds.length} joueurs → grille ${size} places, ${byeTotal} BYE automatiques).`);
+      showMsg(`Tableau généré (${qualifiedIds.length} joueurs • grille ${size}).`);
       await loadData();
     } catch (err) {
-      showMsg("Erreur génération tableau : " + (err.message || err), true);
+      showMsg("Erreur : " + (err.message || err), true);
     } finally {
       nextBtn.disabled = false;
     }
@@ -1538,7 +1796,7 @@ grid-template-columns:1fr;
     try {
       sb = await initClient();
       const { data: { session } } = await sb.auth.getSession();
-      sessionBadge.textContent = session && session.user ? (session.user.email || "Connecté") : "Mode public";
+      sessionBadge.textContent = session && session.user ? (session.user.email || "Connecté") : "Public";
       await loadData();
     } catch (err) {
       sessionBadge.textContent = "Erreur";
