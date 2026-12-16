@@ -40,6 +40,8 @@ box-sizing:border-box;
 --success-bg:#F0FDF4;
 --danger:#DC2626;
 --danger-bg:#FEF2F2;
+--amber:#D97706;
+--amber-bg:#FFFBEB;
 --shadow-sm:0 1px 3px rgba(15,23,42,0.04), 0 1px 2px rgba(15,23,42,0.03);
 }
 
@@ -323,7 +325,7 @@ color:var(--text-muted);
 }
 
 .stat-value{
-font-size:26px;
+font-size:24px;
 font-weight:800;
 margin-top:4px;
 white-space:nowrap;
@@ -546,6 +548,42 @@ font-size:11px;
 font-weight:700;
 }
 
+.badge-target{
+background:#EEF2FF;
+color:#1D4ED8;
+padding:2px 8px;
+border-radius:999px;
+font-size:11px;
+font-weight:700;
+}
+
+.badge-status{
+padding:2px 8px;
+border-radius:999px;
+font-size:11px;
+font-weight:700;
+}
+
+.status-waiting{
+background:#F1F5F9;
+color:#475569;
+}
+
+.status-called{
+background:var(--amber-bg);
+color:#B45309;
+}
+
+.status-playing{
+background:var(--primary-soft);
+color:var(--primary);
+}
+
+.status-done{
+background:var(--success-bg);
+color:#15803D;
+}
+
 .match-card{
 display:flex;
 justify-content:space-between;
@@ -559,15 +597,31 @@ padding:11px 14px;
 margin-bottom:8px;
 }
 
+.match-main{
+display:flex;
+flex-direction:column;
+gap:4px;
+}
+
 .match-players{
 font-size:14px;
 font-weight:700;
+}
+
+.match-meta{
+display:flex;
+align-items:center;
+gap:6px;
+flex-wrap:wrap;
+font-size:12px;
+color:var(--text-muted);
 }
 
 .score-controls{
 display:flex;
 align-items:center;
 gap:6px;
+flex-wrap:wrap;
 }
 
 .score-input{
@@ -578,6 +632,15 @@ border:1px solid #CBD5E1;
 background:var(--bg-surface);
 text-align:center;
 font-weight:700;
+}
+
+.status-select{
+padding:6px 8px;
+border-radius:7px;
+border:1px solid #CBD5E1;
+background:var(--bg-surface);
+font-size:12px;
+font-weight:600;
 }
 
 .pool-block{
@@ -594,6 +657,9 @@ font-weight:800;
 margin-bottom:8px;
 display:flex;
 justify-content:space-between;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
 }
 
 table{
@@ -728,8 +794,8 @@ grid-template-columns:1fr;
 <div class="stat-value" id="k-leader">—</div>
 </div>
 <div class="stat-card">
-<div class="stat-label">Statut</div>
-<div class="stat-value" id="k-status">Prêt</div>
+<div class="stat-label">Timing / Durée</div>
+<div class="stat-value" id="k-timing">1h15 / poule</div>
 </div>
 </section>
 
@@ -748,8 +814,8 @@ grid-template-columns:1fr;
 <section id="sec-setup-card" class="card">
 <div class="card-header">
 <div>
-<h2>Tournoi &amp; Inscriptions</h2>
-<p>Sélection du tournoi, inscriptions et format</p>
+<h2>Tournoi, Discipline &amp; Inscriptions</h2>
+<p>Type de cible, timing, inscriptions et format</p>
 </div>
 <button type="button" id="toggle-setup-btn" class="btn btn-soft role-admin-only">+ Nouveau tournoi / Invité</button>
 </div>
@@ -786,6 +852,24 @@ grid-template-columns:1fr;
 <select id="comp-select" class="select">
 <option value="">Chargement...</option>
 </select>
+
+<div class="row-2" style="margin-bottom:10px;">
+<div>
+<label class="field-label" for="darts-mode-select">Type de fléchettes</label>
+<select id="darts-mode-select" class="select" style="margin-bottom:0;">
+<option value="trad" selected>Traditionnelles (avec scoreur)</option>
+<option value="electro">Électroniques (sans scoreur)</option>
+</select>
+</div>
+<div>
+<label class="field-label" for="match-duration-select">Timing par match</label>
+<select id="match-duration-select" class="select" style="margin-bottom:0;">
+<option value="12">12 min / match (~1h15 / poule)</option>
+<option value="15">15 min / match</option>
+<option value="20">20 min / match</option>
+</select>
+</div>
+</div>
 
 <div class="bulk-box">
 <div class="bulk-toolbar">
@@ -857,8 +941,8 @@ grid-template-columns:1fr;
 <section id="sec-matches" class="card">
 <div class="card-header">
 <div>
-<h2>Matchs &amp; Scores</h2>
-<p id="matches-subtitle">Rencontres et résultats</p>
+<h2>Matchs, Appel &amp; Scores</h2>
+<p id="matches-subtitle">Cibles, scoreurs et saisie des résultats</p>
 </div>
 </div>
 
@@ -892,8 +976,8 @@ grid-template-columns:1fr;
 <section id="sec-rank" class="card">
 <div class="card-header">
 <div>
-<h2>Classements &amp; Sortie de poule</h2>
-<p>Poules et qualification</p>
+<h2>Poules &amp; Classements</h2>
+<p>1 poule = 1 cible · Goal-average G - P</p>
 </div>
 </div>
 
@@ -945,6 +1029,8 @@ grid-template-columns:1fr;
   const compSelect = document.getElementById("comp-select");
   const compSelectPlayer = document.getElementById("comp-select-player");
   const playerCompSelector = document.getElementById("player-comp-selector");
+  const dartsModeSelect = document.getElementById("darts-mode-select");
+  const matchDurationSelect = document.getElementById("match-duration-select");
 
   const newCompName = document.getElementById("new-comp-name");
   const newCompDate = document.getElementById("new-comp-date");
@@ -980,18 +1066,28 @@ grid-template-columns:1fr;
 
   let sb = null;
   let loginUrl = "index.html";
-  let currentRole = "guest"; // 'admin' | 'organizer' | 'player' | 'demo' | 'guest'
+  let currentRole = "guest";
   let activePlayerId = null;
   let allPlayers = [];
   let playersMap = {};
   let clubsMap = {};
   let registrations = [];
   let matches = [];
+  let matchCallMeta = {};
   let selectedFormat = "pools_2";
   let selectedBulkIds = new Set();
   let lastPoolA = [];
   let lastPoolB = [];
   let competitionsCache = [];
+
+  const POOL_OF_4_ROTATION = [
+    { aIdx: 0, bIdx: 2, refIdx: 1 },
+    { aIdx: 1, bIdx: 3, refIdx: 0 },
+    { aIdx: 0, bIdx: 3, refIdx: 2 },
+    { aIdx: 1, bIdx: 2, refIdx: 3 },
+    { aIdx: 0, bIdx: 1, refIdx: 2 },
+    { aIdx: 2, bIdx: 3, refIdx: 0 }
+  ];
 
   newCompDate.value = new Date().toISOString().slice(0, 10);
 
@@ -1006,23 +1102,26 @@ grid-template-columns:1fr;
     return compSelect.value || "";
   }
 
+  function updateTimingBadge() {
+    const mins = Number(matchDurationSelect.value || 12);
+    const pool4Mins = mins * 6;
+    const h = Math.floor(pool4Mins / 60);
+    const m = pool4Mins % 60;
+    const poolLabel = h > 0 ? `${h}h${String(m).padStart(2, "0")}` : `${m} min`;
+    document.getElementById("k-timing").textContent = `${mins}m / ~${poolLabel}`;
+  }
+
   function applyRolePermissions() {
     const isAdmin = currentRole === "admin";
     const isStaff = currentRole === "admin" || currentRole === "organizer";
     const isPlayer = currentRole === "player";
 
     roleBadge.style.display = "inline-flex";
-    if (isAdmin) {
-      roleBadge.textContent = "Admin";
-    } else if (currentRole === "organizer") {
-      roleBadge.textContent = "Organisateur";
-    } else if (isPlayer) {
-      roleBadge.textContent = "Joueur";
-    } else if (currentRole === "demo") {
-      roleBadge.textContent = "Démo";
-    } else {
-      roleBadge.textContent = "Invité";
-    }
+    if (isAdmin) roleBadge.textContent = "Admin";
+    else if (currentRole === "organizer") roleBadge.textContent = "Organisateur";
+    else if (isPlayer) roleBadge.textContent = "Joueur";
+    else if (currentRole === "demo") roleBadge.textContent = "Démo";
+    else roleBadge.textContent = "Invité";
 
     document.querySelectorAll(".role-admin-only").forEach((el) => {
       el.classList.toggle("hidden-by-role", !isAdmin);
@@ -1036,21 +1135,20 @@ grid-template-columns:1fr;
 
     if (isPlayer) {
       competitionsSubtitle.textContent = "Tournois auxquels vous êtes inscrit";
-      matchesSubtitle.textContent = "Vos rencontres et résultats";
-    } else if (currentRole === "organizer") {
-      competitionsSubtitle.textContent = "Pilotage des tournois en cours";
-      matchesSubtitle.textContent = "Saisie des scores";
-    } else if (isAdmin) {
-      competitionsSubtitle.textContent = "Gestion complète des tournois";
-      matchesSubtitle.textContent = "Saisie et gestion des rencontres";
+      matchesSubtitle.textContent = "Vos rencontres, cibles et résultats";
+    } else {
+      competitionsSubtitle.textContent = "1 poule = 1 cible · Accès aux tournois";
+      matchesSubtitle.textContent = "Appel par cible, scoreurs (Trad) et saisie des scores";
     }
   }
 
   function syncTournamentLinks() {
     const id = getActiveCompetitionId();
     const legs = Number(legsSelect.value || 3);
+    const modeDarts = dartsModeSelect.value || "trad";
+    const dur = Number(matchDurationSelect.value || 12);
     openTournamentLink.href = id
-      ? `tournament.html?id=${encodeURIComponent(id)}&legs=${legs}&mode=${encodeURIComponent(selectedFormat)}`
+      ? `tournament.html?id=${encodeURIComponent(id)}&legs=${legs}&mode=${encodeURIComponent(selectedFormat)}&darts=${encodeURIComponent(modeDarts)}&dur=${dur}`
       : "tournament.html";
   }
 
@@ -1068,14 +1166,14 @@ grid-template-columns:1fr;
       const other = count - half;
       formatSuggestionTitle.textContent = `Suggestions pour ${count} joueurs :`;
       options = [
-        { mode: "pools_2", label: `2 Poules (${half} + ${other})` },
+        { mode: "pools_2", label: `2 Poules (${half} + ${other}) · Cible 1 & 2` },
         { mode: "round_robin", label: `Championnat (${(count * (count - 1)) / 2} matchs)` },
         { mode: "knockout", label: "Élimination directe" }
       ];
     } else if (count > 12) {
       formatSuggestionTitle.textContent = `Suggestions pour ${count} joueurs :`;
       options = [
-        { mode: "pools_2", label: "2 Poules équilibrées" },
+        { mode: "pools_2", label: "2 Poules équilibrées · Cible 1 & 2" },
         { mode: "knockout", label: "Élimination directe" },
         { mode: "round_robin", label: "Championnat complet" }
       ];
@@ -1152,22 +1250,13 @@ grid-template-columns:1fr;
     if (!ok) return;
 
     const { error: mErr } = await sb.from("matches").delete().eq("competition_id", compId);
-    if (mErr) {
-      showMsg("Erreur suppression matchs : " + mErr.message, true);
-      return;
-    }
+    if (mErr) { showMsg("Erreur suppression matchs : " + mErr.message, true); return; }
 
     const { error: rErr } = await sb.from("registrations").delete().eq("competition_id", compId);
-    if (rErr) {
-      showMsg("Erreur suppression inscrits : " + rErr.message, true);
-      return;
-    }
+    if (rErr) { showMsg("Erreur suppression inscrits : " + rErr.message, true); return; }
 
     const { error: cErr } = await sb.from("competitions").delete().eq("id", compId);
-    if (cErr) {
-      showMsg("Erreur suppression tournoi : " + cErr.message, true);
-      return;
-    }
+    if (cErr) { showMsg("Erreur suppression tournoi : " + cErr.message, true); return; }
 
     showMsg(`Tournoi « ${compName} » supprimé.`);
     await loadCompetitions();
@@ -1183,6 +1272,8 @@ grid-template-columns:1fr;
     }
 
     const legs = Number(legsSelect.value || 3);
+    const modeDarts = dartsModeSelect.value || "trad";
+    const dur = Number(matchDurationSelect.value || 12);
     const canDelete = currentRole === "admin";
     competitionsListEl.innerHTML = list.map((c) => {
       const safeName = (c.name || "Tournoi").replace(/"/g, "&quot;");
@@ -1193,7 +1284,7 @@ grid-template-columns:1fr;
             <span class="muted" style="margin-left:8px;">${c.competition_date || ""}</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <a href="tournament.html?id=${encodeURIComponent(c.id)}&legs=${legs}&mode=${encodeURIComponent(selectedFormat)}" class="btn btn-dark" style="padding:6px 12px;font-size:12px;">Ouvrir</a>
+            <a href="tournament.html?id=${encodeURIComponent(c.id)}&legs=${legs}&mode=${encodeURIComponent(selectedFormat)}&darts=${encodeURIComponent(modeDarts)}&dur=${dur}" class="btn btn-dark" style="padding:6px 12px;font-size:12px;">Ouvrir</a>
             ${canDelete ? `<button type="button" class="btn-mini-del del-comp-btn" data-id="${c.id}" data-name="${safeName}">Supprimer</button>` : ""}
           </div>
         </div>
@@ -1379,6 +1470,65 @@ grid-template-columns:1fr;
     await loadTournament(getActiveCompetitionId());
   }
 
+  function enrichMatchMetadata(uniqueIds, mList) {
+    const { poolA, poolB } = getPoolsFromIds(uniqueIds);
+    const poolSetA = new Set(poolA);
+    const poolSetB = new Set(poolB);
+    const dur = Number(matchDurationSelect.value || 12);
+    const metaMap = {};
+
+    let idxA = 0;
+    let idxB = 0;
+    let idxGen = 0;
+
+    mList.forEach((m, i) => {
+      const p1 = m.player1_id || m.home_player_id || m.player_a_id || null;
+      const p2 = m.player2_id || m.away_player_id || m.player_b_id || null;
+
+      let poolLabel = "Tableau";
+      let targetNum = 1;
+      let rotStep = idxGen;
+      let poolPlayers = uniqueIds;
+
+      if (selectedFormat === "pools_2" && poolSetA.has(p1) && poolSetA.has(p2)) {
+        poolLabel = "Poule 1";
+        targetNum = 1;
+        rotStep = idxA++;
+        poolPlayers = poolA;
+      } else if (selectedFormat === "pools_2" && poolSetB.has(p1) && poolSetB.has(p2)) {
+        poolLabel = "Poule 2";
+        targetNum = 2;
+        rotStep = idxB++;
+        poolPlayers = poolB;
+      } else {
+        targetNum = (idxGen % 4) + 1;
+        rotStep = idxGen++;
+      }
+
+      let refereeId = null;
+      if (poolPlayers.length === 4 && rotStep < POOL_OF_4_ROTATION.length) {
+        refereeId = poolPlayers[POOL_OF_4_ROTATION[rotStep].refIdx] || null;
+      } else {
+        const candidates = uniqueIds.filter((id) => id !== p1 && id !== p2);
+        if (candidates.length) {
+          refereeId = candidates[i % candidates.length];
+        }
+      }
+
+      const etaMins = rotStep * dur;
+      metaMap[m.id] = {
+        poolLabel,
+        targetNum,
+        refereeId,
+        etaMins,
+        callStatus: m.call_status || (m.status === "completed" ? "done" : "waiting"),
+        calledAt: m.called_at || null
+      };
+    });
+
+    return metaMap;
+  }
+
   async function loadTournament(compId) {
     if (!sb || !compId) return;
     await loadPlayers();
@@ -1399,6 +1549,9 @@ grid-template-columns:1fr;
     const { data: mData } = await sb.from("matches").select("*").eq("competition_id", compId);
     matches = mData || [];
 
+    const uniqueIds = Array.from(new Set(registrations.map((r) => r.player_id).filter(Boolean)));
+    matchCallMeta = enrichMatchMetadata(uniqueIds, matches);
+
     renderRoster();
     renderMatchesAndRank();
   }
@@ -1416,7 +1569,7 @@ grid-template-columns:1fr;
       const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
       return `
         <div class="roster-item">
-          <span><strong>${i + 1}.</strong> ${name}</span>
+          <span><strong>#${i + 1}</strong> ${name}</span>
           <div style="display:flex;align-items:center;gap:6px;">
             <span class="badge-code">${p.arena_id || "INVITÉ"}</span>
             ${canRemove ? `<button type="button" class="btn-mini-del del-reg" data-reg-id="${r.id}">✕</button>` : ""}
@@ -1457,19 +1610,26 @@ grid-template-columns:1fr;
     return p ? (`${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur") : "Joueur";
   }
 
-  function renderPoolTable(title, rows, qualLimit) {
+  function renderPoolTable(title, targetNum, rows, qualLimit) {
+    const mins = Number(matchDurationSelect.value || 12);
+    const pool4Mins = mins * 6;
+    const h = Math.floor(pool4Mins / 60);
+    const m = pool4Mins % 60;
+    const timingText = h > 0 ? `${h}h${String(m).padStart(2, "0")}` : `${m} min`;
+
     return `
       <div class="pool-block">
         <div class="pool-title">
-          <span>${title}</span>
-          <span class="badge-code">${rows.length}</span>
+          <span>${title} · <span class="badge-target">Cible ${targetNum}</span></span>
+          <span class="muted" style="font-size:11.5px;">Timing estimé : ~${timingText}</span>
         </div>
         <table>
-          <thead><tr><th>#</th><th>Joueur</th><th>J</th><th>V</th><th>Pts</th></tr></thead>
+          <thead><tr><th>#</th><th>Joueur</th><th>J</th><th>G</th><th>GA</th><th>Pts</th></tr></thead>
           <tbody>
             ${rows.map((st, i) => {
               const isQual = qualLimit === "all" || i < qualLimit;
-              return `<tr><td>${i + 1}</td><td>${st.name}${isQual ? `<span class="qual-tag">Qualifié</span>` : ""}</td><td>${st.played}</td><td>${st.wins}</td><td><strong>${st.pts}</strong></td></tr>`;
+              const gaText = st.ga > 0 ? `+${st.ga}` : `${st.ga}`;
+              return `<tr><td>${i + 1}</td><td>${st.name}${isQual ? `<span class="qual-tag">Qualifié</span>` : ""}</td><td>${st.played}</td><td>${st.wins}</td><td>${gaText}</td><td><strong>${st.pts}</strong></td></tr>`;
             }).join("")}
           </tbody>
         </table>
@@ -1481,11 +1641,15 @@ grid-template-columns:1fr;
     const uniqueIds = Array.from(new Set(registrations.map((r) => r.player_id).filter(Boolean)));
     const { poolA, poolB } = getPoolsFromIds(uniqueIds);
     const legsGoal = Number(legsSelect.value || 3);
-    const canEditScores = currentRole === "admin" || currentRole === "organizer";
+    const isTrad = (dartsModeSelect.value || "trad") === "trad";
+    const canEdit = currentRole === "admin" || currentRole === "organizer";
+    const canScore = currentRole === "admin" || currentRole === "organizer" || (currentRole === "player" && isTrad);
+
+    matchCallMeta = enrichMatchMetadata(uniqueIds, matches);
 
     const table = {};
     uniqueIds.forEach((pid) => {
-      table[pid] = { id: pid, name: pName(pid), played: 0, wins: 0, pts: 0 };
+      table[pid] = { id: pid, name: pName(pid), played: 0, wins: 0, ga: 0, pts: 0 };
     });
 
     let done = 0;
@@ -1496,39 +1660,96 @@ grid-template-columns:1fr;
     } else {
       matchesEl.innerHTML = matches.map((m, i) => {
         const { p1Id, p2Id, s1, s2 } = parseMatch(m);
-        if (p1Id && !table[p1Id]) table[p1Id] = { id: p1Id, name: pName(p1Id), played: 0, wins: 0, pts: 0 };
-        if (p2Id && !table[p2Id]) table[p2Id] = { id: p2Id, name: pName(p2Id), played: 0, wins: 0, pts: 0 };
+        const meta = matchCallMeta[m.id] || { poolLabel: "Poules", targetNum: 1, refereeId: null, etaMins: 0, callStatus: "waiting", calledAt: null };
+        if (p1Id && !table[p1Id]) table[p1Id] = { id: p1Id, name: pName(p1Id), played: 0, wins: 0, ga: 0, pts: 0 };
+        if (p2Id && !table[p2Id]) table[p2Id] = { id: p2Id, name: pName(p2Id), played: 0, wins: 0, ga: 0, pts: 0 };
 
-        const isDone = (s1 >= legsGoal || s2 >= legsGoal) || (s1 > 0 || s2 > 0) || m.status === "completed" || m.status === "finished";
+        const isDone = (s1 >= legsGoal || s2 >= legsGoal) || m.status === "completed" || m.status === "finished";
         if (isDone) done++;
         if (table[p1Id] && table[p2Id] && isDone) {
           table[p1Id].played++;
           table[p2Id].played++;
-          if (s1 > s2) { table[p1Id].wins++; table[p1Id].pts += 3; }
-          else if (s2 > s1) { table[p2Id].wins++; table[p2Id].pts += 3; }
-          else { table[p1Id].pts += 1; table[p2Id].pts += 1; }
+          table[p1Id].ga += (s1 - s2);
+          table[p2Id].ga += (s2 - s1);
+          if (s1 > s2) { table[p1Id].wins++; table[p1Id].pts += 1; }
+          else if (s2 > s1) { table[p2Id].wins++; table[p2Id].pts += 1; }
         }
 
-        const scoreControlsHtml = canEditScores
+        const effectiveCall = isDone ? "done" : meta.callStatus;
+        const statusLabels = {
+          waiting: { text: "En attente", cls: "status-waiting" },
+          called: { text: "Appelé", cls: "status-called" },
+          playing: { text: "En cours", cls: "status-playing" },
+          done: { text: "Terminé", cls: "status-done" }
+        };
+        const stInfo = statusLabels[effectiveCall] || statusLabels.waiting;
+
+        const refHtml = isTrad && meta.refereeId
+          ? `<span>· <strong>Scoreur :</strong> ${pName(meta.refereeId)}</span>`
+          : "";
+        const callTimeHtml = meta.calledAt ? `<span>· Appelé à ${meta.calledAt}</span>` : `<span>· +${meta.etaMins} min</span>`;
+
+        const statusControlHtml = canEdit
+          ? `
+            <select class="status-select call-status-sel" data-id="${m.id}">
+              <option value="waiting" ${effectiveCall === "waiting" ? "selected" : ""}>En attente</option>
+              <option value="called" ${effectiveCall === "called" ? "selected" : ""}>Appelé</option>
+              <option value="playing" ${effectiveCall === "playing" ? "selected" : ""}>En cours</option>
+              <option value="done" ${effectiveCall === "done" ? "selected" : ""}>Terminé</option>
+            </select>
+          `
+          : `<span class="badge-status ${stInfo.cls}">${stInfo.text}</span>`;
+
+        const scoreControlsHtml = canScore
           ? `
             <div class="score-controls">
+              ${statusControlHtml}
               <input type="number" min="0" max="8" class="score-input s1" value="${s1}">
               <span>:</span>
               <input type="number" min="0" max="8" class="score-input s2" value="${s2}">
               <button type="button" class="btn btn-ok save-s" data-id="${m.id}">OK</button>
             </div>
           `
-          : `<span class="badge-code">${s1} : ${s2}</span>`;
+          : `
+            <div class="score-controls">
+              <span class="badge-status ${stInfo.cls}">${stInfo.text}</span>
+              <span class="badge-code">${s1} : ${s2}</span>
+            </div>
+          `;
 
         return `
           <div class="match-card" data-id="${m.id}">
-            <div class="match-players">#${i + 1} ${pName(p1Id)} <span style="color:#64748B;">vs</span> ${pName(p2Id)}</div>
+            <div class="match-main">
+              <div class="match-players">#${i + 1} ${pName(p1Id)} <span style="color:#64748B;">vs</span> ${pName(p2Id)}</div>
+              <div class="match-meta">
+                <span class="badge-target">Cible ${meta.targetNum}</span>
+                <span>${meta.poolLabel}</span>
+                ${refHtml}
+                ${callTimeHtml}
+              </div>
+            </div>
             ${scoreControlsHtml}
           </div>
         `;
       }).join("");
 
-      if (canEditScores) {
+      if (canEdit) {
+        document.querySelectorAll(".call-status-sel").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const id = sel.getAttribute("data-id");
+            const val = sel.value;
+            const nowStr = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+            if (!matchCallMeta[id]) matchCallMeta[id] = {};
+            matchCallMeta[id].callStatus = val;
+            if (val === "called" || val === "playing") {
+              matchCallMeta[id].calledAt = nowStr;
+            }
+            renderMatchesAndRank();
+          });
+        });
+      }
+
+      if (canScore) {
         document.querySelectorAll(".save-s").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const id = btn.getAttribute("data-id");
@@ -1552,13 +1773,13 @@ grid-template-columns:1fr;
       }
 
       document.getElementById("k-matches").textContent = `${done} / ${matches.length}`;
-      const rankedAll = Object.values(table).sort((a, b) => b.pts - a.pts || b.wins - a.wins);
+      const rankedAll = Object.values(table).sort((a, b) => b.pts - a.pts || b.ga - a.ga || b.wins - a.wins);
       document.getElementById("k-leader").textContent = rankedAll[0] ? rankedAll[0].name : "—";
     }
 
     const qualVal = qualPerPoolSelect.value;
     const qualLimit = qualVal === "all" ? "all" : Number(qualVal || 2);
-    const sortFn = (a, b) => b.pts - a.pts || b.wins - a.wins;
+    const sortFn = (a, b) => b.pts - a.pts || b.ga - a.ga || b.wins - a.wins;
     const rowsA = poolA.map((id) => table[id]).filter(Boolean).sort(sortFn);
     const rowsB = poolB.map((id) => table[id]).filter(Boolean).sort(sortFn);
     lastPoolA = rowsA;
@@ -1571,17 +1792,30 @@ grid-template-columns:1fr;
     }
 
     if (selectedFormat === "pools_2" && uniqueIds.length >= 4) {
-      standingsContainerEl.innerHTML = renderPoolTable("Poule A", rowsA, qualLimit) + renderPoolTable("Poule B", rowsB, qualLimit);
+      standingsContainerEl.innerHTML =
+        renderPoolTable("Poule 1", 1, rowsA, qualLimit) +
+        renderPoolTable("Poule 2", 2, rowsB, qualLimit);
     } else {
-      standingsContainerEl.innerHTML = renderPoolTable("Classement général", Object.values(table).sort(sortFn), qualLimit);
+      standingsContainerEl.innerHTML = renderPoolTable("Classement général", 1, Object.values(table).sort(sortFn), qualLimit);
     }
 
     const qA = qualLimit === "all" ? rowsA : rowsA.slice(0, qualLimit);
     const qB = qualLimit === "all" ? rowsB : rowsB.slice(0, qualLimit);
     qualSummaryEl.textContent = qualLimit === "all"
       ? `Tous les ${qA.length + qB.length} joueurs passent à la suite (avec BYE si impair).`
-      : `${qA.length} (Poule A) + ${qB.length} (Poule B) = ${qA.length + qB.length} qualifiés.`;
+      : `${qA.length} (Poule 1 · Cible 1) + ${qB.length} (Poule 2 · Cible 2) = ${qA.length + qB.length} qualifiés.`;
   }
+
+  dartsModeSelect.addEventListener("change", () => {
+    syncTournamentLinks();
+    renderMatchesAndRank();
+  });
+
+  matchDurationSelect.addEventListener("change", () => {
+    updateTimingBadge();
+    syncTournamentLinks();
+    renderMatchesAndRank();
+  });
 
   qualPerPoolSelect.addEventListener("change", renderMatchesAndRank);
   legsSelect.addEventListener("change", () => {
@@ -1641,7 +1875,7 @@ grid-template-columns:1fr;
         name,
         competition_date: compDate,
         status: compDate < new Date().toISOString().slice(0, 10) ? "completed" : "active",
-        discipline: "darts",
+        discipline: dartsModeSelect.value || "trad",
         available_resources: Number(newCompBoards.value || 4)
       }]).select("id").single();
       if (error) throw error;
@@ -1718,15 +1952,23 @@ grid-template-columns:1fr;
     const compId = getActiveCompetitionId();
     if (mode === "pools_2" && ids.length >= 4) {
       const { poolA, poolB } = getPoolsFromIds(ids);
-      const addGroup = (g) => {
-        for (let i = 0; i < g.length; i++) {
-          for (let j = i + 1; j < g.length; j++) {
-            rows.push({ competition_id: compId, player1_id: g[i], player2_id: g[j], score1: 0, score2: 0, status: "pending" });
+      const addPool = (g) => {
+        if (g.length === 4) {
+          POOL_OF_4_ROTATION.forEach((step) => {
+            if (g[step.aIdx] && g[step.bIdx]) {
+              rows.push({ competition_id: compId, player1_id: g[step.aIdx], player2_id: g[step.bIdx], score1: 0, score2: 0, status: "pending" });
+            }
+          });
+        } else {
+          for (let i = 0; i < g.length; i++) {
+            for (let j = i + 1; j < g.length; j++) {
+              rows.push({ competition_id: compId, player1_id: g[i], player2_id: g[j], score1: 0, score2: 0, status: "pending" });
+            }
           }
         }
       };
-      addGroup(poolA);
-      addGroup(poolB);
+      addPool(poolA);
+      addPool(poolB);
       return rows;
     }
     if (mode === "knockout") {
@@ -1785,6 +2027,8 @@ grid-template-columns:1fr;
     await loadCompetitions(getActiveCompetitionId() || null);
     showMsg("Actualisé.");
   });
+
+  updateTimingBadge();
 
   (async () => {
     try {
