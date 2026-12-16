@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo_icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/logo_icon.png">
   <link rel="apple-touch-icon" href="/assets/logo_icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -17,10 +17,13 @@
     }
 
     body {
-      background: radial-gradient(circle at center, #233f8d 0%, #0f172a 45%, #020617 100%);
+      background: radial-gradient(circle at center, #233f8d 0%, #0f172a 48%, #020617 100%);
       min-height: 100vh;
-      overflow-x: hidden;
       color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 32px 24px;
       position: relative;
     }
 
@@ -29,145 +32,63 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 650px;
-      height: 650px;
+      width: 580px;
+      height: 580px;
       object-fit: contain;
-      opacity: 0.05;
+      opacity: 0.04;
       pointer-events: none;
       z-index: 0;
     }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
+    .shell {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      gap: 48px;
       align-items: center;
-      padding: 20px 60px;
       position: relative;
-      z-index: 5;
+      z-index: 2;
     }
 
-    .logo {
+    .brand-header {
       display: flex;
       align-items: center;
       gap: 14px;
+      margin-bottom: 24px;
     }
 
-    .logo img.nav-main-logo {
-      height: 76px;
+    .brand-header img {
+      height: 56px;
       width: auto;
       object-fit: contain;
     }
 
-    nav ul {
-      display: flex;
-      gap: 35px;
-      list-style: none;
-    }
-
-    nav a {
-      color: #E2E8F0;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .hero {
-      max-width: 1450px;
-      margin: auto;
-      min-height: calc(100vh - 140px);
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      align-items: center;
-      gap: 50px;
-      padding: 0 60px 30px;
-      position: relative;
-      z-index: 5;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 10px 18px;
-      background: rgba(37, 99, 235, .15);
-      border: 1px solid rgba(37, 99, 235, .35);
-      border-radius: 50px;
-      color: #60A5FA;
-      margin-bottom: 20px;
-    }
-
     h1 {
-      font-size: 64px;
-      line-height: 1;
+      font-size: 52px;
+      line-height: 1.05;
       font-weight: 900;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     .blue {
-      color: #3B82F6;
+      color: #60A5FA;
     }
 
-    .description {
-      font-size: 21px;
-      line-height: 1.8;
+    .lead {
+      font-size: 18px;
       color: #CBD5E1;
-      max-width: 650px;
-      margin-bottom: 30px;
-    }
-
-    .stats {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-    }
-
-    .stat {
-      background: rgba(255, 255, 255, .06);
-      padding: 18px 22px;
-      border-radius: 16px;
-      min-width: 170px;
-    }
-
-    .number {
-      font-size: 38px;
-      font-weight: 800;
-    }
-
-    .label {
-      margin-top: 5px;
-      color: #94A3B8;
-      font-size: 14px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .primary {
-      background: #2563EB;
-      padding: 15px 28px;
-      border-radius: 12px;
-      color: white;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .secondary {
-      background: rgba(255, 255, 255, .10);
-      padding: 15px 28px;
-      border-radius: 12px;
-      color: white;
-      text-decoration: none;
-      font-weight: 700;
+      max-width: 480px;
+      line-height: 1.6;
     }
 
     .login-card {
-      background: white;
-      color: #0f172a;
-      padding: 30px;
-      border-radius: 26px;
-      box-shadow: 0 40px 80px rgba(0, 0, 0, .35);
-      max-width: 460px;
+      background: #FFFFFF;
+      color: #0F172A;
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
       width: 100%;
     }
 
@@ -175,77 +96,77 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .card-brand-top img {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
     }
 
     .card-brand-top span {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #0f172a;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
+      color: #0F172A;
     }
 
     .login-card h2 {
-      font-size: 30px;
-      margin-bottom: 6px;
+      font-size: 26px;
+      margin-bottom: 4px;
     }
 
     .login-card p {
-      margin-bottom: 16px;
       color: #64748B;
-      font-size: 14px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
     }
 
     .mode-switch {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .mode-btn {
-      padding: 9px 6px;
+      padding: 8px 6px;
       border-radius: 10px;
       border: 1px solid #CBD5E1;
       background: #F8FAFC;
-      color: #0f172a;
+      color: #0F172A;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
     }
 
     .mode-btn.active {
-      background: #0f172a;
-      color: white;
-      border-color: #0f172a;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
     }
 
     input {
       width: 100%;
-      padding: 14px 15px;
+      padding: 13px 14px;
       border-radius: 10px;
       border: 1px solid #CBD5E1;
-      margin-bottom: 12px;
-      font-size: 15px;
-      color: #0f172a;
+      margin-bottom: 11px;
+      font-size: 14.5px;
+      color: #0F172A;
     }
 
     button.connexion {
       width: 100%;
-      padding: 15px;
+      padding: 14px;
       border: none;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
       background: #2563EB;
-      color: white;
+      color: #FFFFFF;
       font-size: 15px;
     }
 
@@ -263,7 +184,7 @@
       background: none;
       border: none;
       color: #2563EB;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
@@ -287,54 +208,17 @@
     .auth-msg.success {
       display: block;
       background: #EFF6FF;
-      color: #0f172a;
+      color: #0F172A;
       border: 1px solid #2563EB;
     }
 
-    .partner {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #E5E7EB;
-      font-size: 14px;
-    }
-
-    .partner strong {
-      display: block;
-      margin-top: 4px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .feature {
-      background: #F8FAFC;
-      padding: 11px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-
-    @media(max-width: 1200px) {
-      .hero {
+    @media (max-width: 960px) {
+      .shell {
         grid-template-columns: 1fr;
-        height: auto;
-        padding: 30px 20px;
+        gap: 28px;
       }
-
-      nav {
-        padding: 20px;
-      }
-
-      nav ul {
-        display: none;
-      }
-
       h1 {
-        font-size: 48px;
+        font-size: 40px;
       }
     }
   </style>
@@ -342,56 +226,13 @@
 <body>
   <img src="/assets/logo_icon_blanc.png" alt="" class="bg-watermark" onerror="this.onerror=null;this.src='/assets/logo_icon.png';">
 
-  <nav>
-    <div class="logo">
-      <img src="/assets/logo_icon_blanc.png" alt="Arena Manager" class="nav-main-logo" onerror="this.onerror=null;this.src='/assets/logo.png';">
-    </div>
-    <ul>
-      <li><a href="#fonctionnalites">Fonctionnalités</a></li>
-      <li><a href="dashboard.html">Espace membre</a></li>
-      <li><a href="#connexion">Connexion</a></li>
-    </ul>
-  </nav>
-
-  <section class="hero">
+  <div class="shell">
     <div>
-      <div class="tag">
-        🏆 Plateforme fédérale sportive nouvelle génération
+      <div class="brand-header">
+        <img src="/assets/logo_icon_blanc.png" alt="Arena Manager" onerror="this.onerror=null;this.src='/assets/logo.png';">
       </div>
-
-      <h1>
-        Compétitions.<br>
-        <span class="blue">Classements.</span><br>
-        Licenciés.
-      </h1>
-
-      <div class="description">
-        Arena Manager centralise la gestion des compétitions, des clubs, des licenciés et des classements sportifs dans une plateforme unique pensée pour les fédérations et les organisateurs.
-      </div>
-
-      <div class="stats">
-        <div class="stat">
-          <div class="number">120</div>
-          <div class="label">Licenciés</div>
-        </div>
-        <div class="stat">
-          <div class="number">20</div>
-          <div class="label">Clubs</div>
-        </div>
-        <div class="stat">
-          <div class="number">1</div>
-          <div class="label">Partenaire</div>
-        </div>
-      </div>
-
-      <div class="buttons">
-        <a href="dashboard.html" class="primary">
-          Découvrir Arena Manager
-        </a>
-        <a href="dashboard.html?demo=1" class="secondary">
-          Voir la démonstration
-        </a>
-      </div>
+      <h1>Gestion des<br><span class="blue">tournois</span> en direct.</h1>
+      <p class="lead">Connexion dédiée pour les administrateurs, organisateurs et joueurs.</p>
     </div>
 
     <div class="login-card" id="connexion">
@@ -424,20 +265,8 @@
       </div>
 
       <div id="auth-message" class="auth-msg"></div>
-
-      <div class="partner">
-        🤝 Partenaire officiel
-        <strong>Comité Manche Darts</strong>
-      </div>
-
-      <div class="features" id="fonctionnalites">
-        <div class="feature">🏆 Tournois</div>
-        <div class="feature">👤 Licenciés</div>
-        <div class="feature">📈 Classements</div>
-        <div class="feature">🏛 Clubs</div>
-      </div>
     </div>
-  </section>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script type="module">
