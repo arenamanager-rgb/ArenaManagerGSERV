@@ -1,1810 +1,851 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Arena Manager — Tournoi</title>
-
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo_icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/logo_icon.png">
-<link rel="apple-touch-icon" href="/assets/logo_icon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-:root{
---bg-page:#070D19;
---bg-surface:#0F172A;
---bg-elevated:#162238;
---bg-subtle:#1E293B;
---primary:#3B82F6;
---primary-hover:#2563EB;
---primary-soft:rgba(59,130,246,0.14);
---primary-border:rgba(59,130,246,0.38);
---border:rgba(148,163,184,0.16);
---border-strong:rgba(148,163,184,0.28);
---text-main:#F8FAFC;
---text-muted:#94A3B8;
---success:#22C55E;
---success-bg:rgba(34,197,94,0.12);
---warn:#F59E0B;
---warn-bg:rgba(245,158,11,0.14);
---danger:#EF4444;
---danger-bg:rgba(239,68,68,0.14);
---bye:#818CF8;
---bye-bg:rgba(129,140,248,0.14);
---shadow-card:0 10px 25px -5px rgba(0,0,0,0.45), 0 4px 10px -6px rgba(0,0,0,0.35);
-}
-
-body{
-background:radial-gradient(circle at top right, rgba(37,99,235,0.14), transparent 45%), var(--bg-page);
-color:var(--text-main);
-font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-line-height:1.45;
-min-height:100vh;
-font-variant-numeric:tabular-nums;
-}
-
-h1, h2, h3, .brand-name, .stat-value{
-font-family:'Plus Jakarta Sans', 'Inter', sans-serif;
-}
-
-.sidebar{
-position:fixed;
-left:0;
-top:0;
-width:254px;
-height:100vh;
-background:var(--bg-surface);
-border-right:1px solid var(--border);
-padding:24px 18px;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-z-index:30;
-transition:transform 0.2s ease;
-}
-
-body.tv-mode .sidebar{
-transform:translateX(-100%);
-}
-
-body.tv-mode .main{
-margin-left:0;
-max-width:1600px;
-margin-inline:auto;
-}
-
-.brand{
-display:flex;
-align-items:center;
-gap:11px;
-}
-
-.sidebar .brand{
-padding-bottom:20px;
-margin-bottom:18px;
-border-bottom:1px solid var(--border);
-}
-
-.logo-box{
-width:42px;
-height:42px;
-border-radius:12px;
-background:var(--bg-elevated);
-border:1px solid var(--border-strong);
-display:flex;
-align-items:center;
-justify-content:center;
-padding:5px;
-flex-shrink:0;
-}
-
-.logo-box img{
-width:100%;
-height:100%;
-object-fit:contain;
-}
-
-.brand-name{
-font-size:16px;
-font-weight:800;
-color:var(--text-main);
-}
-
-.brand-tag{
-font-size:12px;
-color:var(--text-muted);
-}
-
-.top-logo-bar{
-display:none;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-background:var(--bg-surface);
-border:1px solid var(--border);
-border-radius:14px;
-padding:12px 16px;
-margin-bottom:16px;
-}
-
-.nav-menu{
-list-style:none;
-display:flex;
-flex-direction:column;
-gap:6px;
-}
-
-.nav-link{
-display:flex;
-align-items:center;
-gap:10px;
-padding:10px 13px;
-border-radius:11px;
-font-size:14px;
-font-weight:600;
-color:var(--text-muted);
-text-decoration:none;
-border:1px solid transparent;
-transition:all 0.15s ease;
-}
-
-.nav-link:hover, .nav-link.active{
-background:var(--primary-soft);
-color:#93C5FD;
-border-color:var(--primary-border);
-}
-
-.main{
-margin-left:254px;
-padding:26px 32px 48px;
-transition:margin-left 0.2s ease;
-}
-
-.topbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:14px;
-flex-wrap:wrap;
-margin-bottom:20px;
-padding-bottom:18px;
-border-bottom:1px solid var(--border);
-}
-
-.header-brand-wrap{
-display:flex;
-align-items:center;
-gap:14px;
-}
-
-.header-logo-img{
-height:44px;
-width:auto;
-object-fit:contain;
-border-radius:8px;
-}
-
-.topbar h1{
-font-size:24px;
-font-weight:800;
-letter-spacing:-0.02em;
-color:var(--text-main);
-}
-
-.topbar-meta{
-font-size:13px;
-color:var(--text-muted);
-margin-top:2px;
-}
-
-.header-actions{
-display:flex;
-align-items:center;
-gap:8px;
-flex-wrap:wrap;
-}
-
-.user-pill{
-background:var(--bg-elevated);
-border:1px solid var(--border-strong);
-color:#E2E8F0;
-padding:7px 13px;
-border-radius:999px;
-font-size:12.5px;
-font-weight:600;
-}
-
-.btn{
-border:none;
-border-radius:10px;
-font-family:'Inter', sans-serif;
-font-size:13px;
-font-weight:600;
-cursor:pointer;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:6px;
-text-decoration:none;
-transition:all 0.15s ease;
-}
-
-.btn:disabled{
-opacity:0.45;
-cursor:not-allowed;
-}
-
-.btn-white{
-background:var(--bg-elevated);
-color:var(--text-main);
-border:1px solid var(--border-strong);
-padding:8px 13px;
-}
-
-.btn-white:hover:not(:disabled){
-background:var(--bg-subtle);
-}
-
-.btn-dark{
-background:#1E293B;
-color:#F8FAFC;
-border:1px solid var(--border-strong);
-padding:8px 14px;
-}
-
-.btn-dark:hover:not(:disabled){
-background:#334155;
-}
-
-.btn-primary{
-background:var(--primary);
-color:#FFFFFF;
-padding:8px 15px;
-box-shadow:0 4px 14px rgba(59,130,246,0.3);
-}
-
-.btn-primary:hover:not(:disabled){
-background:var(--primary-hover);
-}
-
-.btn-warn{
-background:var(--warn-bg);
-color:#FCD34D;
-border:1px solid rgba(245,158,11,0.35);
-padding:7px 12px;
-}
-
-.btn-danger{
-background:var(--danger-bg);
-color:#FCA5A5;
-border:1px solid rgba(239,68,68,0.35);
-padding:8px 13px;
-}
-
-.btn-ok{
-background:var(--success);
-color:#052E16;
-font-weight:700;
-padding:4px 9px;
-font-size:11.5px;
-border-radius:7px;
-}
-
-.btn-ok:hover:not(:disabled){
-background:#4ADE80;
-}
-
-.banner{
-background:var(--danger-bg);
-border:1px solid rgba(239,68,68,0.4);
-color:#FECACA;
-padding:11px 15px;
-border-radius:12px;
-font-size:13px;
-margin-bottom:18px;
-display:none;
-}
-
-.banner a{
-color:#FFFFFF;
-font-weight:700;
-}
-
-.stats-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:14px;
-margin-bottom:18px;
-}
-
-.stat-card{
-background:var(--bg-surface);
-border:1px solid var(--border);
-border-radius:14px;
-padding:15px 18px;
-box-shadow:var(--shadow-card);
-}
-
-.stat-label{
-font-size:11.5px;
-font-weight:600;
-color:var(--text-muted);
-text-transform:uppercase;
-letter-spacing:0.04em;
-}
-
-.stat-value{
-font-size:24px;
-font-weight:800;
-margin-top:3px;
-color:var(--text-main);
-}
-
-.stat-card.highlight{
-border-color:var(--primary-border);
-}
-
-.stat-card.highlight .stat-value{
-color:#60A5FA;
-}
-
-.card{
-background:var(--bg-surface);
-border:1px solid var(--border);
-border-radius:16px;
-padding:20px 22px;
-margin-bottom:18px;
-box-shadow:var(--shadow-card);
-}
-
-.card-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-margin-bottom:14px;
-}
-
-.card-header h2{
-font-size:17px;
-font-weight:800;
-color:var(--text-main);
-}
-
-.toolbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-}
-
-.controls-row{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-align-items:center;
-}
-
-.field-label{
-font-size:12.5px;
-font-weight:600;
-color:var(--text-muted);
-}
-
-.select{
-padding:8px 11px;
-border-radius:9px;
-border:1px solid var(--border-strong);
-background:var(--bg-elevated);
-color:var(--text-main);
-font-family:'Inter', sans-serif;
-font-size:13px;
-}
-
-/* Panneau Têtes de série */
-.seeds-drawer{
-margin-top:14px;
-padding-top:14px;
-border-top:1px solid var(--border);
-display:none;
-}
-
-.seeds-drawer.open{
-display:block;
-}
-
-.seeds-grid{
-display:grid;
-grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
-gap:8px;
-margin-top:10px;
-max-height:240px;
-overflow-y:auto;
-padding-right:4px;
-}
-
-.seed-item{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-background:var(--bg-elevated);
-border:1px solid var(--border);
-border-radius:9px;
-padding:7px 10px;
-font-size:12.5px;
-}
-
-.seed-item span{
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
-font-weight:600;
-color:var(--text-main);
-}
-
-.seed-in{
-width:54px;
-padding:4px 6px;
-border-radius:6px;
-border:1px solid var(--border-strong);
-background:var(--bg-page);
-color:var(--text-main);
-text-align:center;
-font-weight:700;
-font-size:12px;
-}
-
-.grid-2{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:18px;
-}
-
-.pool-box{
-background:var(--bg-elevated);
-border:1px solid var(--border);
-border-radius:14px;
-padding:15px;
-}
-
-.pool-box.done{
-border-color:rgba(34,197,94,0.45);
-background:rgba(20,83,45,0.22);
-}
-
-.pool-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-margin-bottom:10px;
-padding-bottom:9px;
-border-bottom:1px solid var(--border);
-}
-
-.badge{
-padding:2px 8px;
-border-radius:999px;
-font-size:11px;
-font-weight:700;
-}
-
-.badge-open{
-background:var(--warn-bg);
-color:#FCD34D;
-border:1px solid rgba(245,158,11,0.3);
-}
-
-.badge-done{
-background:var(--success-bg);
-color:#86EFAC;
-border:1px solid rgba(34,197,94,0.35);
-}
-
-.badge-bye{
-background:var(--bye-bg);
-color:#C7D2FE;
-border:1px solid rgba(129,140,248,0.35);
-}
-
-.badge-seed{
-background:var(--primary);
-color:#FFFFFF;
-font-size:10px;
-padding:1px 6px;
-border-radius:5px;
-margin-right:5px;
-}
-
-.section-sublabel{
-font-size:11px;
-font-weight:700;
-text-transform:uppercase;
-letter-spacing:0.05em;
-color:var(--text-muted);
-margin:10px 0 6px;
-}
-
-.match-row{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-flex-wrap:wrap;
-background:var(--bg-surface);
-border:1px solid var(--border);
-border-radius:9px;
-padding:8px 11px;
-margin-bottom:6px;
-font-size:13px;
-}
-
-.match-row.finished{
-background:rgba(15,23,42,0.55);
-opacity:0.86;
-border-style:dashed;
-}
-
-.score-controls{
-display:flex;
-align-items:center;
-gap:5px;
-flex-shrink:0;
-}
-
-.score-in{
-width:44px;
-padding:4px;
-border-radius:6px;
-border:1px solid var(--border-strong);
-background:var(--bg-page);
-color:var(--text-main);
-text-align:center;
-font-weight:700;
-font-size:12px;
-}
-
-/* Arbre éliminatoire complet avec connecteurs */
-.bracket-toolbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-flex-wrap:wrap;
-margin-bottom:14px;
-padding:10px 14px;
-background:var(--bg-elevated);
-border:1px solid var(--border);
-border-radius:11px;
-}
-
-.bracket-viewport{
-overflow-x:auto;
-padding-bottom:12px;
-}
-
-.bracket-tree{
-display:flex;
-align-items:stretch;
-gap:34px;
-min-width:max-content;
-padding:6px 4px;
-}
-
-.bracket-col{
-width:260px;
-display:flex;
-flex-direction:column;
-}
-
-.bracket-col-title{
-font-size:12px;
-font-weight:800;
-text-transform:uppercase;
-letter-spacing:0.04em;
-color:#93C5FD;
-background:var(--bg-elevated);
-border:1px solid var(--primary-border);
-border-radius:8px;
-padding:7px 10px;
-text-align:center;
-margin-bottom:12px;
-}
-
-.bracket-col-matches{
-flex:1;
-display:flex;
-flex-direction:column;
-justify-content:space-around;
-gap:14px;
-}
-
-.b-card{
-position:relative;
-background:var(--bg-elevated);
-border:1.5px solid var(--border-strong);
-border-radius:10px;
-padding:8px 10px;
-box-shadow:var(--shadow-card);
-}
-
-.b-card.bye{
-background:rgba(30,27,75,0.35);
-border-style:dashed;
-border-color:rgba(129,140,248,0.45);
-}
-
-.b-card.done{
-border-color:rgba(34,197,94,0.5);
-}
-
-.bracket-col:not(:last-child) .b-card::after{
-content:"";
-position:absolute;
-right:-18px;
-top:50%;
-width:18px;
-height:2px;
-background:var(--border-strong);
-}
-
-.bracket-col:not(:first-child) .b-card::before{
-content:"";
-position:absolute;
-left:-18px;
-top:50%;
-width:18px;
-height:2px;
-background:var(--border-strong);
-}
-
-.b-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-font-size:10.5px;
-font-weight:700;
-color:var(--text-muted);
-margin-bottom:5px;
-}
-
-.b-row{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:6px;
-padding:3px 0;
-font-size:12.5px;
-}
-
-.b-name{
-white-space:nowrap;
-overflow:hidden;
-text-overflow:ellipsis;
-max-width:175px;
-}
-
-.b-row.winner .b-name{
-font-weight:800;
-color:#4ADE80;
-}
-
-.b-row.empty .b-name{
-color:var(--text-muted);
-font-style:italic;
-}
-
-.b-foot{
-display:flex;
-justify-content:flex-end;
-margin-top:6px;
-padding-top:5px;
-border-top:1px solid var(--border);
-}
-
-.champion-banner{
-margin-top:14px;
-background:var(--success-bg);
-border:1.5px solid var(--success);
-border-radius:12px;
-padding:12px 16px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-
-table{
-width:100%;
-border-collapse:collapse;
-font-size:13px;
-background:var(--bg-surface);
-border-radius:8px;
-overflow:hidden;
-}
-
-th{
-text-align:left;
-font-size:11px;
-text-transform:uppercase;
-color:var(--text-muted);
-padding:8px;
-border-bottom:1px solid var(--border);
-}
-
-td{
-padding:8px;
-border-bottom:1px solid var(--border);
-color:var(--text-main);
-}
-
-.qual-tag{
-background:var(--success-bg);
-color:#86EFAC;
-border:1px solid rgba(34,197,94,0.35);
-padding:2px 7px;
-border-radius:999px;
-font-size:10.5px;
-font-weight:700;
-margin-left:6px;
-}
-
-.toast{
-margin-top:10px;
-padding:9px 13px;
-border-radius:9px;
-font-size:13px;
-font-weight:500;
-display:none;
-}
-
-.toast.ok{
-display:block;
-background:var(--success-bg);
-color:#86EFAC;
-border:1px solid rgba(34,197,94,0.35);
-}
-
-.toast.err{
-display:block;
-background:var(--danger-bg);
-color:#FCA5A5;
-border:1px solid rgba(239,68,68,0.35);
-}
-
-.muted{
-font-size:13px;
-color:var(--text-muted);
-}
-
-.sidebar-footer{
-padding-top:14px;
-border-top:1px solid var(--border);
-display:flex;
-align-items:center;
-gap:10px;
-font-size:12px;
-color:var(--text-muted);
-}
-
-.sidebar-footer img{
-width:24px;
-height:24px;
-object-fit:contain;
-border-radius:6px;
-}
-
-@media(max-width:1080px){
-.sidebar{
-display:none;
-}
-.top-logo-bar{
-display:flex;
-}
-.main{
-margin-left:0;
-padding:16px 18px 44px;
-}
-.stats-grid{
-grid-template-columns:repeat(2,1fr);
-}
-.grid-2{
-grid-template-columns:1fr;
-}
-}
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena Manager — Tournoi</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo_icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/logo_icon.png">
+  <link rel="apple-touch-icon" href="/assets/logo_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    :root {
+      --bg-page: #090d16;
+      --bg-surface: #111827;
+      --bg-card-alt: #0b1220;
+      --bg-input: #0f172a;
+      --border: #1f2937;
+      --border-soft: #1e293b;
+      --border-input: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --primary-border: rgba(59, 130, 246, 0.35);
+      --success: #16a34a;
+      --success-hover: #15803d;
+      --warning: #d97706;
+      --danger: #dc2626;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .role-badge {
+      background: var(--primary-soft);
+      color: #93c5fd;
+      border: 1px solid var(--primary-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: #1f2937;
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      background: #2b384c;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-ok {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-ok:hover {
+      background: var(--success-hover);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .match-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+
+    .match-title {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .match-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .target-pill {
+      background: #1d4ed8;
+      color: #eff6ff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .call-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .call-waiting {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .call-called {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .call-playing {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+    }
+
+    .call-done {
+      background: rgba(22, 163, 74, 0.2);
+      color: #86efac;
+    }
+
+    .score-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    input[type="number"] {
+      width: 52px;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-input);
+      background: var(--bg-input);
+      color: #ffffff;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-input);
+      background: var(--bg-input);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .pool-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .pool-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .qual-chip {
+      background: rgba(22, 163, 74, 0.2);
+      color: #86efac;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .hidden-by-role {
+      display: none !important;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stats-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px;
+      }
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<aside class="sidebar">
-<div>
-<div class="brand">
-<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager" onerror="this.src='/assets/logo_icon.png'"></div>
-<div>
-<div class="brand-name">Arena Manager</div>
-<div class="brand-tag">by GSERV</div>
-</div>
-</div>
-
-<ul class="nav-menu">
-<li><a href="dashboard.html" class="nav-link">🏆 Tous les tournois</a></li>
-<li><a href="#sec-stage" class="nav-link active">⚡ Poules &amp; Tableau</a></li>
-<li><a href="#sec-ranking" class="nav-link">📈 Classements</a></li>
-<li><a href="players.html" class="nav-link">🎯 Joueurs &amp; Résultats</a></li>
-</ul>
-</div>
-
-<div class="sidebar-footer">
-<img src="/assets/logo_icon.png" alt="GSERV">
-<span>Arena Manager • GSERV</span>
-</div>
-</aside>
-
-<main class="main">
-
-<div class="top-logo-bar">
-<div class="brand">
-<div class="logo-box"><img src="/assets/logo_icon_blanc.png" alt="Arena Manager" onerror="this.src='/assets/logo_icon.png'"></div>
-<div>
-<div class="brand-name">Arena Manager</div>
-<div class="brand-tag">by GSERV</div>
-</div>
-</div>
-<a href="dashboard.html" class="btn btn-white">← Tournois</a>
-</div>
-
-<header class="topbar">
-<div class="header-brand-wrap">
-<img src="/assets/logo.png" alt="Arena Manager" class="header-logo-img" id="header-full-logo" onerror="this.src='/assets/logo_icon_blanc.png'">
-<div>
-<h1 id="t-title">Tournoi</h1>
-<div class="topbar-meta" id="t-sub">—</div>
-</div>
-</div>
-
-<div class="header-actions">
-<span id="session-badge" class="user-pill">...</span>
-<a href="dashboard.html" class="btn btn-white">← Tournois</a>
-<button type="button" id="reload-btn" class="btn btn-white">↻ Actualiser</button>
-<button type="button" id="tv-btn" class="btn btn-dark">⛶ Plein écran</button>
-<button type="button" id="logout-btn" class="btn btn-danger">Déconnexion</button>
-</div>
-</header>
-
-<div id="banner" class="banner"></div>
-
-<section class="stats-grid">
-<div class="stat-card highlight">
-<div class="stat-label">Inscrits</div>
-<div class="stat-value" id="k-players">0</div>
-</div>
-<div class="stat-card">
-<div class="stat-label">Matchs joués</div>
-<div class="stat-value" id="k-matches">0 / 0</div>
-</div>
-<div class="stat-card">
-<div class="stat-label">Poules validées</div>
-<div class="stat-value" id="k-validated">0 / 0</div>
-</div>
-<div class="stat-card">
-<div class="stat-label">Manches gagnantes</div>
-<div class="stat-value" id="k-legs">3</div>
-</div>
-</section>
-
-<section class="card">
-<div class="toolbar">
-<div class="controls-row">
-<label class="field-label" for="view-mode">Phase :</label>
-<select id="view-mode" class="select">
-<option value="pools_2">Poules (A &amp; B)</option>
-<option value="knockout">Tableau final</option>
-<option value="round_robin">Championnat</option>
-</select>
-
-<label class="field-label" for="legs-win">Manches :</label>
-<select id="legs-win" class="select">
-<option value="1">1 gagnante</option>
-<option value="2">2 gagnantes</option>
-<option value="3" selected>3 gagnantes</option>
-<option value="4">4 gagnantes</option>
-<option value="5">5 gagnantes</option>
-<option value="6">6 gagnantes</option>
-<option value="7">7 gagnantes</option>
-<option value="8">8 gagnantes</option>
-</select>
-
-<label class="field-label" for="pool-filter">Filtre :</label>
-<select id="pool-filter" class="select">
-<option value="ALL">Toutes les poules</option>
-<option value="A">Poule A</option>
-<option value="B">Poule B</option>
-</select>
-</div>
-
-<div class="controls-row">
-<label class="field-label" for="qual-top">Qualifiés / poule :</label>
-<select id="qual-top" class="select">
-<option value="1">Top 1</option>
-<option value="2" selected>Top 2</option>
-<option value="3">Top 3</option>
-<option value="4">Top 4</option>
-<option value="999">Tous (KO direct)</option>
-</select>
-<button type="button" id="toggle-seeds-btn" class="btn btn-white">🎯 Têtes de série</button>
-<button type="button" id="next-btn" class="btn btn-primary">🏆 Générer le tableau</button>
-</div>
-</div>
-
-<div id="seeds-drawer" class="seeds-drawer">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-<strong style="font-size:13px;">Têtes de série (1 = TDS #1, vide = non classé)</strong>
-<button type="button" id="clear-seeds-btn" class="btn btn-white" style="padding:4px 10px;font-size:12px;">Réinitialiser</button>
-</div>
-<div id="seeds-list" class="seeds-grid"></div>
-</div>
-
-<div id="msg" class="toast"></div>
-</section>
-
-<section id="sec-stage" class="card">
-<div class="card-header">
-<h2 id="stage-heading">Poules &amp; Matchs</h2>
-<button type="button" id="save-all-scores-btn" class="btn btn-dark">💾 Enregistrer les scores</button>
-</div>
-<div id="stage-content">
-<p class="muted">Chargement...</p>
-</div>
-</section>
-
-<section id="sec-ranking" class="card">
-<div class="card-header">
-<h2>Classements de poule</h2>
-</div>
-<div id="ranking-content">
-<p class="muted">—</p>
-</div>
-</section>
-
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script type="module">
-  const params = new URLSearchParams(window.location.search);
-  const compId = params.get("id");
-
-  const sessionBadge = document.getElementById("session-badge");
-  const logoutBtn = document.getElementById("logout-btn");
-  const tvBtn = document.getElementById("tv-btn");
-  const reloadBtn = document.getElementById("reload-btn");
-  const banner = document.getElementById("banner");
-  const msgEl = document.getElementById("msg");
-
-  const viewModeEl = document.getElementById("view-mode");
-  const legsWinEl = document.getElementById("legs-win");
-  const poolFilterEl = document.getElementById("pool-filter");
-  const qualTopEl = document.getElementById("qual-top");
-  const nextBtn = document.getElementById("next-btn");
-  const saveAllScoresBtn = document.getElementById("save-all-scores-btn");
-  const toggleSeedsBtn = document.getElementById("toggle-seeds-btn");
-  const clearSeedsBtn = document.getElementById("clear-seeds-btn");
-  const seedsDrawer = document.getElementById("seeds-drawer");
-  const seedsListEl = document.getElementById("seeds-list");
-
-  const stageHeadingEl = document.getElementById("stage-heading");
-  const stageContentEl = document.getElementById("stage-content");
-  const rankingContentEl = document.getElementById("ranking-content");
-
-  const initialMode = params.get("mode") || "pools_2";
-  if (["pools_2", "knockout", "round_robin"].includes(initialMode)) {
-    viewModeEl.value = initialMode;
-  }
-  if (params.get("legs") && Number(params.get("legs")) >= 1 && Number(params.get("legs")) <= 8) {
-    legsWinEl.value = params.get("legs");
-  }
-
-  let sb = null;
-  let loginUrl = "index.html";
-  let playersMap = {};
-  let regs = [];
-  let matches = [];
-  const validated = new Set();
-  const seedsMap = {};
-  let lastPools = [];
-  let knockoutIds = new Set();
-  let bracketScope = "ALL";
-  let activeRoundFilter = 1;
-
-  function showMsg(text, isError = false) {
-    msgEl.textContent = text;
-    msgEl.className = "toast " + (isError ? "err" : "ok");
-  }
-
-  function showBanner(text) {
-    banner.innerHTML = `${text} <a href="${loginUrl}">Connexion</a> • <a href="dashboard.html">Tournois</a>`;
-    banner.style.display = "block";
-  }
-
-  function hideBanner() {
-    banner.style.display = "none";
-  }
-
-  async function initClient() {
-    let cfg = {};
-    try { cfg = await import("./supabase-config.js"); } catch (_) {}
-    if (cfg.LOGIN_REDIRECT_URL) loginUrl = cfg.LOGIN_REDIRECT_URL;
-    try {
-      const authMod = await import("./auth.js");
-      if (typeof authMod.getSupabaseClient === "function") {
-        const c = authMod.getSupabaseClient();
-        if (c) return c;
-      }
-      if (authMod.supabase) return authMod.supabase;
-    } catch (_) {}
-    const url = cfg.SUPABASE_URL || "https://zawmnidaesvspegsjwov.supabase.co";
-    const key = cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_PUBLISHABLE_KEY || cfg.SUPABASE_KEY || "sb_publishable_ci43FWKN312DiNd0TwZAuQ_N1dXo7Bs";
-    return window.supabase.createClient(url, key);
-  }
-
-  tvBtn.addEventListener("click", () => document.body.classList.toggle("tv-mode"));
-  logoutBtn.addEventListener("click", async () => {
-    try { if (sb) await sb.auth.signOut(); } catch (_) {}
-    window.location.href = loginUrl;
-  });
-
-  toggleSeedsBtn.addEventListener("click", () => {
-    seedsDrawer.classList.toggle("open");
-    renderSeedsDrawer();
-  });
-
-  clearSeedsBtn.addEventListener("click", () => {
-    Object.keys(seedsMap).forEach((k) => delete seedsMap[k]);
-    renderSeedsDrawer();
-  });
-
-  function nextPowerOfTwo(n) {
-    let p = 1;
-    while (p < n) p *= 2;
-    return Math.max(2, p);
-  }
-
-  function roundLabel(r, totalRounds) {
-    const remaining = totalRounds - r + 1;
-    if (remaining === 1) return "Finale";
-    if (remaining === 2) return "Demi-finales";
-    if (remaining === 3) return "Quarts de finale";
-    if (remaining === 4) return "1/8 de finale";
-    if (remaining === 5) return "1/16 de finale";
-    if (remaining === 6) return "1/32 de finale";
-    return `Tour ${r}`;
-  }
-
-  function pName(id, fallbackLabel = "En attente") {
-    if (!id) return fallbackLabel;
-    const p = playersMap[id];
-    return p ? `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur" : "Joueur";
-  }
-
-  function isKnockoutMatch(m) {
-    if (m.stage_type === "knockout") return true;
-    if (m.stage_type === "pool" || m.stage_type === "round_robin") return false;
-    return Boolean(Number(m.round_number) > 1 || m.bracket_slot || m.is_bye || knockoutIds.has(String(m.id)));
-  }
-
-  function parseMatch(m) {
-    const p1Id = m.player1_id || m.home_player_id || m.player_a_id || null;
-    const p2Id = m.player2_id || m.away_player_id || m.player_b_id || null;
-    const s1 = Number(m.score1 ?? m.home_score ?? m.player1_score ?? 0);
-    const s2 = Number(m.score2 ?? m.away_score ?? m.player2_score ?? 0);
-    const r = Number(m.round_number || 1);
-    const isBye = isKnockoutMatch(m) && r === 1 && (Boolean(m.is_bye) || Boolean((p1Id && !p2Id) || (!p1Id && p2Id)));
-    return { p1Id, p2Id, s1, s2, isBye, round: r };
-  }
-
-  function getWinnerId(m, legsGoal) {
-    if (!m) return null;
-    const { p1Id, p2Id, s1, s2, isBye } = parseMatch(m);
-    if (isBye) return p1Id || p2Id || null;
-    if (!p1Id || !p2Id) return null;
-    if (s1 >= legsGoal && s1 > s2) return p1Id;
-    if (s2 >= legsGoal && s2 > s1) return p2Id;
-    return null;
-  }
-
-  function isMatchFinished(m, legsGoal) {
-    const { p1Id, p2Id, s1, s2, isBye } = parseMatch(m);
-    if (isBye) return true;
-    if (!p1Id || !p2Id) return false;
-    return m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
-  }
-
-  function splitPoolAndKnockoutMatches() {
-    const sortedByOrder = [...matches].sort((a, b) => {
-      const ra = Number(a.round_number || 1);
-      const rb = Number(b.round_number || 1);
-      if (ra !== rb) return ra - rb;
-      const ia = Number(a.match_index ?? 999999);
-      const ib = Number(b.match_index ?? 999999);
-      if (ia !== ib) return ia - ib;
-      const ta = a.created_at ? new Date(a.created_at).getTime() : Number(a.id || 0);
-      const tb = b.created_at ? new Date(b.created_at).getTime() : Number(b.id || 0);
-      return ta - tb;
-    });
-
-    return {
-      poolMatches: sortedByOrder.filter((m) => !isKnockoutMatch(m)),
-      koMatches: sortedByOrder.filter(isKnockoutMatch)
-    };
-  }
-
-  function standardSeedPositions(bracketSize) {
-    let rounds = [1];
-    while (rounds.length < bracketSize) {
-      const next = [];
-      const sum = rounds.length * 2 + 1;
-      for (const s of rounds) {
-        next.push(s);
-        next.push(sum - s);
-      }
-      rounds = next;
-    }
-    return rounds;
-  }
-
-  function buildFederalSlots(playerIds, bracketSize) {
-    const ordered = [...playerIds].sort((a, b) => {
-      const sa = Number(seedsMap[a] || 9999);
-      const sb = Number(seedsMap[b] || 9999);
-      return sa - sb;
-    });
-
-    const positions = standardSeedPositions(bracketSize);
-    const slots = new Array(bracketSize).fill(null);
-
-    positions.forEach((seedRank, slotIndex) => {
-      if (seedRank <= ordered.length) {
-        slots[slotIndex] = ordered[seedRank - 1];
-      }
-    });
-
-    return slots;
-  }
-
-  async function generateFullBracketWithByes(playerIds, legsGoal) {
-    const cleanIds = Array.from(new Set(playerIds.filter(Boolean)));
-    if (cleanIds.length < 2) throw new Error("2 joueurs minimum.");
-
-    const size = nextPowerOfTwo(cleanIds.length);
-    const totalRounds = Math.log2(size);
-    const seededSlots = buildFederalSlots(cleanIds, size);
-
-    const rowsToInsert = [];
-
-    for (let mIdx = 0; mIdx < size / 2; mIdx++) {
-      const p1 = seededSlots[mIdx * 2] || null;
-      const p2 = seededSlots[mIdx * 2 + 1] || null;
-      const isBye = Boolean(p1 && !p2) || Boolean(!p1 && p2);
-
-      rowsToInsert.push({
-        competition_id: compId,
-        stage_type: "knockout",
-        round_number: 1,
-        match_index: mIdx,
-        player1_id: p1,
-        player2_id: p2,
-        seed1: p1 ? (Number(seedsMap[p1]) || null) : null,
-        seed2: p2 ? (Number(seedsMap[p2]) || null) : null,
-        score1: isBye && p1 ? legsGoal : 0,
-        score2: isBye && p2 ? legsGoal : 0,
-        status: isBye ? "completed" : "pending",
-        is_bye: isBye
-      });
-    }
-
-    for (let r = 2; r <= totalRounds; r++) {
-      const matchesInRound = size / Math.pow(2, r);
-      for (let mIdx = 0; mIdx < matchesInRound; mIdx++) {
-        rowsToInsert.push({
-          competition_id: compId,
-          stage_type: "knockout",
-          round_number: r,
-          match_index: mIdx,
-          player1_id: null,
-          player2_id: null,
-          seed1: null,
-          seed2: null,
-          score1: 0,
-          score2: 0,
-          status: "pending",
-          is_bye: false
-        });
-      }
-    }
-
-    const { data: inserted, error } = await sb.from("matches").insert(rowsToInsert).select("id");
-    if (error) {
-      const minimalRows = rowsToInsert.map(({ stage_type, round_number, match_index, is_bye, seed1, seed2, ...rest }) => rest);
-      const { data: fbIns, error: fbErr } = await sb.from("matches").insert(minimalRows).select("id");
-      if (fbErr) throw fbErr;
-      knockoutIds = new Set((fbIns || []).map((r) => String(r.id)));
-    } else {
-      knockoutIds = new Set((inserted || []).map((r) => String(r.id)));
-    }
-
-    await propagateBracketWinners(legsGoal);
-  }
-
-  async function propagateBracketWinners(legsGoal) {
-    const { koMatches } = splitPoolAndKnockoutMatches();
-    if (!koMatches.length) return;
-
-    const byRound = {};
-    koMatches.forEach((m) => {
-      const r = Number(m.round_number || 1);
-      if (!byRound[r]) byRound[r] = [];
-      byRound[r].push(m);
-    });
-
-    const rounds = Object.keys(byRound).map(Number).sort((a, b) => a - b);
-
-    for (let i = 0; i < rounds.length - 1; i++) {
-      const rCurr = rounds[i];
-      const rNext = rounds[i + 1];
-      const currMatches = byRound[rCurr].sort((a, b) => Number(a.match_index || 0) - Number(b.match_index || 0));
-      const nextMatches = byRound[rNext].sort((a, b) => Number(a.match_index || 0) - Number(b.match_index || 0));
-
-      for (const m of currMatches) {
-        const winnerId = getWinnerId(m, legsGoal);
-        const idx = Number(m.match_index || 0);
-        const targetMatch = nextMatches[Math.floor(idx / 2)];
-        if (!targetMatch) continue;
-
-        const isFirstSlot = idx % 2 === 0;
-        const currentVal = isFirstSlot ? targetMatch.player1_id : targetMatch.player2_id;
-        const nextVal = winnerId || null;
-
-        if (currentVal !== nextVal) {
-          const patch = isFirstSlot
-            ? { player1_id: nextVal, seed1: nextVal ? (Number(seedsMap[nextVal]) || null) : null }
-            : { player2_id: nextVal, seed2: nextVal ? (Number(seedsMap[nextVal]) || null) : null };
-          await sb.from("matches").update(patch).eq("id", targetMatch.id);
-        }
-      }
-    }
-  }
-
-  function renderSeedsDrawer() {
-    const regIds = Array.from(new Set(regs.map((r) => r.player_id).filter(Boolean)));
-    const ids = regIds.length ? regIds : Object.keys(playersMap);
-    if (!ids.length) {
-      seedsListEl.innerHTML = `<span class="muted">Aucun joueur inscrit.</span>`;
-      return;
-    }
-    seedsListEl.innerHTML = ids.map((pid) => `
-      <div class="seed-item">
-        <span title="${pName(pid)}">${pName(pid)}</span>
-        <input type="number" min="1" max="512" placeholder="TDS" class="seed-in" data-pid="${pid}" value="${seedsMap[pid] || ""}">
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-left">
+        <img src="/assets/logo_icon_blanc.png" alt="Arena Manager" onerror="this.onerror=null;this.src='/assets/logo_icon.png';">
+        <div>
+          <h1 id="comp-title" style="font-size:20px;">Tournoi</h1>
+          <div id="comp-subtitle" class="muted">Chargement...</div>
+        </div>
+        <span id="role-badge" class="role-badge">Rôle</span>
       </div>
-    `).join("");
+      <div class="header-actions">
+        <a href="dashboard.html" class="btn btn-ghost">← Direct Tournoi</a>
+        <button type="button" id="refresh-btn" class="btn btn-ghost">↻ Actualiser</button>
+        <button type="button" id="logout-btn" class="btn btn-primary">Déconnexion</button>
+      </div>
+    </header>
 
-    seedsListEl.querySelectorAll(".seed-in").forEach((inp) => {
-      inp.addEventListener("change", () => {
-        const pid = inp.dataset.pid;
-        const val = Number(inp.value);
-        if (val >= 1) seedsMap[pid] = val;
-        else delete seedsMap[pid];
-      });
-    });
-  }
+    <section class="stats-strip">
+      <div class="stat-box">
+        <div class="stat-label">Inscrits</div>
+        <div class="stat-val" id="t-stat-players">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Matchs terminés</div>
+        <div class="stat-val" id="t-stat-matches">0 / 0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Leader provisoire</div>
+        <div class="stat-val" id="t-stat-leader">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Timing poule (4 joueurs)</div>
+        <div class="stat-val" id="t-stat-timing">1h12</div>
+      </div>
+    </section>
 
-  function matchScoreHtml(m, locked, legsGoal) {
-    const { p1Id, p2Id, s1, s2, isBye } = parseMatch(m);
-    const done = isMatchFinished(m, legsGoal);
-    return `
-      <div class="match-row ${done ? "finished" : ""}" data-id="${m.id}">
-        <span>
-          <strong>${pName(p1Id, isBye ? "BYE" : "En attente")}</strong>
-          <span style="color:#94A3B8;">vs</span>
-          <strong>${pName(p2Id, isBye ? "BYE" : "En attente")}</strong>
-          ${isBye ? `<span class="badge badge-bye" style="margin-left:6px;">BYE</span>` : (done ? `<span class="badge badge-done" style="margin-left:6px;">Terminé</span>` : `<span class="badge badge-open" style="margin-left:6px;">À jouer</span>`)}
-        </span>
-        <div class="score-controls">
-          <input type="number" min="0" max="99" class="score-in s1" value="${s1}" ${(locked || isBye) ? "disabled" : ""}>
-          <span>:</span>
-          <input type="number" min="0" max="99" class="score-in s2" value="${s2}" ${(locked || isBye) ? "disabled" : ""}>
-          <button type="button" class="btn btn-ok save-m" data-id="${m.id}" ${(locked || isBye) ? "disabled" : ""}>OK</button>
+    <section class="card">
+      <div class="card-header-row" style="margin-bottom:0;">
+        <div>
+          <h2 style="font-size:16px;">Paramètres de séance &amp; cibles</h2>
+          <p id="mode-summary" class="muted">Fléchettes traditionnelles · 1 poule = 1 cible · Roulement complet</p>
+        </div>
+        <div class="role-staff-only" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="t-darts-mode" aria-label="Type de fléchettes">
+            <option value="trad">Traditionnelles (avec scoreur)</option>
+            <option value="electro">Électroniques (sans scoreur)</option>
+          </select>
+          <select id="t-duration" aria-label="Durée par match">
+            <option value="12">12 min / match (~1h12 / poule)</option>
+            <option value="15">15 min / match (~1h30 / poule)</option>
+            <option value="20">20 min / match (~2h00 / poule)</option>
+          </select>
         </div>
       </div>
-    `;
-  }
+    </section>
 
-  function bindSaveButtons() {
-    document.querySelectorAll(".save-m").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const id = btn.dataset.id;
-        const container = btn.closest("[data-id]");
-        const s1 = Number(container.querySelector(".s1").value || 0);
-        const s2 = Number(container.querySelector(".s2").value || 0);
-        const legsGoal = Number(legsWinEl.value || 3);
-        const status = (s1 >= legsGoal || s2 >= legsGoal) ? "completed" : "pending";
-        btn.disabled = true;
-        try {
-          const { error } = await sb.from("matches").update({ score1: s1, score2: s2, status }).eq("id", id);
-          if (error) throw error;
-          showMsg(`Score enregistré (${s1}-${s2})`);
-          await loadData();
-        } catch (err) {
-          showMsg("Erreur : " + (err.message || err), true);
-        } finally {
-          btn.disabled = false;
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-header-row">
+          <div>
+            <h2 style="font-size:16px;">Matchs &amp; Appel sur cible</h2>
+            <p class="muted">Ordre de passage, affectation cible, scoreur et saisie des manches</p>
+          </div>
+        </div>
+        <div id="matches-list"><p class="muted">Chargement des matchs...</p></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header-row">
+          <div>
+            <h2 style="font-size:16px;">Poules &amp; Classements</h2>
+            <p class="muted">1 poule = 1 cible · Goal-average manches gagnées - perdues</p>
+          </div>
+        </div>
+        <div id="pools-standings"><p class="muted">Chargement des classements...</p></div>
+
+        <div class="role-staff-only" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="qual-limit" aria-label="Critère de qualification">
+            <option value="2">Top 2 par poule</option>
+            <option value="3">Top 3 par poule</option>
+            <option value="all">Tous qualifiés (avec BYE)</option>
+          </select>
+          <button type="button" id="gen-ko-btn" class="btn btn-primary">Générer tour suivant</button>
+        </div>
+        <div id="ko-msg" class="muted" style="margin-top:8px;"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { getArenaSession, getCurrentSession, signOutUser } from "./auth.js";
+
+    const params = new URLSearchParams(window.location.search);
+    const compId = params.get("id");
+    const legsGoal = Number(params.get("legs") || 3);
+    const formatMode = params.get("mode") || "pools_2";
+
+    const compTitle = document.getElementById("comp-title");
+    const compSubtitle = document.getElementById("comp-subtitle");
+    const roleBadge = document.getElementById("role-badge");
+    const logoutBtn = document.getElementById("logout-btn");
+    const refreshBtn = document.getElementById("refresh-btn");
+    const matchesListEl = document.getElementById("matches-list");
+    const poolsStandingsEl = document.getElementById("pools-standings");
+    const qualLimitEl = document.getElementById("qual-limit");
+    const genKoBtn = document.getElementById("gen-ko-btn");
+    const koMsg = document.getElementById("ko-msg");
+    const tDartsMode = document.getElementById("t-darts-mode");
+    const tDuration = document.getElementById("t-duration");
+    const modeSummary = document.getElementById("mode-summary");
+
+    tDartsMode.value = params.get("darts") === "electro" ? "electro" : "trad";
+    tDuration.value = String(Number(params.get("dur") || 12));
+
+    const POOL_OF_4_ROTATION = [
+      { aIdx: 0, bIdx: 2, refIdx: 1 },
+      { aIdx: 1, bIdx: 3, refIdx: 0 },
+      { aIdx: 0, bIdx: 3, refIdx: 2 },
+      { aIdx: 1, bIdx: 2, refIdx: 3 },
+      { aIdx: 0, bIdx: 1, refIdx: 2 },
+      { aIdx: 2, bIdx: 3, refIdx: 0 }
+    ];
+
+    let sb = null;
+    let currentRole = "guest";
+    let playersMap = {};
+    let regIds = [];
+    let matchesData = [];
+    let callState = {};
+    let lastPoolA = [];
+    let lastPoolB = [];
+
+    logoutBtn.addEventListener("click", () => signOutUser("index.html"));
+    refreshBtn.addEventListener("click", () => loadData());
+
+    async function initClient() {
+      let cfg = {};
+      try { cfg = await import("./supabase-config.js"); } catch (_) {}
+      try {
+        const authMod = await import("./auth.js");
+        if (typeof authMod.getSupabaseClient === "function") {
+          const c = authMod.getSupabaseClient();
+          if (c) return c;
         }
+      } catch (_) {}
+      const url = cfg.SUPABASE_URL || "https://zawmnidaesvspegsjwov.supabase.co";
+      const key = cfg.SUPABASE_ANON_KEY || "sb_publishable_ci43FWKN312DiNd0TwZAuQ_N1dXo7Bs";
+      return window.supabase.createClient(url, key);
+    }
+
+    function applyRoleUI() {
+      const isStaff = currentRole === "admin" || currentRole === "organizer";
+      roleBadge.textContent = currentRole === "admin"
+        ? "Admin"
+        : currentRole === "organizer"
+          ? "Organisateur"
+          : currentRole === "player"
+            ? "Joueur"
+            : "Invité";
+
+      document.querySelectorAll(".role-staff-only").forEach((el) => {
+        el.classList.toggle("hidden-by-role", !isStaff);
       });
-    });
-  }
+    }
 
-  saveAllScoresBtn.addEventListener("click", async () => {
-    const items = Array.from(document.querySelectorAll("[data-id]")).filter((el) => el.querySelector(".s1") && el.querySelector(".s2"));
-    if (!items.length) return;
-    const legsGoal = Number(legsWinEl.value || 3);
+    function pName(id) {
+      const p = playersMap[id];
+      return p ? (`${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur") : "Joueur";
+    }
 
-    saveAllScoresBtn.disabled = true;
-    let updatedCount = 0;
-    try {
-      for (const item of items) {
-        const id = item.getAttribute("data-id");
-        const s1Input = item.querySelector(".s1");
-        const s2Input = item.querySelector(".s2");
-        if (!s1Input || !s2Input || s1Input.disabled) continue;
+    function getPools(ids) {
+      const poolA = [];
+      const poolB = [];
+      ids.forEach((id, idx) => (idx % 2 === 0 ? poolA : poolB).push(id));
+      return { poolA, poolB };
+    }
 
-        const v1 = Number(s1Input.value || 0);
-        const v2 = Number(s2Input.value || 0);
-        const original = matches.find((m) => String(m.id) === String(id));
-        const orig1 = Number(original?.score1 ?? 0);
-        const orig2 = Number(original?.score2 ?? 0);
+    function formatPoolDuration(minsPerMatch) {
+      const pool4Mins = minsPerMatch * 6;
+      const h = Math.floor(pool4Mins / 60);
+      const m = pool4Mins % 60;
+      return h > 0 ? `${h}h${String(m).padStart(2, "0")}` : `${m} min`;
+    }
 
-        if (v1 !== orig1 || v2 !== orig2 || (v1 >= legsGoal || v2 >= legsGoal)) {
-          const status = (v1 >= legsGoal || v2 >= legsGoal) ? "completed" : (original?.status || "pending");
-          const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status }).eq("id", id);
-          if (error) throw error;
-          updatedCount++;
+    function updateSummary() {
+      const isTrad = tDartsMode.value === "trad";
+      const mins = Number(tDuration.value || 12);
+      const poolLabel = formatPoolDuration(mins);
+      document.getElementById("t-stat-timing").textContent = poolLabel;
+      modeSummary.textContent = `${isTrad ? "Fléchettes traditionnelles (avec scoreur)" : "Fléchettes électroniques (sans scoreur)"} · 1 poule = 1 cible · ${mins} min/match (~${poolLabel} / poule de 4)`;
+    }
+
+    function renderAll() {
+      updateSummary();
+      const isTrad = tDartsMode.value === "trad";
+      const mins = Number(tDuration.value || 12);
+      const canEdit = currentRole === "admin" || currentRole === "organizer";
+      const canScore = canEdit || (currentRole === "player" && isTrad);
+
+      document.getElementById("t-stat-players").textContent = String(regIds.length);
+
+      const { poolA, poolB } = getPools(regIds);
+      const setA = new Set(poolA);
+      const setB = new Set(poolB);
+
+      const table = {};
+      regIds.forEach((id) => {
+        table[id] = { id, name: pName(id), played: 0, wins: 0, ga: 0, pts: 0 };
+      });
+
+      let idxA = 0;
+      let idxB = 0;
+      let idxG = 0;
+      let completedCount = 0;
+
+      const callLabels = {
+        waiting: { text: "En attente", cls: "call-waiting" },
+        called: { text: "Appelé", cls: "call-called" },
+        playing: { text: "En cours", cls: "call-playing" },
+        done: { text: "Terminé", cls: "call-done" }
+      };
+
+      if (!matchesData.length) {
+        matchesListEl.innerHTML = `<p class="muted">Aucun match trouvé pour ce tournoi.</p>`;
+        document.getElementById("t-stat-matches").textContent = "0 / 0";
+        document.getElementById("t-stat-leader").textContent = "—";
+      } else {
+        matchesListEl.innerHTML = matchesData.map((m, idx) => {
+          const p1 = m.player1_id || m.home_player_id;
+          const p2 = m.player2_id || m.away_player_id;
+          const s1 = Number(m.score1 ?? m.home_score ?? 0);
+          const s2 = Number(m.score2 ?? m.away_score ?? 0);
+
+          let poolLabel = "Tableau";
+          let targetNum = 1;
+          let step = idxG;
+          let poolArr = regIds;
+
+          if (formatMode === "pools_2" && setA.has(p1) && setA.has(p2)) {
+            poolLabel = "Poule 1";
+            targetNum = 1;
+            step = idxA++;
+            poolArr = poolA;
+          } else if (formatMode === "pools_2" && setB.has(p1) && setB.has(p2)) {
+            poolLabel = "Poule 2";
+            targetNum = 2;
+            step = idxB++;
+            poolArr = poolB;
+          } else {
+            targetNum = (idxG % 4) + 1;
+            step = idxG++;
+          }
+
+          let refId = null;
+          if (poolArr.length === 4 && step < POOL_OF_4_ROTATION.length) {
+            refId = poolArr[POOL_OF_4_ROTATION[step].refIdx] || null;
+          } else {
+            const others = regIds.filter((id) => id !== p1 && id !== p2);
+            if (others.length) refId = others[idx % others.length];
+          }
+
+          const isDone = (s1 >= legsGoal || s2 >= legsGoal) || m.status === "completed";
+          if (isDone) completedCount++;
+
+          if (isDone && table[p1] && table[p2]) {
+            table[p1].played++;
+            table[p2].played++;
+            table[p1].ga += (s1 - s2);
+            table[p2].ga += (s2 - s1);
+            if (s1 > s2) {
+              table[p1].wins++;
+              table[p1].pts += 1;
+            } else if (s2 > s1) {
+              table[p2].wins++;
+              table[p2].pts += 1;
+            }
+          }
+
+          const st = callState[m.id] || (isDone ? "done" : "waiting");
+          const stInfo = callLabels[st] || callLabels.waiting;
+          const refText = isTrad && refId ? `<span>· <strong>Scoreur :</strong> ${pName(refId)}</span>` : "";
+          const etaText = `<span>· +${step * mins} min</span>`;
+
+          const callControl = canEdit
+            ? `<select class="t-call-sel" data-id="${m.id}" aria-label="Statut d'appel">
+                <option value="waiting" ${st === "waiting" ? "selected" : ""}>En attente</option>
+                <option value="called" ${st === "called" ? "selected" : ""}>Appelé</option>
+                <option value="playing" ${st === "playing" ? "selected" : ""}>En cours</option>
+                <option value="done" ${st === "done" ? "selected" : ""}>Terminé</option>
+              </select>`
+            : `<span class="call-badge ${stInfo.cls}">${stInfo.text}</span>`;
+
+          const scoreArea = canScore
+            ? `<div class="score-group">
+                 ${callControl}
+                 <input type="number" min="0" max="9" class="ts1" value="${s1}" aria-label="Score joueur 1">
+                 <span>:</span>
+                 <input type="number" min="0" max="9" class="ts2" value="${s2}" aria-label="Score joueur 2">
+                 <button type="button" class="btn btn-ok save-m" data-id="${m.id}">OK</button>
+               </div>`
+            : `<div class="score-group">
+                 <span class="call-badge ${stInfo.cls}">${stInfo.text}</span>
+                 <span class="muted" style="font-weight:700;color:#e2e8f0;">${s1} : ${s2}</span>
+               </div>`;
+
+          return `
+            <div class="match-row" data-id="${m.id}">
+              <div>
+                <div class="match-title">#${idx + 1} ${pName(p1)} vs ${pName(p2)}</div>
+                <div class="match-sub">
+                  <span class="target-pill">Cible ${targetNum}</span>
+                  <span>${poolLabel}</span>
+                  ${refText}
+                  ${etaText}
+                </div>
+              </div>
+              ${scoreArea}
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("t-stat-matches").textContent = `${completedCount} / ${matchesData.length}`;
+        const overallSorted = Object.values(table).sort((a, b) => b.pts - a.pts || b.ga - a.ga || b.wins - a.wins);
+        document.getElementById("t-stat-leader").textContent = overallSorted[0] ? overallSorted[0].name : "—";
+
+        if (canEdit) {
+          document.querySelectorAll(".t-call-sel").forEach((sel) => {
+            sel.addEventListener("change", () => {
+              callState[sel.getAttribute("data-id")] = sel.value;
+              renderAll();
+            });
+          });
+        }
+
+        if (canScore) {
+          document.querySelectorAll(".save-m").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const id = btn.getAttribute("data-id");
+              const row = btn.closest(".match-row");
+              const v1 = Number(row.querySelector(".ts1").value || 0);
+              const v2 = Number(row.querySelector(".ts2").value || 0);
+              const status = (v1 >= legsGoal || v2 >= legsGoal) ? "completed" : "pending";
+              btn.disabled = true;
+              try {
+                const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status }).eq("id", id);
+                if (error) throw error;
+                await loadData();
+              } finally {
+                btn.disabled = false;
+              }
+            });
+          });
         }
       }
-      showMsg(updatedCount ? `${updatedCount} score(s) enregistré(s).` : "Aucune modification.");
-      await loadData();
-    } catch (err) {
-      showMsg("Erreur : " + (err.message || err), true);
-    } finally {
-      saveAllScoresBtn.disabled = false;
-    }
-  });
 
-  function renderKnockoutTree(koMatches, legsGoal) {
-    if (!koMatches.length) {
-      return `<p class="muted">Aucun tableau généré.</p>`;
-    }
+      const sortRows = (a, b) => b.pts - a.pts || b.ga - a.ga || b.wins - a.wins;
+      const rowsA = poolA.map((id) => table[id]).filter(Boolean).sort(sortRows);
+      const rowsB = poolB.map((id) => table[id]).filter(Boolean).sort(sortRows);
+      lastPoolA = rowsA;
+      lastPoolB = rowsB;
 
-    const roundsMap = {};
-    koMatches.forEach((m) => {
-      const r = Number(m.round_number || 1);
-      if (!roundsMap[r]) roundsMap[r] = [];
-      roundsMap[r].push(m);
-    });
-
-    const allRounds = Object.keys(roundsMap).map(Number).sort((a, b) => a - b);
-    const totalRounds = Math.max(allRounds[allRounds.length - 1] || 1, 1);
-
-    if (!allRounds.includes(activeRoundFilter)) {
-      activeRoundFilter = allRounds[0];
-    }
-
-    const visibleRounds = bracketScope === "ACTIVE"
-      ? allRounds.filter((r) => r === activeRoundFilter || r === activeRoundFilter + 1)
-      : allRounds;
-
-    const finalMatch = (roundsMap[totalRounds] || [])[0];
-    const champId = finalMatch ? getWinnerId(finalMatch, legsGoal) : null;
-
-    const roundSelectorHtml = allRounds.map((r) =>
-      `<option value="${r}" ${r === activeRoundFilter ? "selected" : ""}>${roundLabel(r, totalRounds)}</option>`
-    ).join("");
-
-    const colsHtml = visibleRounds.map((r) => {
-      const roundMatches = (roundsMap[r] || []).sort(
-        (a, b) => Number(a.match_index || 0) - Number(b.match_index || 0)
-      );
-
-      const cards = roundMatches.map((m, idx) => {
-        const { p1Id, p2Id, s1, s2, isBye } = parseMatch(m);
-        const winId = getWinnerId(m, legsGoal);
-        const w1 = winId && winId === p1Id;
-        const w2 = winId && winId === p2Id;
-        const canEdit = !isBye && Boolean(p1Id && p2Id);
-        const seed1 = m.seed1 || seedsMap[p1Id];
-        const seed2 = m.seed2 || seedsMap[p2Id];
-
-        return `
-          <div class="b-card ${isBye ? "bye" : (winId ? "done" : "")}" data-id="${m.id}">
-            <div class="b-head">
-              <span>#${idx + 1}</span>
-              <span>${isBye ? "BYE" : (winId ? "Validé" : (canEdit ? "À jouer" : "En attente"))}</span>
-            </div>
-
-            <div class="b-row ${w1 ? "winner" : (!p1Id ? "empty" : "")}">
-              <span class="b-name" title="${pName(p1Id, isBye ? "BYE" : "En attente")}">
-                ${seed1 ? `<span class="badge-seed">#${seed1}</span>` : ""}${pName(p1Id, isBye ? "BYE" : "En attente")}
-              </span>
-              <input type="number" min="0" max="99" class="score-in s1" value="${s1}" ${canEdit ? "" : "disabled"}>
-            </div>
-
-            <div class="b-row ${w2 ? "winner" : (!p2Id ? "empty" : "")}">
-              <span class="b-name" title="${pName(p2Id, isBye ? "BYE" : "En attente")}">
-                ${seed2 ? `<span class="badge-seed">#${seed2}</span>` : ""}${pName(p2Id, isBye ? "BYE" : "En attente")}
-              </span>
-              <input type="number" min="0" max="99" class="score-in s2" value="${s2}" ${canEdit ? "" : "disabled"}>
-            </div>
-
-            ${canEdit ? `
-              <div class="b-foot">
-                <button type="button" class="btn btn-ok save-m" data-id="${m.id}">OK</button>
-              </div>
-            ` : ""}
+      const qLimit = qualLimitEl.value === "all" ? "all" : Number(qualLimitEl.value || 2);
+      const makePoolHtml = (label, targetNum, rows) => `
+        <div class="pool-card">
+          <div class="pool-head">
+            <strong>${label}</strong>
+            <span class="target-pill">Cible ${targetNum}</span>
           </div>
-        `;
-      }).join("");
-
-      return `
-        <div class="bracket-col">
-          <div class="bracket-col-title">${roundLabel(r, totalRounds)} (${roundMatches.length})</div>
-          <div class="bracket-col-matches">${cards}</div>
+          <table>
+            <thead><tr><th>#</th><th>Joueur</th><th>J</th><th>G</th><th>GA</th><th>Pts</th></tr></thead>
+            <tbody>
+              ${rows.map((r, i) => {
+                const qual = qLimit === "all" || i < qLimit;
+                const gaStr = r.ga > 0 ? `+${r.ga}` : `${r.ga}`;
+                return `<tr><td>${i + 1}</td><td>${r.name}${qual ? `<span class="qual-chip">Qualifié</span>` : ""}</td><td>${r.played}</td><td>${r.wins}</td><td>${gaStr}</td><td><strong>${r.pts}</strong></td></tr>`;
+              }).join("")}
+            </tbody>
+          </table>
         </div>
       `;
-    }).join("");
 
-    return `
-      <div class="bracket-toolbar">
-        <div class="controls-row">
-          <label class="field-label" for="bracket-scope">Affichage arbre :</label>
-          <select id="bracket-scope" class="select">
-            <option value="ALL" ${bracketScope === "ALL" ? "selected" : ""}>Arbre complet</option>
-            <option value="ACTIVE" ${bracketScope === "ACTIVE" ? "selected" : ""}>Tour en cours + Tour suivant</option>
-          </select>
-
-          ${bracketScope === "ACTIVE" ? `
-            <label class="field-label" for="active-round-sel">Tour :</label>
-            <select id="active-round-sel" class="select">${roundSelectorHtml}</select>
-          ` : ""}
-        </div>
-      </div>
-
-      <div class="bracket-viewport">
-        <div class="bracket-tree">${colsHtml}</div>
-      </div>
-
-      ${champId ? `
-        <div class="champion-banner">
-          <strong style="font-size:16px;color:#86EFAC;">🏆 Vainqueur du tournoi : ${pName(champId)}</strong>
-        </div>
-      ` : ""}
-    `;
-  }
-
-  function render() {
-    try {
-      const mode = viewModeEl.value;
-      const legsGoal = Number(legsWinEl.value || 3);
-      const qualTop = Number(qualTopEl.value || 2);
-      const { poolMatches, koMatches } = splitPoolAndKnockoutMatches();
-
-      const regIds = regs.map((r) => r.player_id).filter(Boolean);
-      const matchPlayerIds = [];
-      poolMatches.forEach((m) => {
-        const { p1Id, p2Id } = parseMatch(m);
-        if (p1Id) matchPlayerIds.push(p1Id);
-        if (p2Id) matchPlayerIds.push(p2Id);
-      });
-      const ids = Array.from(new Set(regIds.length ? [...regIds, ...matchPlayerIds] : matchPlayerIds));
-
-      document.getElementById("k-players").textContent = ids.length;
-      document.getElementById("k-legs").textContent = legsGoal;
-
-      const doneMatches = matches.filter((m) => isMatchFinished(m, legsGoal)).length;
-      document.getElementById("k-matches").textContent = `${doneMatches} / ${matches.length}`;
-
-      const rawPools = ids.length >= 4
-        ? [
-            { key: "A", label: "Poule A", playerIds: ids.filter((_, idx) => idx % 2 === 0) },
-            { key: "B", label: "Poule B", playerIds: ids.filter((_, idx) => idx % 2 === 1) }
-          ]
-        : [{ key: "ALL", label: "Championnat", playerIds: ids }];
-
-      const assignedMatchIds = new Set();
-
-      lastPools = rawPools.map((pool) => {
-        const pSet = new Set(pool.playerIds);
-        const stats = {};
-        pool.playerIds.forEach((pid) => {
-          stats[pid] = { id: pid, name: pName(pid), played: 0, wins: 0, diff: 0, pts: 0 };
-        });
-
-        const pMatches = poolMatches.filter((m) => {
-          const { p1Id, p2Id } = parseMatch(m);
-          const matchInPool = (pSet.has(p1Id) && pSet.has(p2Id)) || rawPools.length === 1;
-          if (matchInPool) assignedMatchIds.add(String(m.id));
-          return matchInPool;
-        });
-
-        const pendingMatches = pMatches.filter((m) => !isMatchFinished(m, legsGoal));
-        const completedMatches = pMatches.filter((m) => isMatchFinished(m, legsGoal));
-
-        completedMatches.forEach((m) => {
-          const { p1Id, p2Id, s1, s2 } = parseMatch(m);
-          if (stats[p1Id] && stats[p2Id]) {
-            stats[p1Id].played++;
-            stats[p2Id].played++;
-            stats[p1Id].diff += (s1 - s2);
-            stats[p2Id].diff += (s2 - s1);
-            if (s1 > s2) { stats[p1Id].wins++; stats[p1Id].pts += 3; }
-            else if (s2 > s1) { stats[p2Id].wins++; stats[p2Id].pts += 3; }
-          }
-        });
-
-        const standings = Object.values(stats).sort((a, b) => b.pts - a.pts || b.wins - a.wins || b.diff - a.diff);
-        return { ...pool, pendingMatches, completedMatches, standings, isDone: validated.has(pool.key) };
-      });
-
-      const orphanPoolMatches = poolMatches.filter((m) => !assignedMatchIds.has(String(m.id)));
-      if (orphanPoolMatches.length) {
-        lastPools.push({
-          key: "EXTRA",
-          label: "Autres rencontres",
-          playerIds: [],
-          pendingMatches: orphanPoolMatches.filter((m) => !isMatchFinished(m, legsGoal)),
-          completedMatches: orphanPoolMatches.filter((m) => isMatchFinished(m, legsGoal)),
-          standings: [],
-          isDone: false
-        });
-      }
-
-      if (mode === "knockout") {
-        document.getElementById("k-validated").textContent = `${koMatches.length} match(s)`;
-        stageHeadingEl.textContent = "Tableau final";
-        stageContentEl.innerHTML = renderKnockoutTree(koMatches, legsGoal);
+      if (!regIds.length) {
+        poolsStandingsEl.innerHTML = `<p class="muted">Aucun joueur inscrit sur ce tournoi.</p>`;
+      } else if (formatMode === "pools_2" && regIds.length >= 4) {
+        poolsStandingsEl.innerHTML = makePoolHtml("Poule 1", 1, rowsA) + makePoolHtml("Poule 2", 2, rowsB);
       } else {
-        stageHeadingEl.textContent = mode === "pools_2" ? "Poules & Matchs" : "Rencontres";
-        const valCount = lastPools.filter((p) => p.isDone).length;
-        document.getElementById("k-validated").textContent = `${valCount} / ${lastPools.length}`;
+        poolsStandingsEl.innerHTML = makePoolHtml("Classement", 1, Object.values(table).sort(sortRows));
+      }
+    }
 
-        if (!poolMatches.length) {
-          stageContentEl.innerHTML = `<p class="muted">Aucun match de poule.</p>`;
-        } else {
-          const visible = lastPools.filter((p) => poolFilterEl.value === "ALL" || p.key === poolFilterEl.value || p.key === "ALL" || p.key === "EXTRA");
+    tDartsMode.addEventListener("change", renderAll);
+    tDuration.addEventListener("change", renderAll);
+    qualLimitEl.addEventListener("change", renderAll);
 
-          stageContentEl.innerHTML = `<div class="grid-2">` + visible.map((pool) => {
-            const todoHtml = pool.pendingMatches.length
-              ? pool.pendingMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
-              : `<p class="muted" style="margin-bottom:6px;">Terminé</p>`;
-
-            const doneHtml = pool.completedMatches.length
-              ? `<div class="section-sublabel">Terminés (${pool.completedMatches.length})</div>` +
-                pool.completedMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
-              : "";
-
-            return `
-              <div class="pool-box ${pool.isDone ? "done" : ""}">
-                <div class="pool-head">
-                  <div>
-                    <strong style="font-size:15px;">${pool.label}</strong>
-                    <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}" style="margin-left:8px;">
-                      ${pool.isDone ? "Validée" : "En cours"}
-                    </span>
-                  </div>
-                  ${pool.key !== "EXTRA" ? `
-                    <button type="button" class="btn ${pool.isDone ? "btn-warn" : "btn-dark"} val-btn" data-key="${pool.key}">
-                      ${pool.isDone ? "Déverrouiller" : "Valider"}
-                    </button>
-                  ` : ""}
-                </div>
-                <div class="section-sublabel">À jouer (${pool.pendingMatches.length})</div>
-                ${todoHtml}
-                ${doneHtml}
-              </div>
-            `;
-          }).join("") + `</div>`;
+    genKoBtn.addEventListener("click", async () => {
+      if (currentRole !== "admin" && currentRole !== "organizer") return;
+      const qLimit = qualLimitEl.value === "all" ? "all" : Number(qualLimitEl.value || 2);
+      const qA = (qLimit === "all" ? lastPoolA : lastPoolA.slice(0, qLimit)).map((r) => r.id);
+      const qB = (qLimit === "all" ? lastPoolB : lastPoolB.slice(0, qLimit)).map((r) => r.id);
+      const ordered = [];
+      const maxL = Math.max(qA.length, qB.length);
+      for (let i = 0; i < maxL; i++) {
+        if (qA[i]) ordered.push(qA[i]);
+        if (qB[i]) ordered.push(qB[i]);
+      }
+      if (ordered.length < 2) {
+        koMsg.textContent = "Pas assez de qualifiés pour générer le tour suivant.";
+        return;
+      }
+      genKoBtn.disabled = true;
+      try {
+        const newRows = [];
+        for (let i = 0; i + 1 < ordered.length; i += 2) {
+          newRows.push({
+            competition_id: compId,
+            player1_id: ordered[i],
+            player2_id: ordered[i + 1],
+            score1: 0,
+            score2: 0,
+            status: "pending"
+          });
         }
+        if (newRows.length) {
+          const { error } = await sb.from("matches").insert(newRows);
+          if (error) {
+            koMsg.textContent = error.message;
+            return;
+          }
+        }
+        koMsg.textContent = ordered.length % 2 === 1
+          ? `${newRows.length} match(s) créés · ${pName(ordered[ordered.length - 1])} exempt (BYE).`
+          : `${newRows.length} match(s) créés.`;
+        await loadData();
+      } finally {
+        genKoBtn.disabled = false;
+      }
+    });
+
+    async function loadData() {
+      if (!compId) {
+        compSubtitle.textContent = "Aucun tournoi sélectionné.";
+        matchesListEl.innerHTML = `<p class="muted">Sélectionnez un tournoi depuis le tableau de bord.</p>`;
+        poolsStandingsEl.innerHTML = `<p class="muted">Aucun classement disponible.</p>`;
+        return;
       }
 
-      const poolsWithStandings = lastPools.filter((p) => p.standings && p.standings.length);
-      if (poolsWithStandings.length) {
-        rankingContentEl.innerHTML = `<div class="grid-2">` + poolsWithStandings.map((pool) => `
-          <div class="pool-box">
-            <div class="pool-head">
-              <strong>${pool.label}</strong>
-              <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}">${pool.isDone ? "Validé" : "Provisoire"}</span>
-            </div>
-            <table>
-              <thead><tr><th>#</th><th>Joueur</th><th>J</th><th>V</th><th>Diff</th><th>Pts</th></tr></thead>
-              <tbody>
-                ${pool.standings.map((r, idx) => `
-                  <tr>
-                    <td>${idx + 1}</td>
-                    <td>${r.name} ${idx < qualTop ? `<span class="qual-tag">Qualifié</span>` : ""}</td>
-                    <td>${r.played}</td>
-                    <td>${r.wins}</td>
-                    <td>${r.diff >= 0 ? "+" + r.diff : r.diff}</td>
-                    <td><strong>${r.pts}</strong></td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        `).join("") + `</div>`;
-      } else {
-        rankingContentEl.innerHTML = `<p class="muted">—</p>`;
-      }
-
-      const scopeSel = document.getElementById("bracket-scope");
-      if (scopeSel) {
-        scopeSel.addEventListener("change", () => {
-          bracketScope = scopeSel.value;
-          render();
-        });
-      }
-
-      const roundSel = document.getElementById("active-round-sel");
-      if (roundSel) {
-        roundSel.addEventListener("change", () => {
-          activeRoundFilter = Number(roundSel.value);
-          render();
-        });
-      }
-
-      bindSaveButtons();
-      document.querySelectorAll(".val-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const k = btn.dataset.key;
-          if (validated.has(k)) validated.delete(k); else validated.add(k);
-          render();
-        });
-      });
-    } catch (err) {
-      showBanner("Erreur : " + (err && err.message ? err.message : err));
-    }
-  }
-
-  async function loadData() {
-    hideBanner();
-    if (!compId) {
-      document.getElementById("t-title").textContent = "Aucun tournoi";
-      stageContentEl.innerHTML = `<p class="muted">—</p>`;
-      return;
-    }
-
-    try {
-      const { data: comp, error: compErr } = await sb.from("competitions").select("*").eq("id", compId).maybeSingle();
-      if (compErr) throw compErr;
+      const { data: comp } = await sb.from("competitions").select("name, competition_date").eq("id", compId).single();
       if (comp) {
-        document.getElementById("t-title").textContent = comp.name || "Tournoi";
-        document.getElementById("t-sub").textContent = `${comp.competition_date || "—"} • ${comp.status || "en cours"}`;
+        compTitle.textContent = comp.name || "Tournoi";
+        compSubtitle.textContent = `${comp.competition_date || ""} · ${legsGoal} manche(s) gagnante(s)`;
       }
 
-      const { data: pData, error: pErr } = await sb.from("players").select("*");
-      if (pErr) throw pErr;
+      const { data: pList } = await sb.from("players").select("id, first_name, last_name");
       playersMap = {};
-      (pData || []).forEach((p) => { playersMap[p.id] = p; });
+      (pList || []).forEach((p) => { playersMap[p.id] = p; });
 
-      const { data: rData, error: rErr } = await sb.from("registrations").select("player_id").eq("competition_id", compId);
-      if (rErr) throw rErr;
-      regs = rData || [];
+      const { data: regs } = await sb.from("registrations").select("player_id").eq("competition_id", compId);
+      regIds = Array.from(new Set((regs || []).map((r) => r.player_id).filter(Boolean)));
 
-      const { data: mData, error: mErr } = await sb.from("matches").select("*").eq("competition_id", compId);
-      if (mErr) throw mErr;
-      matches = mData || [];
+      const { data: mList } = await sb.from("matches").select("*").eq("competition_id", compId);
+      matchesData = mList || [];
 
-      const legsGoal = Number(legsWinEl.value || 3);
-      const { koMatches } = splitPoolAndKnockoutMatches();
-      if (koMatches.length) {
-        await propagateBracketWinners(legsGoal);
-        const { data: mRefreshed } = await sb.from("matches").select("*").eq("competition_id", compId);
-        matches = mRefreshed || matches;
-      }
-
-      if (seedsDrawer.classList.contains("open")) {
-        renderSeedsDrawer();
-      }
-      render();
-    } catch (err) {
-      showBanner("Erreur Supabase : " + (err && err.message ? err.message : err));
-    }
-  }
-
-  nextBtn.addEventListener("click", async () => {
-    const qualTop = Number(qualTopEl.value || 2);
-    const legsGoal = Number(legsWinEl.value || 3);
-    const allRegisteredIds = Array.from(new Set(regs.map((r) => r.player_id).filter(Boolean)));
-    const donePools = lastPools.filter((p) => p.isDone && p.standings && p.standings.length);
-
-    let qualifiedIds = [];
-    if (qualTop >= 999) {
-      qualifiedIds = allRegisteredIds;
-    } else if (donePools.length >= 2) {
-      const qA = donePools[0].standings.slice(0, qualTop).map((s) => s.id);
-      const qB = donePools[1].standings.slice(0, qualTop).map((s) => s.id);
-      const maxLen = Math.max(qA.length, qB.length);
-      for (let i = 0; i < maxLen; i++) {
-        if (qA[i]) qualifiedIds.push(qA[i]);
-        if (qB[i]) qualifiedIds.push(qB[i]);
-      }
-    } else if (donePools.length === 1) {
-      qualifiedIds = donePools[0].standings.slice(0, qualTop).map((s) => s.id);
-    } else {
-      showMsg("Validez au moins une poule ou sélectionnez « Tous (KO direct) ».", true);
-      return;
+      renderAll();
     }
 
-    if (qualifiedIds.length < 2) {
-      showMsg("2 joueurs minimum requis.", true);
-      return;
-    }
-
-    nextBtn.disabled = true;
-    try {
-      const { koMatches } = splitPoolAndKnockoutMatches();
-      for (const oldKo of koMatches) {
-        await sb.from("matches").delete().eq("id", oldKo.id);
-      }
-
-      await generateFullBracketWithByes(qualifiedIds, legsGoal);
-      activeRoundFilter = 1;
-      viewModeEl.value = "knockout";
-
-      const size = nextPowerOfTwo(qualifiedIds.length);
-      showMsg(`Tableau généré (${qualifiedIds.length} joueurs • grille ${size}).`);
-      await loadData();
-    } catch (err) {
-      showMsg("Erreur : " + (err.message || err), true);
-    } finally {
-      nextBtn.disabled = false;
-    }
-  });
-
-  [viewModeEl, legsWinEl, poolFilterEl, qualTopEl].forEach((el) => el.addEventListener("change", render));
-  reloadBtn.addEventListener("click", async () => {
-    await loadData();
-    showMsg("Actualisé.");
-  });
-
-  (async () => {
-    try {
+    (async () => {
       sb = await initClient();
-      const { data: { session } } = await sb.auth.getSession();
-      sessionBadge.textContent = session && session.user ? (session.user.email || "Connecté") : "Public";
+      const arenaSession = getArenaSession();
+      const supaSession = await getCurrentSession();
+      if (arenaSession) currentRole = arenaSession.role || "organizer";
+      else if (supaSession && supaSession.user) currentRole = "player";
+      applyRoleUI();
       await loadData();
-    } catch (err) {
-      sessionBadge.textContent = "Erreur";
-      showBanner("Erreur Supabase : " + (err && err.message ? err.message : ""));
-    }
-  })();
-</script>
-
+    })();
+  </script>
 </body>
-
 </html>
