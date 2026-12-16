@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
@@ -25,31 +25,37 @@ box-sizing:border-box;
 }
 
 :root{
---bg-page:#F8FAFC;
---bg-surface:#FFFFFF;
---bg-subtle:#F1F5F9;
---navy:#0F172A;
---primary:#2563EB;
---primary-hover:#1D4ED8;
---primary-soft:#EFF6FF;
---primary-border:#BFDBFE;
---border:#E2E8F0;
---text-main:#0F172A;
---text-muted:#64748B;
---success:#16A34A;
---success-bg:#F0FDF4;
---warn:#D97706;
---warn-bg:#FFFBEB;
---danger:#DC2626;
---danger-bg:#FEF2F2;
---shadow-sm:0 1px 3px rgba(15,23,42,0.04), 0 1px 2px rgba(15,23,42,0.03);
+--bg-page:#070D19;
+--bg-surface:#0F172A;
+--bg-elevated:#162238;
+--bg-subtle:#1E293B;
+--navy:#070D19;
+--primary:#3B82F6;
+--primary-hover:#2563EB;
+--primary-soft:rgba(59,130,246,0.14);
+--primary-border:rgba(59,130,246,0.35);
+--border:rgba(148,163,184,0.16);
+--border-strong:rgba(148,163,184,0.28);
+--text-main:#F8FAFC;
+--text-muted:#94A3B8;
+--success:#22C55E;
+--success-bg:rgba(34,197,94,0.12);
+--warn:#F59E0B;
+--warn-bg:rgba(245,158,11,0.14);
+--danger:#EF4444;
+--danger-bg:rgba(239,68,68,0.14);
+--bye:#818CF8;
+--bye-bg:rgba(129,140,248,0.14);
+--shadow-card:0 10px 25px -5px rgba(0,0,0,0.45), 0 4px 10px -6px rgba(0,0,0,0.35);
 }
 
 body{
-background:var(--bg-page);
+background:radial-gradient(circle at top right, rgba(37,99,235,0.12), transparent 42%), var(--bg-page);
 color:var(--text-main);
 font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 line-height:1.5;
+min-height:100vh;
+font-variant-numeric:tabular-nums;
 }
 
 h1, h2, h3, .brand-name, .stat-value{
@@ -60,7 +66,7 @@ font-family:'Plus Jakarta Sans', 'Inter', sans-serif;
 position:fixed;
 left:0;
 top:0;
-width:250px;
+width:254px;
 height:100vh;
 background:var(--bg-surface);
 border-right:1px solid var(--border);
@@ -78,7 +84,7 @@ transform:translateX(-100%);
 
 body.tv-mode .main{
 margin-left:0;
-max-width:1400px;
+max-width:1480px;
 margin-inline:auto;
 }
 
@@ -98,7 +104,8 @@ border-bottom:1px solid var(--border);
 width:42px;
 height:42px;
 border-radius:12px;
-background:var(--navy);
+background:var(--bg-elevated);
+border:1px solid var(--border-strong);
 display:flex;
 align-items:center;
 justify-content:center;
@@ -115,6 +122,7 @@ object-fit:contain;
 .brand-name{
 font-size:16px;
 font-weight:800;
+color:var(--text-main);
 }
 
 .brand-tag{
@@ -132,7 +140,6 @@ border:1px solid var(--border);
 border-radius:14px;
 padding:12px 16px;
 margin-bottom:16px;
-box-shadow:var(--shadow-sm);
 }
 
 .nav-menu{
@@ -152,16 +159,18 @@ font-size:14px;
 font-weight:600;
 color:var(--text-muted);
 text-decoration:none;
+transition:all 0.15s ease;
 }
 
 .nav-link:hover, .nav-link.active{
 background:var(--primary-soft);
-color:var(--primary);
+color:#93C5FD;
+border:1px solid var(--primary-border);
 }
 
 .main{
-margin-left:250px;
-padding:28px 34px 52px;
+margin-left:254px;
+padding:28px 34px 56px;
 transition:margin-left 0.22s ease;
 }
 
@@ -172,12 +181,15 @@ align-items:center;
 gap:14px;
 flex-wrap:wrap;
 margin-bottom:22px;
+padding-bottom:18px;
+border-bottom:1px solid var(--border);
 }
 
 .topbar h1{
 font-size:26px;
 font-weight:800;
 letter-spacing:-0.02em;
+color:var(--text-main);
 }
 
 .topbar p{
@@ -193,8 +205,9 @@ flex-wrap:wrap;
 }
 
 .user-pill{
-background:var(--bg-surface);
-border:1px solid var(--border);
+background:var(--bg-elevated);
+border:1px solid var(--border-strong);
+color:#E2E8F0;
 padding:7px 13px;
 border-radius:999px;
 font-size:12.5px;
@@ -217,67 +230,83 @@ transition:all 0.15s ease;
 }
 
 .btn:disabled{
-opacity:0.55;
+opacity:0.45;
 cursor:not-allowed;
 }
 
 .btn-white{
-background:var(--bg-surface);
+background:var(--bg-elevated);
 color:var(--text-main);
-border:1px solid var(--border);
+border:1px solid var(--border-strong);
 padding:8px 13px;
 }
 
-.btn-white:hover{
+.btn-white:hover:not(:disabled){
 background:var(--bg-subtle);
 }
 
 .btn-dark{
-background:var(--navy);
-color:#FFFFFF;
+background:#1E293B;
+color:#F8FAFC;
+border:1px solid var(--border-strong);
 padding:9px 14px;
+}
+
+.btn-dark:hover:not(:disabled){
+background:#334155;
 }
 
 .btn-primary{
 background:var(--primary);
 color:#FFFFFF;
 padding:9px 15px;
+box-shadow:0 4px 14px rgba(59,130,246,0.3);
 }
 
-.btn-primary:hover{
+.btn-primary:hover:not(:disabled){
 background:var(--primary-hover);
 }
 
 .btn-warn{
 background:var(--warn-bg);
-color:#92400E;
-border:1px solid #FDE68A;
+color:#FCD34D;
+border:1px solid rgba(245,158,11,0.35);
 padding:8px 12px;
 }
 
 .btn-danger{
 background:var(--danger-bg);
-color:var(--danger);
-border:1px solid #FECACA;
+color:#FCA5A5;
+border:1px solid rgba(239,68,68,0.35);
 padding:8px 13px;
 }
 
 .btn-ok{
 background:var(--success);
-color:#FFFFFF;
-padding:5px 10px;
+color:#052E16;
+font-weight:700;
+padding:5px 11px;
 font-size:11.5px;
+}
+
+.btn-ok:hover:not(:disabled){
+background:#4ADE80;
 }
 
 .banner{
 background:var(--danger-bg);
-border:1px solid #FECACA;
-color:#991B1B;
+border:1px solid rgba(239,68,68,0.4);
+color:#FECACA;
 padding:12px 16px;
 border-radius:12px;
 font-size:13.5px;
 margin-bottom:20px;
 display:none;
+}
+
+.banner a{
+color:#FFFFFF;
+font-weight:700;
 }
 
 .stats-grid{
@@ -292,13 +321,15 @@ background:var(--bg-surface);
 border:1px solid var(--border);
 border-radius:14px;
 padding:16px 18px;
-box-shadow:var(--shadow-sm);
+box-shadow:var(--shadow-card);
 }
 
 .stat-label{
 font-size:12px;
 font-weight:600;
 color:var(--text-muted);
+text-transform:uppercase;
+letter-spacing:0.04em;
 }
 
 .stat-value{
@@ -308,10 +339,15 @@ margin-top:4px;
 white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
+color:var(--text-main);
+}
+
+.stat-card.highlight{
+border-color:var(--primary-border);
 }
 
 .stat-card.highlight .stat-value{
-color:var(--primary);
+color:#60A5FA;
 }
 
 .card{
@@ -320,7 +356,7 @@ border:1px solid var(--border);
 border-radius:16px;
 padding:22px 24px;
 margin-bottom:20px;
-box-shadow:var(--shadow-sm);
+box-shadow:var(--shadow-card);
 }
 
 .card-header{
@@ -335,6 +371,7 @@ margin-bottom:16px;
 .card-header h2{
 font-size:18px;
 font-weight:800;
+color:var(--text-main);
 }
 
 .card-header p{
@@ -366,8 +403,8 @@ color:var(--text-muted);
 .select{
 padding:8px 11px;
 border-radius:9px;
-border:1px solid #CBD5E1;
-background:var(--bg-surface);
+border:1px solid var(--border-strong);
+background:var(--bg-elevated);
 color:var(--text-main);
 font-family:'Inter', sans-serif;
 font-size:13px;
@@ -380,15 +417,15 @@ gap:18px;
 }
 
 .pool-box{
-background:var(--bg-page);
+background:var(--bg-elevated);
 border:1px solid var(--border);
 border-radius:14px;
 padding:16px;
 }
 
 .pool-box.done{
-border-color:#86EFAC;
-background:var(--success-bg);
+border-color:rgba(34,197,94,0.45);
+background:rgba(20,83,45,0.22);
 }
 
 .pool-head{
@@ -404,30 +441,34 @@ border-bottom:1px solid var(--border);
 .badge{
 padding:3px 9px;
 border-radius:999px;
-font-size:11.5px;
+font-size:11px;
 font-weight:700;
+letter-spacing:0.02em;
 }
 
 .badge-open{
 background:var(--warn-bg);
-color:#92400E;
+color:#FCD34D;
+border:1px solid rgba(245,158,11,0.3);
 }
 
 .badge-done{
-background:#DCFCE7;
-color:#15803D;
+background:var(--success-bg);
+color:#86EFAC;
+border:1px solid rgba(34,197,94,0.35);
 }
 
 .badge-bye{
-background:#E0E7FF;
-color:#3730A3;
+background:var(--bye-bg);
+color:#C7D2FE;
+border:1px solid rgba(129,140,248,0.35);
 }
 
 .section-sublabel{
-font-size:11.5px;
+font-size:11px;
 font-weight:700;
 text-transform:uppercase;
-letter-spacing:0.04em;
+letter-spacing:0.05em;
 color:var(--text-muted);
 margin:10px 0 6px;
 }
@@ -440,15 +481,15 @@ gap:8px;
 flex-wrap:wrap;
 background:var(--bg-surface);
 border:1px solid var(--border);
-border-radius:9px;
-padding:9px 11px;
+border-radius:10px;
+padding:9px 12px;
 margin-bottom:7px;
 font-size:13.5px;
 }
 
 .match-row.finished{
-background:#F8FAFC;
-opacity:0.86;
+background:rgba(15,23,42,0.55);
+opacity:0.84;
 border-style:dashed;
 }
 
@@ -460,14 +501,15 @@ flex-shrink:0;
 }
 
 .score-in{
-width:42px;
-padding:4px;
-border-radius:6px;
-border:1px solid #CBD5E1;
-background:var(--bg-surface);
+width:46px;
+padding:5px 4px;
+border-radius:7px;
+border:1px solid var(--border-strong);
+background:var(--bg-page);
+color:var(--text-main);
 text-align:center;
 font-weight:700;
-font-size:12px;
+font-size:12.5px;
 }
 
 .ko-round-bar{
@@ -476,7 +518,7 @@ justify-content:space-between;
 align-items:center;
 gap:10px;
 flex-wrap:wrap;
-background:var(--bg-page);
+background:var(--bg-elevated);
 border:1px solid var(--border);
 border-radius:12px;
 padding:10px 14px;
@@ -485,25 +527,25 @@ margin-bottom:14px;
 
 .ko-grid{
 display:grid;
-grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+grid-template-columns:repeat(auto-fill, minmax(265px, 1fr));
 gap:12px;
 }
 
 .ko-card{
-background:var(--bg-page);
-border:1.5px solid #CBD5E1;
-border-radius:11px;
-padding:10px 12px;
+background:var(--bg-elevated);
+border:1px solid var(--border-strong);
+border-radius:12px;
+padding:11px 13px;
 display:flex;
 flex-direction:column;
 justify-content:space-between;
-min-height:110px;
+min-height:114px;
 }
 
 .ko-card.bye-card{
-background:#F8FAFC;
+background:rgba(30,27,75,0.35);
 border-style:dashed;
-border-color:#A5B4FC;
+border-color:rgba(129,140,248,0.45);
 }
 
 .ko-player{
@@ -523,7 +565,7 @@ text-overflow:ellipsis;
 
 .ko-player.win{
 font-weight:800;
-color:var(--success);
+color:#4ADE80;
 }
 
 .ko-foot{
@@ -540,7 +582,7 @@ color:var(--text-muted);
 .champion-banner{
 margin-top:16px;
 background:var(--success-bg);
-border:2px solid var(--success);
+border:1.5px solid var(--success);
 border-radius:14px;
 padding:14px 18px;
 display:flex;
@@ -555,7 +597,7 @@ width:100%;
 border-collapse:collapse;
 font-size:13px;
 background:var(--bg-surface);
-border-radius:8px;
+border-radius:10px;
 overflow:hidden;
 }
 
@@ -564,18 +606,20 @@ text-align:left;
 font-size:11px;
 text-transform:uppercase;
 color:var(--text-muted);
-padding:8px;
+padding:9px 8px;
 border-bottom:1px solid var(--border);
 }
 
 td{
-padding:8px;
-border-bottom:1px solid var(--bg-subtle);
+padding:9px 8px;
+border-bottom:1px solid var(--border);
+color:var(--text-main);
 }
 
 .qual-tag{
-background:#DCFCE7;
-color:#15803D;
+background:var(--success-bg);
+color:#86EFAC;
+border:1px solid rgba(34,197,94,0.35);
 padding:2px 7px;
 border-radius:999px;
 font-size:10.5px;
@@ -595,15 +639,15 @@ display:none;
 .toast.ok{
 display:block;
 background:var(--success-bg);
-color:#15803D;
-border:1px solid #BBF7D0;
+color:#86EFAC;
+border:1px solid rgba(34,197,94,0.35);
 }
 
 .toast.err{
 display:block;
 background:var(--danger-bg);
-color:var(--danger);
-border:1px solid #FECACA;
+color:#FCA5A5;
+border:1px solid rgba(239,68,68,0.35);
 }
 
 .muted{
@@ -752,7 +796,6 @@ grid-template-columns:1fr;
 <div id="msg" class="toast"></div>
 </section>
 
-<!-- ZONE 1 : POULES & MATCHS (OU TABLEAU FINAL ÉLIMINATOIRE AVEC BYE) -->
 <section id="sec-stage" class="card">
 <div class="card-header">
 <div>
@@ -766,7 +809,6 @@ grid-template-columns:1fr;
 </div>
 </section>
 
-<!-- ZONE 2 : CLASSEMENT SÉPARÉ DES POULES -->
 <section id="sec-ranking" class="card">
 <div class="card-header">
 <div>
@@ -831,6 +873,10 @@ grid-template-columns:1fr;
   function showBanner(text) {
     banner.innerHTML = `${text} <a href="${loginUrl}">Se connecter</a> ou <a href="dashboard.html">Retour aux tournois</a>.`;
     banner.style.display = "block";
+  }
+
+  function hideBanner() {
+    banner.style.display = "none";
   }
 
   async function initClient() {
@@ -904,15 +950,13 @@ grid-template-columns:1fr;
   }
 
   function isKnockoutMatch(m) {
-    return Boolean(Number(m.round_number) > 0 || m.bracket_slot || m.is_bye || knockoutIds.has(String(m.id)));
+    if (!m) return false;
+    if (m.stage_type === "knockout") return true;
+    if (Boolean(Number(m.round_number) > 1 || m.bracket_slot || m.is_bye || knockoutIds.has(String(m.id)))) return true;
+    return false;
   }
 
   function splitPoolAndKnockoutMatches() {
-    const ids = Array.from(new Set(regs.map((r) => r.player_id).filter(Boolean)));
-    const poolAIds = new Set(ids.filter((_, idx) => idx % 2 === 0));
-    const poolBIds = new Set(ids.filter((_, idx) => idx % 2 === 1));
-    const expectedPoolPairs = Math.floor(poolAIds.size * (poolAIds.size - 1) / 2) + Math.floor(poolBIds.size * (poolBIds.size - 1) / 2);
-
     const sortedByOrder = [...matches].sort((a, b) => {
       const ra = Number(a.round_number || 0);
       const rb = Number(b.round_number || 0);
@@ -925,26 +969,10 @@ grid-template-columns:1fr;
       return ta - tb;
     });
 
-    const hasExplicitKo = sortedByOrder.some(isKnockoutMatch);
-    if (hasExplicitKo) {
-      return {
-        poolMatches: sortedByOrder.filter((m) => !isKnockoutMatch(m)),
-        koMatches: sortedByOrder.filter(isKnockoutMatch)
-      };
-    }
-
-    if (initialMode === "knockout" && knockoutIds.size === 0) {
-      return { poolMatches: [], koMatches: sortedByOrder };
-    }
-
-    if (expectedPoolPairs > 0 && sortedByOrder.length > expectedPoolPairs) {
-      return {
-        poolMatches: sortedByOrder.slice(0, expectedPoolPairs),
-        koMatches: sortedByOrder.slice(expectedPoolPairs)
-      };
-    }
-
-    return { poolMatches: sortedByOrder, koMatches: [] };
+    return {
+      poolMatches: sortedByOrder.filter((m) => !isKnockoutMatch(m)),
+      koMatches: sortedByOrder.filter(isKnockoutMatch)
+    };
   }
 
   function buildSeededSlots(playerIds, bracketSize) {
@@ -979,6 +1007,7 @@ grid-template-columns:1fr;
 
       rowsToInsert.push({
         competition_id: compId,
+        stage_type: "knockout",
         round_number: 1,
         match_index: mIdx,
         player1_id: p1,
@@ -995,6 +1024,7 @@ grid-template-columns:1fr;
       for (let mIdx = 0; mIdx < matchesInRound; mIdx++) {
         rowsToInsert.push({
           competition_id: compId,
+          stage_type: "knockout",
           round_number: r,
           match_index: mIdx,
           player1_id: null,
@@ -1009,7 +1039,7 @@ grid-template-columns:1fr;
 
     const { data: inserted, error } = await sb.from("matches").insert(rowsToInsert).select("id");
     if (error) {
-      const fallbackRows = rowsToInsert.map(({ round_number, match_index, is_bye, ...rest }) => rest);
+      const fallbackRows = rowsToInsert.map(({ stage_type, round_number, match_index, is_bye, ...rest }) => rest);
       const { data: fbIns, error: fbErr } = await sb.from("matches").insert(fallbackRows).select("id");
       if (fbErr) throw fbErr;
       knockoutIds = new Set((fbIns || []).map((r) => String(r.id)));
@@ -1064,13 +1094,13 @@ grid-template-columns:1fr;
     return `
       <div class="match-row ${done ? "finished" : ""}" data-id="${m.id}">
         <span>
-          <strong>${pName(p1Id, isBye)}</strong> <span style="color:#64748B;">vs</span> <strong>${pName(p2Id, isBye)}</strong>
+          <strong>${pName(p1Id, isBye)}</strong> <span style="color:#94A3B8;">vs</span> <strong>${pName(p2Id, isBye)}</strong>
           ${isBye ? `<span class="badge badge-bye" style="margin-left:6px;">BYE auto</span>` : (done ? `<span class="badge badge-done" style="margin-left:6px;">Terminé</span>` : `<span class="badge badge-open" style="margin-left:6px;">À jouer</span>`)}
         </span>
         <div class="score-controls">
-          <input type="number" min="0" max="8" class="score-in s1" value="${s1}" ${(locked || isBye) ? "disabled" : ""}>
+          <input type="number" min="0" max="99" class="score-in s1" value="${s1}" ${(locked || isBye) ? "disabled" : ""}>
           <span>:</span>
-          <input type="number" min="0" max="8" class="score-in s2" value="${s2}" ${(locked || isBye) ? "disabled" : ""}>
+          <input type="number" min="0" max="99" class="score-in s2" value="${s2}" ${(locked || isBye) ? "disabled" : ""}>
           <button type="button" class="btn btn-ok save-m" data-id="${m.id}" ${(locked || isBye) ? "disabled" : ""}>OK</button>
         </div>
       </div>
@@ -1179,18 +1209,18 @@ grid-template-columns:1fr;
       return `
         <div class="ko-card ${isBye ? "bye-card" : ""}" data-id="${m.id}">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <span style="font-size:11px;font-weight:800;color:#2563EB;">${roundLabel(selectedRound, totalRounds)} #${idx + 1}</span>
+            <span style="font-size:11px;font-weight:800;color:#60A5FA;">${roundLabel(selectedRound, totalRounds)} #${idx + 1}</span>
             ${isBye ? `<span class="badge badge-bye">BYE</span>` : (winId ? `<span class="badge badge-done">Qualifié</span>` : `<span class="badge badge-open">À jouer</span>`)}
           </div>
 
           <div class="ko-player ${w1 ? "win" : ""}">
             <span title="${pName(p1Id, isBye)}">${pName(p1Id, isBye)}</span>
-            <input type="number" min="0" max="8" class="score-in s1" value="${s1}" ${canEdit ? "" : "disabled"}>
+            <input type="number" min="0" max="99" class="score-in s1" value="${s1}" ${canEdit ? "" : "disabled"}>
           </div>
 
           <div class="ko-player ${w2 ? "win" : ""}">
             <span title="${pName(p2Id, isBye)}">${pName(p2Id, isBye)}</span>
-            <input type="number" min="0" max="8" class="score-in s2" value="${s2}" ${canEdit ? "" : "disabled"}>
+            <input type="number" min="0" max="99" class="score-in s2" value="${s2}" ${canEdit ? "" : "disabled"}>
           </div>
 
           <div class="ko-foot">
@@ -1215,8 +1245,8 @@ grid-template-columns:1fr;
       ${champId ? `
         <div class="champion-banner">
           <div>
-            <div style="font-size:12px;font-weight:800;color:#15803D;text-transform:uppercase;">Vainqueur du tournoi</div>
-            <div style="font-size:20px;font-weight:800;color:#0F172A;">🏆 ${pName(champId)}</div>
+            <div style="font-size:12px;font-weight:800;color:#86EFAC;text-transform:uppercase;">Vainqueur du tournoi</div>
+            <div style="font-size:20px;font-weight:800;color:#F8FAFC;">🏆 ${pName(champId)}</div>
           </div>
         </div>
       ` : ""}
@@ -1224,184 +1254,234 @@ grid-template-columns:1fr;
   }
 
   function render() {
-    const mode = viewModeEl.value;
-    const legsGoal = Number(legsWinEl.value || 3);
-    const qualTop = Number(qualTopEl.value || 2);
-    const ids = Array.from(new Set(regs.map((r) => r.player_id).filter(Boolean)));
-    const { poolMatches, koMatches } = splitPoolAndKnockoutMatches();
+    try {
+      const mode = viewModeEl.value;
+      const legsGoal = Number(legsWinEl.value || 3);
+      const qualTop = Number(qualTopEl.value || 2);
+      const { poolMatches, koMatches } = splitPoolAndKnockoutMatches();
 
-    document.getElementById("k-players").textContent = ids.length;
-    document.getElementById("k-legs").textContent = legsGoal;
-
-    const doneMatches = matches.filter((m) => isMatchFinished(m, legsGoal)).length;
-    document.getElementById("k-matches").textContent = `${doneMatches} / ${matches.length}`;
-
-    // Isolation stricte : les classements de poule ne comptent QUE les matchs de poule (jamais les phases finales ni les BYE)
-    const strictlyPoolMatches = poolMatches.filter((m) => !isKnockoutMatch(m));
-
-    const rawPools = ids.length >= 4
-      ? [
-          { key: "A", label: "Poule A", playerIds: ids.filter((_, idx) => idx % 2 === 0) },
-          { key: "B", label: "Poule B", playerIds: ids.filter((_, idx) => idx % 2 === 1) }
-        ]
-      : [{ key: "ALL", label: "Championnat", playerIds: ids }];
-
-    lastPools = rawPools.map((pool) => {
-      const pSet = new Set(pool.playerIds);
-      const stats = {};
-      pool.playerIds.forEach((pid) => {
-        stats[pid] = { id: pid, name: pName(pid), played: 0, wins: 0, diff: 0, pts: 0 };
-      });
-      const pMatches = strictlyPoolMatches.filter((m) => {
+      const regIds = regs.map((r) => r.player_id).filter(Boolean);
+      const matchPlayerIds = [];
+      poolMatches.forEach((m) => {
         const { p1Id, p2Id } = parseMatch(m);
-        return pSet.has(p1Id) && pSet.has(p2Id);
+        if (p1Id) matchPlayerIds.push(p1Id);
+        if (p2Id) matchPlayerIds.push(p2Id);
+      });
+      const ids = Array.from(new Set(regIds.length ? [...regIds, ...matchPlayerIds] : matchPlayerIds));
+
+      document.getElementById("k-players").textContent = ids.length;
+      document.getElementById("k-legs").textContent = legsGoal;
+
+      const doneMatches = matches.filter((m) => isMatchFinished(m, legsGoal)).length;
+      document.getElementById("k-matches").textContent = `${doneMatches} / ${matches.length}`;
+
+      const strictlyPoolMatches = poolMatches.filter((m) => !isKnockoutMatch(m));
+
+      const rawPools = ids.length >= 4
+        ? [
+            { key: "A", label: "Poule A", playerIds: ids.filter((_, idx) => idx % 2 === 0) },
+            { key: "B", label: "Poule B", playerIds: ids.filter((_, idx) => idx % 2 === 1) }
+          ]
+        : [{ key: "ALL", label: "Rencontres du tournoi", playerIds: ids }];
+
+      const assignedMatchIds = new Set();
+
+      lastPools = rawPools.map((pool) => {
+        const pSet = new Set(pool.playerIds);
+        const stats = {};
+        pool.playerIds.forEach((pid) => {
+          stats[pid] = { id: pid, name: pName(pid), played: 0, wins: 0, diff: 0, pts: 0 };
+        });
+
+        const pMatches = strictlyPoolMatches.filter((m) => {
+          const { p1Id, p2Id } = parseMatch(m);
+          const matchInPool = (pSet.has(p1Id) && pSet.has(p2Id)) || rawPools.length === 1;
+          if (matchInPool) assignedMatchIds.add(String(m.id));
+          return matchInPool;
+        });
+
+        const pendingMatches = pMatches.filter((m) => !isMatchFinished(m, legsGoal));
+        const completedMatches = pMatches.filter((m) => isMatchFinished(m, legsGoal));
+
+        completedMatches.forEach((m) => {
+          const { p1Id, p2Id, s1, s2 } = parseMatch(m);
+          if (stats[p1Id] && stats[p2Id]) {
+            stats[p1Id].played++;
+            stats[p2Id].played++;
+            stats[p1Id].diff += (s1 - s2);
+            stats[p2Id].diff += (s2 - s1);
+            if (s1 > s2) { stats[p1Id].wins++; stats[p1Id].pts += 3; }
+            else if (s2 > s1) { stats[p2Id].wins++; stats[p2Id].pts += 3; }
+          }
+        });
+
+        const standings = Object.values(stats).sort((a, b) => b.pts - a.pts || b.wins - a.wins || b.diff - a.diff);
+        return { ...pool, pendingMatches, completedMatches, standings, isDone: validated.has(pool.key) };
       });
 
-      const pendingMatches = pMatches.filter((m) => !isMatchFinished(m, legsGoal));
-      const completedMatches = pMatches.filter((m) => isMatchFinished(m, legsGoal));
+      const orphanPoolMatches = strictlyPoolMatches.filter((m) => !assignedMatchIds.has(String(m.id)));
+      if (orphanPoolMatches.length) {
+        lastPools.push({
+          key: "EXTRA",
+          label: "Autres matchs / Croisements",
+          playerIds: [],
+          pendingMatches: orphanPoolMatches.filter((m) => !isMatchFinished(m, legsGoal)),
+          completedMatches: orphanPoolMatches.filter((m) => isMatchFinished(m, legsGoal)),
+          standings: [],
+          isDone: false
+        });
+      }
 
-      completedMatches.forEach((m) => {
-        const { p1Id, p2Id, s1, s2 } = parseMatch(m);
-        if (stats[p1Id] && stats[p2Id]) {
-          stats[p1Id].played++;
-          stats[p2Id].played++;
-          stats[p1Id].diff += (s1 - s2);
-          stats[p2Id].diff += (s2 - s1);
-          if (s1 > s2) { stats[p1Id].wins++; stats[p1Id].pts += 3; }
-          else if (s2 > s1) { stats[p2Id].wins++; stats[p2Id].pts += 3; }
-        }
-      });
+      if (mode === "knockout") {
+        document.getElementById("k-validated").textContent = `${koMatches.length} match(s)`;
+        stageHeadingEl.textContent = "Tableau final — Élimination directe";
+        stageSubEl.textContent = `Arbre puissance de 2 avec BYE automatiques • Classements de poule figés sur la phase de poules`;
+        stageContentEl.innerHTML = renderKnockoutView(koMatches, legsGoal);
+      } else {
+        stageHeadingEl.textContent = mode === "pools_2" ? "Poules & Rencontres" : "Rencontres du championnat";
+        stageSubEl.textContent = "Saisissez les scores puis cliquez sur OK ou sur « Enregistrer tous les scores »";
 
-      const standings = Object.values(stats).sort((a, b) => b.pts - a.pts || b.wins - a.wins || b.diff - a.diff);
-      return { ...pool, pendingMatches, completedMatches, standings, isDone: validated.has(pool.key) };
-    });
+        const valCount = lastPools.filter((p) => p.isDone).length;
+        document.getElementById("k-validated").textContent = `${valCount} / ${lastPools.length}`;
 
-    if (mode === "knockout") {
-      document.getElementById("k-validated").textContent = `${koMatches.length} match(s)`;
-      stageHeadingEl.textContent = "Tableau final — Élimination directe";
-      stageSubEl.textContent = `Arbre puissance de 2 avec BYE automatiques • Classements de poule figés sur la phase de poules`;
+        if (!strictlyPoolMatches.length) {
+          stageContentEl.innerHTML = `<p class="muted">Aucun match de poule trouvé pour ce tournoi. Vérifiez que les matchs ont bien été générés ou cliquez sur « 🏆 Générer le tour suivant » pour lancer un tableau éliminatoire.</p>`;
+        } else {
+          const visible = lastPools.filter((p) => poolFilterEl.value === "ALL" || p.key === poolFilterEl.value || p.key === "ALL" || p.key === "EXTRA");
 
-      stageContentEl.innerHTML = renderKnockoutView(koMatches, legsGoal);
-    } else {
-      stageHeadingEl.textContent = mode === "pools_2" ? "Poules & Rencontres" : "Rencontres du championnat";
-      stageSubEl.textContent = "Les matchs à faire restent en haut ; les matchs terminés passent automatiquement en bas";
+          stageContentEl.innerHTML = `<div class="grid-2">` + visible.map((pool) => {
+            const todoHtml = pool.pendingMatches.length
+              ? pool.pendingMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
+              : `<p class="muted" style="margin-bottom:8px;">Aucun match en attente dans cet encart.</p>`;
 
-      const valCount = lastPools.filter((p) => p.isDone).length;
-      document.getElementById("k-validated").textContent = `${valCount} / ${lastPools.length}`;
+            const doneHtml = pool.completedMatches.length
+              ? `<div class="section-sublabel">Matchs terminés (${pool.completedMatches.length})</div>` +
+                pool.completedMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
+              : "";
 
-      const visible = lastPools.filter((p) => poolFilterEl.value === "ALL" || p.key === poolFilterEl.value || p.key === "ALL");
-
-      stageContentEl.innerHTML = `<div class="grid-2">` + visible.map((pool) => {
-        const todoHtml = pool.pendingMatches.length
-          ? pool.pendingMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
-          : `<p class="muted" style="margin-bottom:8px;">Tous les matchs de cette poule sont terminés.</p>`;
-
-        const doneHtml = pool.completedMatches.length
-          ? `<div class="section-sublabel">Matchs terminés (${pool.completedMatches.length})</div>` +
-            pool.completedMatches.map((m) => matchScoreHtml(m, pool.isDone, legsGoal)).join("")
-          : "";
-
-        return `
-          <div class="pool-box ${pool.isDone ? "done" : ""}">
-            <div class="pool-head">
-              <div>
-                <strong style="font-size:15px;">${pool.label}</strong>
-                <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}" style="margin-left:8px;">
-                  ${pool.isDone ? "✓ Poule validée" : "● En cours"}
-                </span>
+            return `
+              <div class="pool-box ${pool.isDone ? "done" : ""}">
+                <div class="pool-head">
+                  <div>
+                    <strong style="font-size:15px;">${pool.label}</strong>
+                    <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}" style="margin-left:8px;">
+                      ${pool.isDone ? "✓ Poule validée" : "● En cours"}
+                    </span>
+                  </div>
+                  ${pool.key !== "EXTRA" ? `
+                    <button type="button" class="btn ${pool.isDone ? "btn-warn" : "btn-dark"} val-btn" data-key="${pool.key}">
+                      ${pool.isDone ? "Déverrouiller" : "Valider la poule"}
+                    </button>
+                  ` : ""}
+                </div>
+                <div class="section-sublabel">À jouer (${pool.pendingMatches.length})</div>
+                ${todoHtml}
+                ${doneHtml}
               </div>
-              <button type="button" class="btn ${pool.isDone ? "btn-warn" : "btn-dark"} val-btn" data-key="${pool.key}">
-                ${pool.isDone ? "Déverrouiller" : "Valider la poule"}
-              </button>
+            `;
+          }).join("") + `</div>`;
+        }
+      }
+
+      const poolsWithStandings = lastPools.filter((p) => p.standings && p.standings.length);
+      if (poolsWithStandings.length) {
+        rankingContentEl.innerHTML = `<div class="grid-2">` + poolsWithStandings.map((pool) => `
+          <div class="pool-box">
+            <div class="pool-head">
+              <strong>Classement — ${pool.label}</strong>
+              <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}">${pool.isDone ? "Validé" : "Provisoire"}</span>
             </div>
-            <div class="section-sublabel">À jouer (${pool.pendingMatches.length})</div>
-            ${todoHtml}
-            ${doneHtml}
+            <table>
+              <thead><tr><th>#</th><th>Joueur</th><th>J</th><th>V</th><th>Diff</th><th>Pts</th></tr></thead>
+              <tbody>
+                ${pool.standings.map((r, idx) => `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td>${r.name} ${idx < qualTop ? `<span class="qual-tag">Qualifié</span>` : ""}</td>
+                    <td>${r.played}</td>
+                    <td>${r.wins}</td>
+                    <td>${r.diff >= 0 ? "+" + r.diff : r.diff}</td>
+                    <td><strong>${r.pts}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
           </div>
-        `;
-      }).join("") + `</div>`;
-    }
+        `).join("") + `</div>`;
+      } else {
+        rankingContentEl.innerHTML = `<p class="muted">En attente de joueurs ou de résultats de poule...</p>`;
+      }
 
-    // Toujours afficher les classements de poule strictement basés sur les matchs de poule
-    rankingContentEl.innerHTML = `<div class="grid-2">` + lastPools.map((pool) => `
-      <div class="pool-box">
-        <div class="pool-head">
-          <strong>Classement — ${pool.label}</strong>
-          <span class="badge ${pool.isDone ? "badge-done" : "badge-open"}">${pool.isDone ? "Validé" : "Provisoire"}</span>
-        </div>
-        <table>
-          <thead><tr><th>#</th><th>Joueur</th><th>J</th><th>V</th><th>Diff</th><th>Pts</th></tr></thead>
-          <tbody>
-            ${pool.standings.map((r, idx) => `
-              <tr>
-                <td>${idx + 1}</td>
-                <td>${r.name} ${idx < qualTop ? `<span class="qual-tag">Qualifié</span>` : ""}</td>
-                <td>${r.played}</td>
-                <td>${r.wins}</td>
-                <td>${r.diff >= 0 ? "+" + r.diff : r.diff}</td>
-                <td><strong>${r.pts}</strong></td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      </div>
-    `).join("") + `</div>`;
-
-    const roundSel = document.getElementById("round-selector");
-    if (roundSel) {
-      roundSel.addEventListener("change", () => {
-        selectedRound = Number(roundSel.value);
-        render();
+      const roundSel = document.getElementById("round-selector");
+      if (roundSel) {
+        roundSel.addEventListener("change", () => {
+          selectedRound = Number(roundSel.value);
+          render();
+        });
+      }
+      bindSaveButtons();
+      document.querySelectorAll(".val-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.key;
+          if (validated.has(k)) validated.delete(k); else validated.add(k);
+          render();
+        });
       });
+    } catch (err) {
+      showBanner("Erreur d'affichage : " + (err && err.message ? err.message : err));
     }
-    bindSaveButtons();
-    document.querySelectorAll(".val-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const k = btn.dataset.key;
-        if (validated.has(k)) validated.delete(k); else validated.add(k);
-        render();
-      });
-    });
   }
 
   async function loadData() {
+    hideBanner();
     if (!compId) {
       document.getElementById("t-title").textContent = "Aucun tournoi sélectionné";
       document.getElementById("t-sub").textContent = "Ouvrez un tournoi depuis la liste sur dashboard.html.";
       stageContentEl.innerHTML = `<p class="muted">Aucun tournoi sélectionné.</p>`;
       return;
     }
-    const { data: comp } = await sb.from("competitions").select("*").eq("id", compId).single();
-    if (comp) {
-      document.getElementById("t-title").textContent = comp.name || "Tournoi";
-      document.getElementById("t-sub").textContent = `Date : ${comp.competition_date || "—"} • Statut : ${comp.status || "en cours"}`;
+
+    try {
+      const { data: comp, error: compErr } = await sb.from("competitions").select("*").eq("id", compId).maybeSingle();
+      if (compErr) throw compErr;
+      if (comp) {
+        document.getElementById("t-title").textContent = comp.name || "Tournoi";
+        document.getElementById("t-sub").textContent = `Date : ${comp.competition_date || "—"} • Statut : ${comp.status || "en cours"}`;
+      }
+
+      const { data: pData, error: pErr } = await sb.from("players").select("*");
+      if (pErr) throw pErr;
+      playersMap = {};
+      (pData || []).forEach((p) => { playersMap[p.id] = p; });
+
+      const { data: rData, error: rErr } = await sb.from("registrations").select("player_id").eq("competition_id", compId);
+      if (rErr) throw rErr;
+      regs = rData || [];
+
+      const { data: mData, error: mErr } = await sb.from("matches").select("*").eq("competition_id", compId);
+      if (mErr) throw mErr;
+      matches = mData || [];
+
+      const legsGoal = Number(legsWinEl.value || 3);
+      const { koMatches } = splitPoolAndKnockoutMatches();
+      if (koMatches.some((m) => Number(m.round_number) > 0)) {
+        await propagateBracketWinners(legsGoal);
+        const { data: mRefreshed } = await sb.from("matches").select("*").eq("competition_id", compId);
+        matches = mRefreshed || matches;
+      }
+
+      render();
+    } catch (err) {
+      showBanner("Erreur de chargement Supabase : " + (err && err.message ? err.message : err));
+      stageContentEl.innerHTML = `<p class="muted">Impossible de charger les données de ce tournoi.</p>`;
     }
-    const { data: pData } = await sb.from("players").select("id, first_name, last_name");
-    playersMap = {};
-    (pData || []).forEach((p) => { playersMap[p.id] = p; });
-
-    const { data: rData } = await sb.from("registrations").select("player_id").eq("competition_id", compId);
-    regs = rData || [];
-
-    const { data: mData } = await sb.from("matches").select("*").eq("competition_id", compId);
-    matches = mData || [];
-
-    const legsGoal = Number(legsWinEl.value || 3);
-    const { koMatches } = splitPoolAndKnockoutMatches();
-    if (koMatches.some((m) => Number(m.round_number) > 0)) {
-      await propagateBracketWinners(legsGoal);
-      const { data: mRefreshed } = await sb.from("matches").select("*").eq("competition_id", compId);
-      matches = mRefreshed || matches;
-    }
-
-    render();
   }
 
   nextBtn.addEventListener("click", async () => {
     const qualTop = Number(qualTopEl.value || 2);
     const legsGoal = Number(legsWinEl.value || 3);
     const allRegisteredIds = Array.from(new Set(regs.map((r) => r.player_id).filter(Boolean)));
-    const donePools = lastPools.filter((p) => p.isDone);
+    const donePools = lastPools.filter((p) => p.isDone && p.standings && p.standings.length);
 
     let qualifiedIds = [];
     if (qualTop >= 999) {
