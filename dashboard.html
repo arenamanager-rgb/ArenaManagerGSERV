@@ -25,24 +25,26 @@ box-sizing:border-box;
 }
 
 :root{
---bg-page:#F8FAFC;
---bg-surface:#FFFFFF;
---bg-subtle:#F1F5F9;
+--bg-page:#0B0F17;
+--bg-surface:#161F30;
+--bg-subtle:#121826;
+--bg-input:#0E1420;
 --navy:#0F172A;
---primary:#2563EB;
---primary-hover:#1D4ED8;
---primary-soft:#EFF6FF;
---primary-border:#BFDBFE;
---border:#E2E8F0;
---text-main:#0F172A;
---text-muted:#64748B;
---success:#16A34A;
---success-bg:#F0FDF4;
---danger:#DC2626;
---danger-bg:#FEF2F2;
---amber:#D97706;
---amber-bg:#FFFBEB;
---shadow-sm:0 1px 3px rgba(15,23,42,0.04), 0 1px 2px rgba(15,23,42,0.03);
+--primary:#38BDF8;
+--primary-hover:#0EA5E9;
+--primary-soft:rgba(56,189,248,0.14);
+--primary-border:rgba(56,189,248,0.35);
+--border:rgba(148,163,184,0.18);
+--border-strong:rgba(148,163,184,0.32);
+--text-main:#F1F5F9;
+--text-muted:#94A3B8;
+--success:#22C55E;
+--success-bg:rgba(34,197,94,0.15);
+--danger:#F87171;
+--danger-bg:rgba(239,68,68,0.15);
+--amber:#FBBF24;
+--amber-bg:rgba(245,158,11,0.15);
+--shadow-sm:0 10px 25px -5px rgba(0,0,0,0.45);
 }
 
 body{
@@ -62,7 +64,7 @@ left:0;
 top:0;
 width:250px;
 height:100vh;
-background:var(--bg-surface);
+background:var(--bg-subtle);
 border-right:1px solid var(--border);
 padding:24px 18px;
 display:flex;
@@ -98,7 +100,8 @@ border-bottom:1px solid var(--border);
 width:42px;
 height:42px;
 border-radius:12px;
-background:var(--navy);
+background:#0B0F17;
+border:1px solid var(--border);
 display:flex;
 align-items:center;
 justify-content:center;
@@ -115,6 +118,7 @@ object-fit:contain;
 .brand-name{
 font-size:16px;
 font-weight:800;
+color:var(--text-main);
 }
 
 .brand-tag{
@@ -152,6 +156,7 @@ font-size:14px;
 font-weight:600;
 color:var(--text-muted);
 text-decoration:none;
+transition:all 0.15s ease;
 }
 
 .nav-link:hover, .nav-link.active{
@@ -195,6 +200,7 @@ flex-wrap:wrap;
 .user-pill{
 background:var(--bg-surface);
 border:1px solid var(--border);
+color:var(--text-main);
 padding:7px 13px;
 border-radius:999px;
 font-size:12.5px;
@@ -235,25 +241,31 @@ cursor:not-allowed;
 .btn-white{
 background:var(--bg-surface);
 color:var(--text-main);
-border:1px solid var(--border);
+border:1px solid var(--border-strong);
 padding:8px 13px;
 }
 
 .btn-white:hover{
-background:var(--bg-subtle);
+background:#1C273C;
 }
 
 .btn-dark{
-background:var(--navy);
-color:#FFFFFF;
+background:#1E293B;
+color:#F8FAFC;
+border:1px solid var(--border-strong);
 padding:9px 14px;
+}
+
+.btn-dark:hover{
+background:#334155;
 }
 
 .btn-primary{
 background:var(--primary);
-color:#FFFFFF;
+color:#0B0F17;
 padding:10px 16px;
 width:100%;
+font-weight:700;
 }
 
 .btn-primary:hover{
@@ -270,14 +282,14 @@ padding:8px 12px;
 .btn-danger{
 background:var(--danger-bg);
 color:var(--danger);
-border:1px solid #FECACA;
+border:1px solid rgba(239,68,68,0.35);
 padding:8px 13px;
 }
 
 .btn-mini-del{
 background:var(--danger-bg);
 color:var(--danger);
-border:1px solid #FECACA;
+border:1px solid rgba(239,68,68,0.35);
 border-radius:7px;
 padding:4px 9px;
 font-size:12px;
@@ -287,20 +299,27 @@ cursor:pointer;
 
 .btn-ok{
 background:var(--success);
-color:#FFFFFF;
+color:#0B0F17;
 padding:7px 12px;
 font-size:12px;
+font-weight:700;
 }
 
 .banner{
 background:var(--danger-bg);
-border:1px solid #FECACA;
-color:#991B1B;
+border:1px solid rgba(239,68,68,0.35);
+color:#FCA5A5;
 padding:12px 16px;
 border-radius:12px;
 font-size:13.5px;
 margin-bottom:20px;
 display:none;
+}
+
+.banner a{
+color:#FFFFFF;
+text-decoration:underline;
+font-weight:600;
 }
 
 .stats-grid{
@@ -331,6 +350,7 @@ margin-top:4px;
 white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
+color:var(--text-main);
 }
 
 .stat-card.highlight .stat-value{
@@ -372,7 +392,7 @@ gap:18px;
 }
 
 .sub-box{
-background:var(--bg-page);
+background:var(--bg-subtle);
 border:1px solid var(--border);
 border-radius:12px;
 padding:16px;
@@ -408,12 +428,16 @@ margin-bottom:4px;
 width:100%;
 padding:9px 12px;
 border-radius:9px;
-border:1px solid #CBD5E1;
-background:var(--bg-surface);
+border:1px solid var(--border-strong);
+background:var(--bg-input);
 color:var(--text-main);
 font-family:'Inter', sans-serif;
 font-size:13.5px;
 margin-bottom:10px;
+}
+
+.input::placeholder{
+color:#64748B;
 }
 
 .toast{
@@ -428,19 +452,19 @@ display:none;
 .toast.ok{
 display:block;
 background:var(--success-bg);
-color:#15803D;
-border:1px solid #BBF7D0;
+color:#86EFAC;
+border:1px solid rgba(34,197,94,0.35);
 }
 
 .toast.err{
 display:block;
 background:var(--danger-bg);
-color:var(--danger);
-border:1px solid #FECACA;
+color:#FCA5A5;
+border:1px solid rgba(239,68,68,0.35);
 }
 
 .bulk-box{
-background:var(--bg-surface);
+background:var(--bg-input);
 border:1px solid var(--border);
 border-radius:10px;
 padding:10px;
@@ -457,27 +481,35 @@ margin-bottom:8px;
 }
 
 .bulk-list{
-max-height:175px;
+max-height:195px;
 overflow-y:auto;
 display:flex;
 flex-direction:column;
 gap:5px;
-border-top:1px solid var(--bg-subtle);
+border-top:1px solid var(--border);
 padding-top:8px;
 }
 
 .check-item{
 display:flex;
 align-items:center;
+justify-content:space-between;
 gap:8px;
 font-size:13px;
-padding:4px 6px;
-border-radius:7px;
+padding:5px 8px;
+border-radius:8px;
 cursor:pointer;
 }
 
 .check-item:hover{
-background:var(--bg-page);
+background:#1C273C;
+}
+
+.check-item-left{
+display:flex;
+align-items:center;
+gap:8px;
+min-width:0;
 }
 
 .format-box{
@@ -502,7 +534,7 @@ gap:6px;
 }
 
 .format-btn{
-background:var(--bg-surface);
+background:var(--bg-input);
 border:1px solid var(--primary-border);
 color:var(--text-main);
 border-radius:8px;
@@ -514,12 +546,12 @@ cursor:pointer;
 
 .format-btn.active{
 background:var(--primary);
-color:#FFFFFF;
+color:#0B0F17;
 border-color:var(--primary);
 }
 
 .roster-list{
-max-height:210px;
+max-height:220px;
 overflow-y:auto;
 margin-top:12px;
 display:flex;
@@ -532,7 +564,7 @@ display:flex;
 justify-content:space-between;
 align-items:center;
 gap:8px;
-background:var(--bg-surface);
+background:var(--bg-input);
 border:1px solid var(--border);
 padding:8px 12px;
 border-radius:9px;
@@ -549,8 +581,9 @@ font-weight:700;
 }
 
 .badge-target{
-background:#EEF2FF;
-color:#1D4ED8;
+background:rgba(99,102,241,0.18);
+color:#A5B4FC;
+border:1px solid rgba(99,102,241,0.35);
 padding:2px 8px;
 border-radius:999px;
 font-size:11px;
@@ -565,13 +598,13 @@ font-weight:700;
 }
 
 .status-waiting{
-background:#F1F5F9;
-color:#475569;
+background:rgba(148,163,184,0.16);
+color:#CBD5E1;
 }
 
 .status-called{
 background:var(--amber-bg);
-color:#B45309;
+color:var(--amber);
 }
 
 .status-playing{
@@ -581,7 +614,7 @@ color:var(--primary);
 
 .status-done{
 background:var(--success-bg);
-color:#15803D;
+color:#86EFAC;
 }
 
 .match-card{
@@ -590,7 +623,7 @@ justify-content:space-between;
 align-items:center;
 gap:10px;
 flex-wrap:wrap;
-background:var(--bg-page);
+background:var(--bg-subtle);
 border:1px solid var(--border);
 border-radius:10px;
 padding:11px 14px;
@@ -606,6 +639,10 @@ gap:4px;
 .match-players{
 font-size:14px;
 font-weight:700;
+display:flex;
+align-items:center;
+gap:6px;
+flex-wrap:wrap;
 }
 
 .match-meta{
@@ -628,8 +665,9 @@ flex-wrap:wrap;
 width:52px;
 padding:6px;
 border-radius:7px;
-border:1px solid #CBD5E1;
-background:var(--bg-surface);
+border:1px solid var(--border-strong);
+background:var(--bg-input);
+color:var(--text-main);
 text-align:center;
 font-weight:700;
 }
@@ -637,15 +675,16 @@ font-weight:700;
 .status-select{
 padding:6px 8px;
 border-radius:7px;
-border:1px solid #CBD5E1;
-background:var(--bg-surface);
+border:1px solid var(--border-strong);
+background:var(--bg-input);
+color:var(--text-main);
 font-size:12px;
 font-weight:600;
 }
 
 .pool-block{
 margin-bottom:14px;
-background:var(--bg-page);
+background:var(--bg-subtle);
 border:1px solid var(--border);
 border-radius:12px;
 padding:12px;
@@ -679,12 +718,12 @@ border-bottom:1px solid var(--border);
 
 td{
 padding:8px;
-border-bottom:1px solid var(--bg-subtle);
+border-bottom:1px solid rgba(148,163,184,0.1);
 }
 
 .qual-tag{
-background:#DCFCE7;
-color:#15803D;
+background:var(--success-bg);
+color:#86EFAC;
 padding:2px 7px;
 border-radius:999px;
 font-size:10.5px;
@@ -697,8 +736,50 @@ font-size:13.5px;
 color:var(--text-muted);
 }
 
+.err-inline{
+font-size:13px;
+color:#FCA5A5;
+}
+
 .hidden-by-role{
 display:none !important;
+}
+
+.club-logo-frame{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+border-radius:6px;
+background:#0B0F17;
+border:1px solid var(--border);
+overflow:hidden;
+flex-shrink:0;
+}
+
+.club-logo-frame img{
+width:100%;
+height:100%;
+object-fit:contain;
+display:block;
+}
+
+.player-avatar-frame{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+border-radius:999px;
+border:1px solid var(--border-strong);
+overflow:hidden;
+flex-shrink:0;
+font-weight:700;
+user-select:none;
+}
+
+.player-avatar-frame img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
 }
 
 @media(max-width:1080px){
@@ -761,7 +842,7 @@ grid-template-columns:1fr;
 
 <header class="topbar">
 <div style="display:flex;align-items:center;gap:14px;">
-<img src="/assets/logo.png" alt="Logo Arena Manager" style="height:44px;width:auto;object-fit:contain;display:none;" id="header-full-logo" onload="this.style.display='block'">
+<img src="/assets/logo_blanc.png" alt="Logo Arena Manager" style="height:44px;width:auto;object-fit:contain;display:none;" id="header-full-logo" onload="this.style.display='block'" onerror="this.onerror=null;this.src='/assets/logo.png';">
 <div>
 <h1>Arena Manager</h1>
 <p>Pilotage des tournois</p>
@@ -994,7 +1075,7 @@ grid-template-columns:1fr;
 <option value="all">Tout le monde qualifié (avec BYE)</option>
 </select>
 <button type="button" id="gen-knockout-btn" class="btn btn-dark" style="width:100%;">🏆 Générer le tour suivant</button>
-<div id="qual-summary" style="margin-top:8px;font-size:12.5px;color:#1E3A8A;"></div>
+<div id="qual-summary" style="margin-top:8px;font-size:12.5px;color:var(--primary);"></div>
 </div>
 </section>
 
@@ -1009,6 +1090,14 @@ grid-template-columns:1fr;
     getCurrentSession,
     signOutUser
   } from "./auth.js";
+
+  import {
+    injectDarkThemeStyles,
+    renderPlayerAvatarHtml,
+    renderClubLogoHtml
+  } from "./vague1-theme-media.js";
+
+  injectDarkThemeStyles();
 
   const params = new URLSearchParams(window.location.search);
   const isDemo = params.get("demo") === "1";
@@ -1094,6 +1183,11 @@ grid-template-columns:1fr;
   toggleSetupBtn.addEventListener("click", () => {
     setupPanel.style.display = setupPanel.style.display === "none" ? "block" : "none";
   });
+
+  function resolveClubLogoUrl(clubName) {
+    if (!clubName) return "";
+    return `/assets/logos/${encodeURIComponent(clubName.trim())}.png`;
+  }
 
   function getActiveCompetitionId() {
     if (currentRole === "player") {
@@ -1320,10 +1414,16 @@ grid-template-columns:1fr;
       const full = `${p.first_name || ""} ${p.last_name || ""}`.trim();
       const club = clubsMap[p.club_id] || "";
       const checked = selectedBulkIds.has(p.id) ? "checked" : "";
+      const avatarHtml = renderPlayerAvatarHtml({ ...p, full_name: full }, 28);
+      const clubLogoHtml = club ? renderClubLogoHtml({ name: club, logo_url: resolveClubLogoUrl(club) }, 22) : "";
       return `
         <label class="check-item">
-          <input type="checkbox" class="bulk-cb" value="${p.id}" ${checked}>
-          <span><strong>${full}</strong>${club ? ` <span style="color:#64748B;">(${club})</span>` : ""}</span>
+          <span class="check-item-left">
+            <input type="checkbox" class="bulk-cb" value="${p.id}" ${checked}>
+            ${avatarHtml}
+            <span><strong>${full}</strong>${club ? ` <span style="color:var(--text-muted);font-size:12px;">(${club})</span>` : ""}</span>
+          </span>
+          ${clubLogoHtml}
         </label>
       `;
     }).join("");
@@ -1380,8 +1480,15 @@ grid-template-columns:1fr;
   });
 
   async function loadPlayers() {
-    if (!sb) return;
-    const { data: cData } = await sb.from("clubs").select("id, name");
+    if (!sb) {
+      bulkPlayersList.innerHTML = `<p class="err-inline">Connexion Supabase absente.</p>`;
+      return;
+    }
+
+    const { data: cData, error: cErr } = await sb.from("clubs").select("id, name");
+    if (cErr) {
+      console.warn("Erreur clubs:", cErr);
+    }
     clubsMap = {};
     (cData || []).forEach((c) => { clubsMap[c.id] = c.name; });
 
@@ -1390,7 +1497,18 @@ grid-template-columns:1fr;
       .select("id, first_name, last_name, club_id, arena_id, email")
       .order("last_name", { ascending: true });
 
-    if (error || !data) return;
+    if (error) {
+      console.error("Erreur joueurs:", error);
+      bulkPlayersList.innerHTML = `<p class="err-inline">Erreur chargement joueurs : ${error.message || error}</p>`;
+      showMsg("Erreur chargement joueurs : " + (error.message || error), true);
+      return;
+    }
+
+    if (!data) {
+      bulkPlayersList.innerHTML = `<p class="muted">Aucun joueur retourné.</p>`;
+      return;
+    }
+
     allPlayers = data;
     playersMap = {};
     data.forEach((p) => { playersMap[p.id] = p; });
@@ -1420,7 +1538,7 @@ grid-template-columns:1fr;
 
     if (error) {
       compSelect.innerHTML = `<option value="">Erreur chargement</option>`;
-      competitionsListEl.innerHTML = `<p class="muted">Erreur de chargement.</p>`;
+      competitionsListEl.innerHTML = `<p class="err-inline">Erreur de chargement : ${error.message}</p>`;
       showMsg("Erreur : " + error.message, true);
       return;
     }
@@ -1567,10 +1685,18 @@ grid-template-columns:1fr;
     rosterEl.innerHTML = registrations.map((r, i) => {
       const p = playersMap[r.player_id] || {};
       const name = `${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur";
+      const club = clubsMap[p.club_id] || "";
+      const avatarHtml = renderPlayerAvatarHtml({ ...p, full_name: name }, 28);
+      const clubLogoHtml = club ? renderClubLogoHtml({ name: club, logo_url: resolveClubLogoUrl(club) }, 22) : "";
       return `
         <div class="roster-item">
-          <span><strong>#${i + 1}</strong> ${name}</span>
+          <span style="display:flex;align-items:center;gap:8px;">
+            <strong>#${i + 1}</strong>
+            ${avatarHtml}
+            <span>${name}</span>
+          </span>
           <div style="display:flex;align-items:center;gap:6px;">
+            ${clubLogoHtml}
             <span class="badge-code">${p.arena_id || "INVITÉ"}</span>
             ${canRemove ? `<button type="button" class="btn-mini-del del-reg" data-reg-id="${r.id}">✕</button>` : ""}
           </div>
@@ -1629,7 +1755,9 @@ grid-template-columns:1fr;
             ${rows.map((st, i) => {
               const isQual = qualLimit === "all" || i < qualLimit;
               const gaText = st.ga > 0 ? `+${st.ga}` : `${st.ga}`;
-              return `<tr><td>${i + 1}</td><td>${st.name}${isQual ? `<span class="qual-tag">Qualifié</span>` : ""}</td><td>${st.played}</td><td>${st.wins}</td><td>${gaText}</td><td><strong>${st.pts}</strong></td></tr>`;
+              const p = playersMap[st.id] || {};
+              const avatarHtml = renderPlayerAvatarHtml({ ...p, full_name: st.name }, 24);
+              return `<tr><td>${i + 1}</td><td><span style="display:inline-flex;align-items:center;gap:7px;">${avatarHtml}<span>${st.name}</span></span>${isQual ? `<span class="qual-tag">Qualifié</span>` : ""}</td><td>${st.played}</td><td>${st.wins}</td><td>${gaText}</td><td><strong>${st.pts}</strong></td></tr>`;
             }).join("")}
           </tbody>
         </table>
@@ -1717,10 +1845,15 @@ grid-template-columns:1fr;
             </div>
           `;
 
+        const p1Obj = playersMap[p1Id] || {};
+        const p2Obj = playersMap[p2Id] || {};
+        const a1 = renderPlayerAvatarHtml({ ...p1Obj, full_name: pName(p1Id) }, 22);
+        const a2 = renderPlayerAvatarHtml({ ...p2Obj, full_name: pName(p2Id) }, 22);
+
         return `
           <div class="match-card" data-id="${m.id}">
             <div class="match-main">
-              <div class="match-players">#${i + 1} ${pName(p1Id)} <span style="color:#64748B;">vs</span> ${pName(p2Id)}</div>
+              <div class="match-players">#${i + 1} ${a1} <span>${pName(p1Id)}</span> <span style="color:var(--text-muted);font-weight:500;">vs</span> ${a2} <span>${pName(p2Id)}</span></div>
               <div class="match-meta">
                 <span class="badge-target">Cible ${meta.targetNum}</span>
                 <span>${meta.poolLabel}</span>
