@@ -426,14 +426,6 @@ color:var(--text-muted);
 display:none !important;
 }
 
-.profile-card{
-background:var(--bg-subtle);
-border:1px solid var(--border);
-border-radius:14px;
-padding:18px;
-margin-bottom:16px;
-}
-
 .profile-top{
 display:flex;
 justify-content:space-between;
@@ -490,43 +482,6 @@ display:block;
 font-size:11px;
 color:var(--text-muted);
 font-weight:600;
-}
-
-.club-logo-frame{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-border-radius:6px;
-background:#0B0F17;
-border:1px solid var(--border);
-overflow:hidden;
-flex-shrink:0;
-}
-
-.club-logo-frame img{
-width:100%;
-height:100%;
-object-fit:contain;
-display:block;
-}
-
-.player-avatar-frame{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-border-radius:999px;
-border:1px solid var(--border-strong);
-overflow:hidden;
-flex-shrink:0;
-font-weight:700;
-user-select:none;
-}
-
-.player-avatar-frame img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
 }
 
 @media(max-width:1024px){
@@ -589,7 +544,7 @@ grid-template-columns:repeat(2, 1fr);
 <img src="/assets/logo_blanc.png" alt="Logo Arena Manager" style="height:44px;width:auto;object-fit:contain;display:none;" onload="this.style.display='block'" onerror="this.onerror=null;this.src='/assets/logo.png';">
 <div>
 <h1>Joueurs &amp; Résultats Tournois</h1>
-<p>Profil joueur, avatar et historique par saison</p>
+<p>Profil joueur, avatar, classements et historique par saison</p>
 </div>
 </div>
 
@@ -691,6 +646,148 @@ grid-template-columns:repeat(2, 1fr);
 </div>
 </section>
 
+<section class="card" id="committee-ranking-section">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+<div>
+<h3 style="font-size:20px;font-weight:800;" id="ranking-title">🏅 Classement du Comité</h3>
+<p class="muted" id="ranking-subtitle">Saison sportive du 01/09 au 31/08 • Sans cumul entre saisons</p>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<label for="ranking-season-select" style="font-size:13px;font-weight:600;color:var(--text-muted);">Saison :</label>
+<select id="ranking-season-select" class="select" style="width:auto;margin-bottom:0;">
+<option value="2026-2027" selected>2026-2027 (dès le 01/09)</option>
+<option value="2025-2026">2025-2026</option>
+<option value="2024-2025">2024-2025</option>
+</select>
+</div>
+</div>
+
+<div id="committee-ranking-wrap">
+<p class="muted">Chargement du classement...</p>
+</div>
+</section>
+
+<section class="card" id="team-championship-section">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+<div>
+<h3 style="font-size:20px;font-weight:800;" id="team-ranking-title">🛡️ Classement Championnat par Équipe</h3>
+<p class="muted" id="team-ranking-subtitle">Rencontres d'équipes par saison • Départage aux points puis aux manches (legs)</p>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<label for="team-division-filter" style="font-size:13px;font-weight:600;color:var(--text-muted);">Division :</label>
+<select id="team-division-filter" class="select" style="width:auto;margin-bottom:0;">
+<option value="ALL" selected>Toutes divisions</option>
+</select>
+<label for="team-season-filter" style="font-size:13px;font-weight:600;color:var(--text-muted);">Saison :</label>
+<select id="team-season-filter" class="select" style="width:auto;margin-bottom:0;">
+<option value="2026-2027" selected>2026-2027</option>
+<option value="2025-2026">2025-2026</option>
+</select>
+</div>
+</div>
+
+<div id="team-standings-wrap">
+<p class="muted">Chargement du classement par équipe...</p>
+</div>
+
+<div id="team-match-form-box" class="sub-box role-staff-only" style="margin-top:16px;">
+<h3>Enregistrer une rencontre d'équipe</h3>
+<form id="team-match-form">
+<div class="row-3">
+<div>
+<label class="field-label">Saison</label>
+<input type="text" id="tm-season" class="input" value="2026-2027" required>
+</div>
+<div>
+<label class="field-label">Division / Poule</label>
+<input type="text" id="tm-division" class="input" value="D1" required>
+</div>
+<div>
+<label class="field-label">Date rencontre</label>
+<input type="date" id="tm-date" class="input" required>
+</div>
+</div>
+<div class="row-2">
+<div>
+<label class="field-label">Équipe Domicile (Club)</label>
+<select id="tm-home-club" class="select" required><option value="">— Choisir —</option></select>
+</div>
+<div>
+<label class="field-label">Équipe Extérieure (Club)</label>
+<select id="tm-away-club" class="select" required><option value="">— Choisir —</option></select>
+</div>
+</div>
+<div class="row-2">
+<div>
+<label class="field-label">Points Équipe Domicile</label>
+<input type="number" id="tm-home-pts" class="input" min="0" value="0" required>
+</div>
+<div>
+<label class="field-label">Points Équipe Extérieure</label>
+<input type="number" id="tm-away-pts" class="input" min="0" value="0" required>
+</div>
+</div>
+<div class="row-2">
+<div>
+<label class="field-label">Manches (Legs) Domicile</label>
+<input type="number" id="tm-home-legs" class="input" min="0" value="0">
+</div>
+<div>
+<label class="field-label">Manches (Legs) Extérieure</label>
+<input type="number" id="tm-away-legs" class="input" min="0" value="0">
+</div>
+</div>
+<button type="submit" id="save-team-match-btn" class="btn btn-primary">Enregistrer la rencontre d'équipe</button>
+</form>
+<div id="tm-msg" class="toast"></div>
+</div>
+</section>
+
+<section class="card role-staff-only" id="point-scale-section">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+<div>
+<h3 style="font-size:20px;font-weight:800;">📐 Barème des points de la saison</h3>
+<p class="muted">Consultez ou mettez à jour le barème de la saison et réappliquez-le aux résultats</p>
+</div>
+</div>
+
+<form id="point-scale-form">
+<div class="row-3">
+<div>
+<label class="field-label">Saison</label>
+<input type="text" id="ps-season" class="input" value="2026-2027" required>
+</div>
+<div>
+<label class="field-label">Type d'épreuve (ex: OC, OL, CDF)</label>
+<input type="text" id="ps-event-code" class="input" placeholder="OC" required>
+</div>
+<div>
+<label class="field-label">Place / Clé (ex: VAINQUEUR, FINALISTE)</label>
+<input type="text" id="ps-placement-key" class="input" placeholder="VAINQUEUR" required>
+</div>
+</div>
+<div class="row-2">
+<div>
+<label class="field-label">Libellé affiché (ex: 1 Vainqueur)</label>
+<input type="text" id="ps-placement-label" class="input" placeholder="1 Vainqueur" required>
+</div>
+<div>
+<label class="field-label">Points attribués</label>
+<input type="number" id="ps-points" class="input" min="0" value="0" required>
+</div>
+</div>
+<div class="row-2">
+<button type="submit" id="save-point-scale-btn" class="btn btn-primary">Enregistrer cette ligne de barème</button>
+<button type="button" id="reapply-scale-btn" class="btn btn-soft" style="width:100%;">♻️ Recalculer les points de la saison</button>
+</div>
+</form>
+<div id="ps-msg" class="toast"></div>
+
+<div id="point-scale-list-wrap" style="margin-top:16px;">
+<p class="muted">Chargement du barème...</p>
+</div>
+</section>
+
 <section class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
 <div>
@@ -755,7 +852,6 @@ grid-template-columns:repeat(2, 1fr);
   const sessionBadge = document.getElementById("session-badge");
   const roleBadge = document.getElementById("role-badge");
   const logoutBtn = document.getElementById("logout-btn");
-  const adminPlayerBox = document.getElementById("admin-player-box");
   const directoryBox = document.getElementById("directory-box");
 
   const myProfileSection = document.getElementById("my-profile-section");
@@ -769,6 +865,38 @@ grid-template-columns:repeat(2, 1fr);
   const saveAvatarBtn = document.getElementById("save-avatar-btn");
   const profileMsg = document.getElementById("profile-msg");
 
+  const rankingTitleEl = document.getElementById("ranking-title");
+  const rankingSubtitleEl = document.getElementById("ranking-subtitle");
+  const rankingSeasonSelect = document.getElementById("ranking-season-select");
+  const committeeRankingWrap = document.getElementById("committee-ranking-wrap");
+
+  const teamDivisionFilter = document.getElementById("team-division-filter");
+  const teamSeasonFilter = document.getElementById("team-season-filter");
+  const teamStandingsWrap = document.getElementById("team-standings-wrap");
+  const teamRankingTitle = document.getElementById("team-ranking-title");
+  const teamRankingSubtitle = document.getElementById("team-ranking-subtitle");
+  const teamMatchForm = document.getElementById("team-match-form");
+  const tmSeasonInput = document.getElementById("tm-season");
+  const tmDivisionInput = document.getElementById("tm-division");
+  const tmDateInput = document.getElementById("tm-date");
+  const tmHomeClubSelect = document.getElementById("tm-home-club");
+  const tmAwayClubSelect = document.getElementById("tm-away-club");
+  const tmHomePtsInput = document.getElementById("tm-home-pts");
+  const tmAwayPtsInput = document.getElementById("tm-away-pts");
+  const tmHomeLegsInput = document.getElementById("tm-home-legs");
+  const tmAwayLegsInput = document.getElementById("tm-away-legs");
+  const tmMsg = document.getElementById("tm-msg");
+
+  const pointScaleForm = document.getElementById("point-scale-form");
+  const psSeasonInput = document.getElementById("ps-season");
+  const psEventCodeInput = document.getElementById("ps-event-code");
+  const psPlacementKeyInput = document.getElementById("ps-placement-key");
+  const psPlacementLabelInput = document.getElementById("ps-placement-label");
+  const psPointsInput = document.getElementById("ps-points");
+  const reapplyScaleBtn = document.getElementById("reapply-scale-btn");
+  const psMsg = document.getElementById("ps-msg");
+  const pointScaleListWrap = document.getElementById("point-scale-list-wrap");
+
   let sb = null;
   let loginUrl = "index.html";
   let currentRole = "guest";
@@ -776,9 +904,34 @@ grid-template-columns:repeat(2, 1fr);
   let activePlayerRecord = null;
   let selectedAvatarUrl = "";
   let clubsMap = {};
+  let clubsRawList = [];
   let allPlayers = [];
   let selectedPlayer = null;
   let loadedPlayerResults = [];
+  let allResultsRows = [];
+  let teamMatchesRows = [];
+  let pointScaleRows = [];
+
+  function getSportSeasonFromDate(dateInput) {
+    const d = dateInput ? new Date(dateInput) : new Date();
+    if (Number.isNaN(d.getTime())) return "2026-2027";
+    const year = d.getFullYear();
+    const month = d.getMonth() + 1;
+    if (month >= 9) {
+      return `${year}-${year + 1}`;
+    }
+    return `${year - 1}-${year}`;
+  }
+
+  function getCurrentSportSeason() {
+    return getSportSeasonFromDate(new Date());
+  }
+
+  if (tmDateInput && !tmDateInput.value) {
+    tmDateInput.value = new Date().toISOString().slice(0, 10);
+  }
+  if (tmSeasonInput) tmSeasonInput.value = getCurrentSportSeason();
+  if (psSeasonInput) psSeasonInput.value = getCurrentSportSeason();
 
   inviteLinkInput.value = window.location.origin + "/index.html";
 
@@ -810,6 +963,16 @@ grid-template-columns:repeat(2, 1fr);
   function showProfileMsg(text, isError = false) {
     profileMsg.textContent = text;
     profileMsg.className = "toast " + (isError ? "err" : "ok");
+  }
+
+  function showTmMsg(text, isError = false) {
+    tmMsg.textContent = text;
+    tmMsg.className = "toast " + (isError ? "err" : "ok");
+  }
+
+  function showPsMsg(text, isError = false) {
+    psMsg.textContent = text;
+    psMsg.className = "toast " + (isError ? "err" : "ok");
   }
 
   function resolveClubLogoUrl(clubName) {
@@ -860,7 +1023,7 @@ grid-template-columns:repeat(2, 1fr);
     myProfileSection.style.display = "block";
     const fullName = `${activePlayerRecord.first_name || ""} ${activePlayerRecord.last_name || ""}`.trim() || "Mon profil";
     const clubName = clubsMap[activePlayerRecord.club_id] || "Sans club";
-    const pts = activePlayerRecord.ranking_points ?? 0;
+    const pts = allResultsRows.length ? getSeasonPointsForPlayer(activePlayerRecord.id, getCurrentSportSeason()) : (activePlayerRecord.ranking_points ?? 0);
 
     myProfileAvatarEl.innerHTML = renderPlayerAvatarHtml({
       ...activePlayerRecord,
@@ -868,7 +1031,7 @@ grid-template-columns:repeat(2, 1fr);
       avatar_url: selectedAvatarUrl || activePlayerRecord.avatar_url
     }, 56);
     myProfileNameEl.textContent = fullName;
-    myProfileClubEl.textContent = `${clubName} • ${pts} pts`;
+    myProfileClubEl.textContent = `${clubName} • ${pts} pts (${getCurrentSportSeason()})`;
     renderAvatarGallery();
   }
 
@@ -943,12 +1106,13 @@ grid-template-columns:repeat(2, 1fr);
 
       renderMyProfileCard();
       renderDirectory();
+      renderCommitteeRanking();
       if (selectedPlayer && selectedPlayer.id === activePlayerId) {
         selectedPlayer.avatar_url = selectedAvatarUrl;
       }
       showProfileMsg("Avatar mis à jour avec succès !");
     } catch (err) {
-      showProfileMsg("Erreur sauvegarde avatar (vérifiez les droits UPDATE sur players) : " + (err.message || err), true);
+      showProfileMsg("Erreur sauvegarde avatar : " + (err.message || err), true);
     } finally {
       saveAvatarBtn.disabled = false;
     }
@@ -963,13 +1127,420 @@ grid-template-columns:repeat(2, 1fr);
     return window.supabase.createClient(url, key);
   }
 
+  function populateClubDropdowns() {
+    const opts = `<option value="">— Choisir un club —</option>` +
+      clubsRawList.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
+    if (tmHomeClubSelect) tmHomeClubSelect.innerHTML = opts;
+    if (tmAwayClubSelect) tmAwayClubSelect.innerHTML = opts;
+  }
+
   async function loadClubs() {
     if (!sb) return;
     const { data } = await sb.from("clubs").select("id, name").order("name", { ascending: true });
+    clubsRawList = Array.isArray(data) ? data : [];
     clubsMap = {};
-    (data || []).forEach((c) => { clubsMap[c.id] = c.name; });
+    clubsRawList.forEach((c) => { clubsMap[c.id] = c.name; });
+    populateClubDropdowns();
     fpClubSelect.innerHTML = `<option value="">— Sans club —</option>` +
       (data || []).map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
+  }
+
+  function getSeasonPointsForPlayer(playerId, seasonCode) {
+    const targetSeason = seasonCode || getCurrentSportSeason();
+    return allResultsRows
+      .filter((r) => {
+        if (r.player_id !== playerId) return false;
+        const rowSeason = r.season || getSportSeasonFromDate(r.event_date);
+        return rowSeason === targetSeason;
+      })
+      .reduce((sum, r) => sum + Number(r.points || 0), 0);
+  }
+
+  async function loadAllTournamentResults() {
+    if (!sb) return;
+    const { data, error } = await sb
+      .from("tournament_results")
+      .select("id, player_id, season, event_date, event_code, placement_label, points");
+    if (!error && Array.isArray(data)) {
+      allResultsRows = data;
+    } else {
+      allResultsRows = [];
+    }
+    renderCommitteeRanking();
+    renderMyProfileCard();
+  }
+
+  function renderCommitteeRanking() {
+    if (!committeeRankingWrap) return;
+    const activeSeason = getCurrentSportSeason();
+    const selectedSeason = rankingSeasonSelect ? rankingSeasonSelect.value : activeSeason;
+
+    const seasonSet = new Set([activeSeason, "2026-2027", "2025-2026"]);
+    allResultsRows.forEach((r) => {
+      seasonSet.add(r.season || getSportSeasonFromDate(r.event_date));
+    });
+    const sortedSeasons = Array.from(seasonSet).sort().reverse();
+    if (rankingSeasonSelect) {
+      rankingSeasonSelect.innerHTML = sortedSeasons
+        .map((s) => `<option value="${s}" ${s === selectedSeason ? "selected" : ""}>${s}${s === activeSeason ? " (Saison en cours)" : ""}</option>`)
+        .join("");
+    }
+
+    const currentRankSeason = rankingSeasonSelect ? rankingSeasonSelect.value : selectedSeason;
+
+    const ranked = allPlayers
+      .map((p) => {
+        const seasonPts = getSeasonPointsForPlayer(p.id, currentRankSeason);
+        const eventsCount = allResultsRows.filter((r) => {
+          if (r.player_id !== p.id) return false;
+          return (r.season || getSportSeasonFromDate(r.event_date)) === currentRankSeason;
+        }).length;
+        return {
+          ...p,
+          seasonPts,
+          eventsCount
+        };
+      })
+      .sort((a, b) => {
+        if (b.seasonPts !== a.seasonPts) return b.seasonPts - a.seasonPts;
+        return String(a.last_name || "").localeCompare(String(b.last_name || ""), "fr");
+      });
+
+    rankingTitleEl.textContent = `🏅 Classement du Comité — Saison ${currentRankSeason}`;
+    rankingSubtitleEl.textContent = `Remise à zéro automatique au 01/09 • Points strictement limités à la saison ${currentRankSeason}`;
+
+    if (!ranked.length) {
+      committeeRankingWrap.innerHTML = `<p class="muted">Aucun joueur dans le classement pour cette saison.</p>`;
+      return;
+    }
+
+    committeeRankingWrap.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70px;">Rang</th>
+            <th>Joueur</th>
+            <th>Club</th>
+            <th style="text-align:right;">Tournois</th>
+            <th style="text-align:right;">Points (${currentRankSeason})</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${ranked.map((item, index) => {
+            const full = `${item.first_name || ""} ${item.last_name || ""}`.trim();
+            const clubName = clubsMap[item.club_id] || "Sans club";
+            const avatarHtml = renderPlayerAvatarHtml({ ...item, full_name: full }, 30);
+            const clubLogoHtml = item.club_id ? renderClubLogoHtml({ name: clubName, logo_url: resolveClubLogoUrl(clubName) }, 20) : "";
+            const rankBadge = index === 0 ? "🥇 1" : index === 1 ? "🥈 2" : index === 2 ? "🥉 3" : `#${index + 1}`;
+            return `
+              <tr style="cursor:pointer;" onclick="document.querySelector('.player-row[data-id=\"${item.id}\"]')?.click()">
+                <td style="font-weight:800;">${rankBadge}</td>
+                <td>
+                  <span style="display:inline-flex;align-items:center;gap:8px;">
+                    ${avatarHtml}
+                    <strong>${full}</strong>
+                  </span>
+                </td>
+                <td>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">
+                    ${clubLogoHtml}
+                    <span>${clubName}</span>
+                  </span>
+                </td>
+                <td style="text-align:right;color:var(--text-muted);">${item.eventsCount}</td>
+                <td style="text-align:right;font-weight:800;color:#60A5FA;">${item.seasonPts} pts</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  if (rankingSeasonSelect) {
+    rankingSeasonSelect.addEventListener("change", () => {
+      renderCommitteeRanking();
+      renderDirectory();
+    });
+  }
+
+  async function loadTeamChampionshipMatches() {
+    if (!sb || !teamStandingsWrap) return;
+    const { data, error } = await sb
+      .from("team_championship_matches")
+      .select("id, season, division, match_date, home_club_id, away_club_id, home_points, away_points, home_legs, away_legs, status");
+
+    if (!error && Array.isArray(data)) {
+      teamMatchesRows = data.filter((m) => (m.status || "PLAYED") === "PLAYED");
+    } else {
+      teamMatchesRows = [];
+    }
+    renderTeamChampionshipStandings();
+  }
+
+  function renderTeamChampionshipStandings() {
+    if (!teamStandingsWrap) return;
+    const activeSeason = getCurrentSportSeason();
+    const seasons = Array.from(new Set([activeSeason, "2026-2027", "2025-2026", ...teamMatchesRows.map((m) => m.season).filter(Boolean)])).sort().reverse();
+    const selectedSeason = teamSeasonFilter && seasons.includes(teamSeasonFilter.value) ? teamSeasonFilter.value : activeSeason;
+    if (teamSeasonFilter) {
+      teamSeasonFilter.innerHTML = seasons.map((s) => `<option value="${s}" ${s === selectedSeason ? "selected" : ""}>${s}</option>`).join("");
+    }
+
+    const divisions = Array.from(new Set(teamMatchesRows.filter((m) => m.season === selectedSeason).map((m) => m.division || "D1"))).sort();
+    const selectedDiv = teamDivisionFilter && (teamDivisionFilter.value === "ALL" || divisions.includes(teamDivisionFilter.value))
+      ? teamDivisionFilter.value
+      : "ALL";
+    if (teamDivisionFilter) {
+      teamDivisionFilter.innerHTML = `<option value="ALL" ${selectedDiv === "ALL" ? "selected" : ""}>Toutes divisions</option>` +
+        divisions.map((d) => `<option value="${d}" ${d === selectedDiv ? "selected" : ""}>${d}</option>`).join("");
+    }
+
+    const filteredMatches = teamMatchesRows.filter((m) => {
+      if (m.season !== selectedSeason) return false;
+      if (selectedDiv !== "ALL" && (m.division || "D1") !== selectedDiv) return false;
+      return true;
+    });
+
+    const statsMap = {};
+    filteredMatches.forEach((m) => {
+      const homeId = m.home_club_id;
+      const awayId = m.away_club_id;
+      const hPts = Number(m.home_points || 0);
+      const aPts = Number(m.away_points || 0);
+      const hLegs = Number(m.home_legs || 0);
+      const aLegs = Number(m.away_legs || 0);
+
+      if (homeId) {
+        if (!statsMap[homeId]) statsMap[homeId] = { clubId: homeId, played: 0, won: 0, drawn: 0, lost: 0, pts: 0, legsFor: 0, legsAgainst: 0 };
+        statsMap[homeId].played += 1;
+        statsMap[homeId].pts += hPts;
+        statsMap[homeId].legsFor += hLegs;
+        statsMap[homeId].legsAgainst += aLegs;
+        if (hPts > aPts) statsMap[homeId].won += 1;
+        else if (hPts === aPts) statsMap[homeId].drawn += 1;
+        else statsMap[homeId].lost += 1;
+      }
+
+      if (awayId) {
+        if (!statsMap[awayId]) statsMap[awayId] = { clubId: awayId, played: 0, won: 0, drawn: 0, lost: 0, pts: 0, legsFor: 0, legsAgainst: 0 };
+        statsMap[awayId].played += 1;
+        statsMap[awayId].pts += aPts;
+        statsMap[awayId].legsFor += aLegs;
+        statsMap[awayId].legsAgainst += hLegs;
+        if (aPts > hPts) statsMap[awayId].won += 1;
+        else if (aPts === hPts) statsMap[awayId].drawn += 1;
+        else statsMap[awayId].lost += 1;
+      }
+    });
+
+    const rows = Object.values(statsMap)
+      .map((st) => ({
+        ...st,
+        clubName: clubsMap[st.clubId] || "Club inconnu",
+        legsDiff: st.legsFor - st.legsAgainst
+      }))
+      .sort((a, b) => {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        if (b.legsDiff !== a.legsDiff) return b.legsDiff - a.legsDiff;
+        if (b.legsFor !== a.legsFor) return b.legsFor - a.legsFor;
+        return a.clubName.localeCompare(b.clubName, "fr");
+      });
+
+    if (teamRankingTitle) {
+      teamRankingTitle.textContent = `🛡️ Classement Championnat par Équipe — ${selectedSeason}${selectedDiv !== "ALL" ? " (" + selectedDiv + ")" : ""}`;
+    }
+    if (teamRankingSubtitle) {
+      teamRankingSubtitle.textContent = `Saison ${selectedSeason} • ${rows.length} équipe(s) classée(s) • Départage aux points puis aux manches (legs)`;
+    }
+
+    if (!rows.length) {
+      teamStandingsWrap.innerHTML = `<p class="muted">Aucune rencontre enregistrée pour cette saison/division.</p>`;
+      return;
+    }
+
+    teamStandingsWrap.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70px;">Rang</th>
+            <th>Équipe / Club</th>
+            <th style="text-align:center;">J</th>
+            <th style="text-align:center;">V</th>
+            <th style="text-align:center;">N</th>
+            <th style="text-align:center;">D</th>
+            <th style="text-align:center;">Diff Legs</th>
+            <th style="text-align:right;">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map((r, idx) => {
+            const logoHtml = renderClubLogoHtml({ name: r.clubName, logo_url: resolveClubLogoUrl(r.clubName) }, 24);
+            const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `#${idx + 1}`;
+            const diffStr = r.legsDiff > 0 ? `+${r.legsDiff}` : `${r.legsDiff}`;
+            return `
+              <tr>
+                <td style="font-weight:800;">${medal}</td>
+                <td>
+                  <span style="display:inline-flex;align-items:center;gap:8px;">
+                    ${logoHtml}
+                    <strong>${r.clubName}</strong>
+                  </span>
+                </td>
+                <td style="text-align:center;">${r.played}</td>
+                <td style="text-align:center;color:var(--success-text);font-weight:600;">${r.won}</td>
+                <td style="text-align:center;color:var(--text-muted);">${r.drawn}</td>
+                <td style="text-align:center;color:var(--danger-text);">${r.lost}</td>
+                <td style="text-align:center;font-weight:600;">${diffStr}</td>
+                <td style="text-align:right;font-weight:800;color:#60A5FA;">${r.pts} pts</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  if (teamSeasonFilter) teamSeasonFilter.addEventListener("change", renderTeamChampionshipStandings);
+  if (teamDivisionFilter) teamDivisionFilter.addEventListener("change", renderTeamChampionshipStandings);
+
+  if (teamMatchForm) {
+    teamMatchForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const homeClubId = tmHomeClubSelect.value;
+      const awayClubId = tmAwayClubSelect.value;
+      if (!homeClubId || !awayClubId) {
+        showTmMsg("Sélectionnez les deux clubs.", true);
+        return;
+      }
+      if (homeClubId === awayClubId) {
+        showTmMsg("Les deux équipes doivent être différentes.", true);
+        return;
+      }
+
+      const btn = document.getElementById("save-team-match-btn");
+      btn.disabled = true;
+      try {
+        const payload = {
+          season: (tmSeasonInput.value || getCurrentSportSeason()).trim(),
+          division: (tmDivisionInput.value || "D1").trim().toUpperCase(),
+          match_date: tmDateInput.value || new Date().toISOString().slice(0, 10),
+          home_club_id: homeClubId,
+          away_club_id: awayClubId,
+          home_points: Number(tmHomePtsInput.value || 0),
+          away_points: Number(tmAwayPtsInput.value || 0),
+          home_legs: Number(tmHomeLegsInput.value || 0),
+          away_legs: Number(tmAwayLegsInput.value || 0),
+          status: "PLAYED"
+        };
+        const { error } = await sb.from("team_championship_matches").insert([payload]);
+        if (error) throw error;
+        showTmMsg("Rencontre d'équipe enregistrée et classement mis à jour.");
+        await loadTeamChampionshipMatches();
+      } catch (err) {
+        showTmMsg("Erreur : " + (err.message || err), true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  async function loadPointScales() {
+    if (!sb || !pointScaleListWrap) return;
+    const { data, error } = await sb
+      .from("point_scales")
+      .select("id, season, event_code, placement_key, placement_label, points")
+      .order("season", { ascending: false })
+      .order("event_code", { ascending: true })
+      .order("points", { ascending: false });
+
+    if (!error && Array.isArray(data)) {
+      pointScaleRows = data;
+    } else {
+      pointScaleRows = [];
+    }
+    renderPointScalesTable();
+  }
+
+  function renderPointScalesTable() {
+    if (!pointScaleListWrap) return;
+    if (!pointScaleRows.length) {
+      pointScaleListWrap.innerHTML = `<p class="muted">Aucun barème enregistré pour le moment.</p>`;
+      return;
+    }
+    pointScaleListWrap.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Saison</th>
+            <th>Épreuve</th>
+            <th>Clé / Place</th>
+            <th>Libellé</th>
+            <th style="text-align:right;">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${pointScaleRows.map((row) => `
+            <tr>
+              <td>${row.season}</td>
+              <td><span class="badge-code">${row.event_code}</span></td>
+              <td style="font-family:monospace;font-size:12px;">${row.placement_key}</td>
+              <td>${row.placement_label}</td>
+              <td style="text-align:right;font-weight:700;color:#60A5FA;">${row.points} pts</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  if (pointScaleForm) {
+    pointScaleForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      const btn = document.getElementById("save-point-scale-btn");
+      btn.disabled = true;
+      try {
+        const row = {
+          season: (psSeasonInput.value || getCurrentSportSeason()).trim(),
+          event_code: (psEventCodeInput.value || "").trim().toUpperCase(),
+          placement_key: (psPlacementKeyInput.value || "").trim().toUpperCase(),
+          placement_label: (psPlacementLabelInput.value || "").trim(),
+          points: Number(psPointsInput.value || 0)
+        };
+        const { error } = await sb
+          .from("point_scales")
+          .upsert([row], { onConflict: "season,event_code,placement_key" });
+        if (error) throw error;
+        showPsMsg(`Barème enregistré : ${row.season} • ${row.event_code} • ${row.placement_label} = ${row.points} pts.`);
+        await loadPointScales();
+      } catch (err) {
+        showPsMsg("Erreur : " + (err.message || err), true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  if (reapplyScaleBtn) {
+    reapplyScaleBtn.addEventListener("click", async () => {
+      if (!sb) return;
+      const targetSeason = (psSeasonInput && psSeasonInput.value ? psSeasonInput.value : getCurrentSportSeason()).trim();
+      reapplyScaleBtn.disabled = true;
+      try {
+        const { error } = await sb.rpc("reapply_point_scale_for_season", { p_season: targetSeason });
+        if (error) throw error;
+        showPsMsg(`Points de la saison ${targetSeason} recalculés selon le nouveau barème.`);
+        await loadAllPlayers();
+        await loadAllTournamentResults();
+        renderDirectory();
+      } catch (err) {
+        showPsMsg("Erreur recalcul : " + (err.message || err), true);
+      } finally {
+        reapplyScaleBtn.disabled = false;
+      }
+    });
   }
 
   function formatDateFr(dateStr) {
@@ -984,7 +1555,7 @@ grid-template-columns:repeat(2, 1fr);
 
     const selectedSeason = seasonFilterEl.value;
     const rows = loadedPlayerResults
-      .filter((r) => selectedSeason === "ALL" || (r.season || "2025-2026") === selectedSeason)
+      .filter((r) => selectedSeason === "ALL" || (r.season || getSportSeasonFromDate(r.event_date)) === selectedSeason)
       .sort((a, b) => new Date(b.event_date || 0) - new Date(a.event_date || 0));
 
     const totalPts = rows.reduce((sum, r) => sum + Number(r.points || 0), 0);
@@ -1038,7 +1609,7 @@ grid-template-columns:repeat(2, 1fr);
 
     loadedPlayerResults = !error && Array.isArray(data) ? data : [];
 
-    const seasons = Array.from(new Set(loadedPlayerResults.map((x) => x.season || "2025-2026"))).sort().reverse();
+    const seasons = Array.from(new Set(loadedPlayerResults.map((x) => x.season || getSportSeasonFromDate(x.event_date)))).sort().reverse();
     const currentVal = seasonFilterEl.value;
     seasonFilterEl.innerHTML =
       `<option value="ALL">Toutes les saisons</option>` +
@@ -1072,7 +1643,8 @@ grid-template-columns:repeat(2, 1fr);
     playersDirectoryEl.innerHTML = filtered.map((p) => {
       const full = `${p.first_name || ""} ${p.last_name || ""}`.trim();
       const clubName = clubsMap[p.club_id] || "Sans club";
-      const pts = p.ranking_points ?? 0;
+      const activeSeasonCode = rankingSeasonSelect ? rankingSeasonSelect.value : getCurrentSportSeason();
+      const pts = allResultsRows.length ? getSeasonPointsForPlayer(p.id, activeSeasonCode) : (p.ranking_points ?? 0);
       const isSel = selectedPlayer && p.id === selectedPlayer.id ? "selected" : "";
       const avatarHtml = renderPlayerAvatarHtml({ ...p, full_name: full }, 34);
       const clubLogoHtml = p.club_id ? renderClubLogoHtml({ name: clubName, logo_url: resolveClubLogoUrl(clubName) }, 22) : "";
@@ -1131,6 +1703,7 @@ grid-template-columns:repeat(2, 1fr);
       }
 
       renderDirectory();
+      renderCommitteeRanking();
       const focusPlayer = activePlayerRecord || data.find((p) =>
         (p.first_name || "").toLowerCase().trim() === "thomas" &&
         (p.last_name || "").toLowerCase().trim() === "goujon"
@@ -1198,6 +1771,10 @@ grid-template-columns:repeat(2, 1fr);
     applyRoleLayout();
     await loadClubs();
     await loadAllPlayers();
+    await loadAllTournamentResults();
+    await loadTeamChampionshipMatches();
+    await loadPointScales();
+    renderDirectory();
   })();
 </script>
 
