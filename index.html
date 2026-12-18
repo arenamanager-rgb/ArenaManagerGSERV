@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArenaManager — Accueil</title>
+  <title>ArenaManager — Accueil & Connexion</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -15,6 +15,7 @@
       --accent-soft: rgba(56, 189, 248, 0.14);
       --border: rgba(148, 163, 184, 0.18);
       --ok: #22c55e;
+      --danger: #f87171;
       --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,6 +37,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
     .brand {
       display: flex;
@@ -43,7 +45,6 @@
       gap: 10px;
       font-weight: 700;
       font-size: 1.05rem;
-      letter-spacing: 0.2px;
     }
     .brand-dot {
       width: 10px;
@@ -51,15 +52,6 @@
       border-radius: 999px;
       background: var(--accent);
       box-shadow: 0 0 12px var(--accent);
-    }
-    .season-pill {
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
     }
     nav.top-nav { display: none; gap: 8px; }
     nav.top-nav a {
@@ -69,12 +61,28 @@
       font-weight: 600;
       padding: 8px 14px;
       border-radius: 10px;
-      transition: 0.15s;
     }
     nav.top-nav a.active, nav.top-nav a:hover {
       color: var(--text);
       background: var(--surface);
     }
+    .auth-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
     main {
       max-width: 960px;
       margin: 0 auto;
@@ -82,16 +90,74 @@
       display: grid;
       gap: 16px;
     }
-    .hero {
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       display: grid;
-      gap: 10px;
+      gap: 12px;
     }
-    .hero h1 { font-size: 1.35rem; line-height: 1.25; }
-    .hero p { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+    .card h1 { font-size: 1.3rem; line-height: 1.25; }
+    .card h2 { font-size: 1.02rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    input, select {
+      width: 100%;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+    .btn {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .status-msg {
+      font-size: 0.84rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      display: none;
+    }
+    .status-msg.ok {
+      display: block;
+      color: #dcfce7;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .status-msg.err {
+      display: block;
+      color: #fee2e2;
+      background: rgba(248, 113, 113, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -101,88 +167,39 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px;
       text-decoration: none;
       color: var(--text);
       display: grid;
-      gap: 6px;
+      gap: 5px;
       transition: transform 0.12s, border-color 0.12s;
     }
-    .quick-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .quick-icon { font-size: 1.4rem; }
-    .quick-title { font-weight: 700; font-size: 0.98rem; }
-    .quick-sub { font-size: 0.82rem; color: var(--muted); }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: grid;
-      gap: 12px;
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .card-header h2 { font-size: 1rem; }
-    .badge-live {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #dcfce7;
-      background: rgba(34, 197, 94, 0.2);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .event-row {
-      background: var(--surface-soft);
+    .quick-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .quick-icon { font-size: 1.35rem; }
+    .quick-title { font-weight: 700; font-size: 0.96rem; }
+    .quick-sub { font-size: 0.8rem; color: var(--muted); }
+    .user-badge {
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .event-row strong { display: block; font-size: 0.94rem; }
-    .event-row span { font-size: 0.8rem; color: var(--muted); }
-    .btn {
-      background: var(--accent);
-      color: #082f49;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 8px 14px;
-      border-radius: 10px;
-      white-space: nowrap;
-    }
+    .user-badge strong { display: block; font-size: 0.95rem; }
+    .user-badge span { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
     nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(12px);
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px 12px;
-      z-index: 30;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px; z-index: 30;
     }
     nav.bottom-nav a {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px;
-      border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      text-decoration: none; color: var(--muted); font-size: 0.74rem; font-weight: 600; padding: 4px;
     }
     nav.bottom-nav a.active { color: var(--accent); }
     nav.bottom-nav .ico { font-size: 1.15rem; }
@@ -190,6 +207,7 @@
       body { padding-bottom: 24px; }
       nav.top-nav { display: flex; }
       nav.bottom-nav { display: none; }
+      .top-grid { grid-template-columns: 1.25fr 1fr; align-items: start; }
       .quick-grid { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
@@ -203,14 +221,63 @@
       <a href="players.html">Joueurs & Clubs</a>
       <a href="tournoi.html">Tournoi</a>
     </nav>
-    <span class="season-pill">Saison 2026-2027</span>
+    <div class="auth-pill">
+      <button class="btn-outline" id="headerAuthBtn">Connexion</button>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <h1>Tout l'essentiel, sans scroller</h1>
-      <p>Interface pensée pour la salle et le téléphone : 4 pages dédiées, contraste renforcé et accès direct aux classements, joueurs et formats de tournoi.</p>
-    </section>
+    <div class="top-grid">
+      <section class="card">
+        <h1>Saison 2026-2027</h1>
+        <p class="muted">
+          Interface allégée en 4 pages, lisible sur téléphone comme en salle. Accède aux classements en mode visiteur ou connecte-toi pour gérer les tournois et les résultats.
+        </p>
+        <div class="row-actions">
+          <a class="btn" href="classements.html">Voir les classements</a>
+          <a class="btn-secondary" href="tournoi.html">Espace Tournoi</a>
+        </div>
+      </section>
+
+      <!-- Bloc Connexion / Compte -->
+      <section class="card" id="authCard">
+        <div id="loginView" style="display:grid; gap:10px;">
+          <h2>🔐 Connexion</h2>
+          <div class="field">
+            <label for="loginEmail">E-mail</label>
+            <input type="email" id="loginEmail" placeholder="orga@club.fr" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Mot de passe</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" />
+          </div>
+          <div class="field">
+            <label for="loginRole">Rôle (test local)</label>
+            <select id="loginRole">
+              <option value="admin">Admin</option>
+              <option value="organizer">Organisateur</option>
+              <option value="player">Joueur</option>
+            </select>
+          </div>
+          <button class="btn" id="loginBtn">Se connecter</button>
+          <div class="status-msg" id="authMsg"></div>
+        </div>
+
+        <div id="connectedView" style="display:none; gap:12px;">
+          <h2>Compte connecté</h2>
+          <div class="user-badge">
+            <div>
+              <strong id="userEmailLabel"></strong>
+              <span id="userRoleLabel"></span>
+            </div>
+            <button class="btn-secondary" id="logoutBtn">Déconnexion</button>
+          </div>
+          <p class="muted" style="font-size:0.82rem;">
+            Tu as accès aux outils correspondant à ton rôle sur <strong>Joueurs & Clubs</strong> et <strong>Tournoi</strong>.
+          </p>
+        </div>
+      </section>
+    </div>
 
     <section class="quick-grid">
       <a class="quick-card" href="classements.html">
@@ -234,27 +301,6 @@
         <span class="quick-sub">Poules Ouest & Est (VDC 1 & 2)</span>
       </a>
     </section>
-
-    <section class="card">
-      <div class="card-header">
-        <h2>Épreuves de la saison 2026-2027</h2>
-        <span class="badge-live">EN COURS</span>
-      </div>
-      <div class="event-row">
-        <div>
-          <strong>Prochain tournoi / Test orga</strong>
-          <span>Assistant de format : 3 propositions + réglage libre</span>
-        </div>
-        <a class="btn" href="tournoi.html">Ouvrir</a>
-      </div>
-      <div class="event-row">
-        <div>
-          <strong>Classements par catégorie</strong>
-          <span>Séparation stricte sans cumul entre saisons</span>
-        </div>
-        <a class="btn" href="classements.html">Voir</a>
-      </div>
-    </section>
   </main>
 
   <nav class="bottom-nav">
@@ -263,5 +309,59 @@
     <a href="players.html"><span class="ico">🎯</span>Joueurs</a>
     <a href="tournoi.html"><span class="ico">⚡</span>Tournoi</a>
   </nav>
+
+  <script>
+    const STORAGE_KEY = "arena_demo_session";
+    const loginView = document.getElementById("loginView");
+    const connectedView = document.getElementById("connectedView");
+    const headerAuthBtn = document.getElementById("headerAuthBtn");
+    const authMsg = document.getElementById("authMsg");
+    const userEmailLabel = document.getElementById("userEmailLabel");
+    const userRoleLabel = document.getElementById("userRoleLabel");
+
+    function renderSession() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const session = JSON.parse(raw);
+        loginView.style.display = "none";
+        connectedView.style.display = "grid";
+        userEmailLabel.textContent = session.email;
+        userRoleLabel.textContent = `Rôle : ${session.role.toUpperCase()}`;
+        headerAuthBtn.textContent = "Mon compte";
+      } else {
+        loginView.style.display = "grid";
+        connectedView.style.display = "none";
+        headerAuthBtn.textContent = "Connexion";
+      }
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value.trim();
+      const role = document.getElementById("loginRole").value;
+
+      if (!email || !pass) {
+        authMsg.className = "status-msg err";
+        authMsg.textContent = "Merci de renseigner un e-mail et un mot de passe.";
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ email, role }));
+      authMsg.className = "status-msg ok";
+      authMsg.textContent = "Connexion réussie.";
+      renderSession();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderSession();
+    });
+
+    headerAuthBtn.addEventListener("click", () => {
+      document.getElementById("authCard").scrollIntoView({ behavior: "smooth" });
+    });
+
+    renderSession();
+  </script>
 </body>
 </html>
