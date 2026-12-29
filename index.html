@@ -23,7 +23,7 @@
       background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 185px;
     }
     header {
       position: sticky;
@@ -186,11 +186,57 @@
     }
     nav.bottom-nav a.active { color: var(--accent); }
     nav.bottom-nav .ico { font-size: 1.15rem; }
+
+    /* Bloc connexion ADMIN-TG */
+    #arena-login-box {
+      position: fixed;
+      bottom: 76px;
+      right: 16px;
+      left: 16px;
+      z-index: 25;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      font-family: Inter, -apple-system, sans-serif;
+      color: #f8fafc;
+    }
+    #arena-login-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    #arena-login-form input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #fff;
+      font-size: 13px;
+    }
+    #arena-login-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
     @media (min-width: 768px) {
       body { padding-bottom: 24px; }
       nav.top-nav { display: flex; }
       nav.bottom-nav { display: none; }
       .quick-grid { grid-template-columns: repeat(4, 1fr); }
+      #arena-login-box {
+        bottom: 20px;
+        right: 20px;
+        left: auto;
+        width: 300px;
+      }
     }
   </style>
 </head>
@@ -263,5 +309,54 @@
     <a href="players.html"><span class="ico">🎯</span>Joueurs</a>
     <a href="tournoi.html"><span class="ico">⚡</span>Tournoi</a>
   </nav>
+
+  <!-- Bloc de connexion ADMIN-TG -->
+  <div id="arena-login-box">
+    <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Connexion Orga (ADMIN)</div>
+    <form id="arena-login-form">
+      <input type="text" id="arena-login-code" placeholder="Identifiant (ex: ADMIN-TG)" value="ADMIN-TG" required />
+      <input type="password" id="arena-login-secret" placeholder="Code d'accès" required />
+      <button type="submit" id="arena-login-btn">Se connecter</button>
+    </form>
+    <div id="arena-login-msg" style="margin-top:8px;font-size:12px;display:none;"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script type="module">
+    import { signInWithAccessCode } from "./auth.js";
+
+    const form = document.getElementById("arena-login-form");
+    const codeInput = document.getElementById("arena-login-code");
+    const secretInput = document.getElementById("arena-login-secret");
+    const btn = document.getElementById("arena-login-btn");
+    const msg = document.getElementById("arena-login-msg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Connexion...";
+
+      try {
+        await signInWithAccessCode({
+          loginCode: codeInput.value,
+          secret: secretInput.value
+        });
+        msg.style.display = "block";
+        msg.style.color = "#4ade80";
+        msg.textContent = "Connecté ! Redirection...";
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 600);
+      } catch (err) {
+        msg.style.display = "block";
+        msg.style.color = "#f87171";
+        msg.textContent = err.message || "Erreur de connexion.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Se connecter";
+      }
+    });
+  </script>
 </body>
 </html>
