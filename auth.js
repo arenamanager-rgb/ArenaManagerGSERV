@@ -7,9 +7,27 @@ LOGIN_REDIRECT_URL
 
 const ARENA_SESSION_KEY = "arena_access_session";
 
+function readStorage(key) {
+try {
+return sessionStorage.getItem(key) || localStorage.getItem(key);
+} catch (_) {
+return null;
+}
+}
+
+function writeStorage(key, value) {
+try { sessionStorage.setItem(key, value); } catch (_) {}
+try { localStorage.setItem(key, value); } catch (_) {}
+}
+
+function removeStorage(key) {
+try { sessionStorage.removeItem(key); } catch (_) {}
+try { localStorage.removeItem(key); } catch (_) {}
+}
+
 export function getArenaSession() {
 try {
-const raw = sessionStorage.getItem(ARENA_SESSION_KEY);
+const raw = readStorage(ARENA_SESSION_KEY);
 return raw ? JSON.parse(raw) : null;
 } catch (_) {
 return null;
@@ -17,11 +35,11 @@ return null;
 }
 
 export function setArenaSession(sessionData) {
-sessionStorage.setItem(ARENA_SESSION_KEY, JSON.stringify(sessionData));
+writeStorage(ARENA_SESSION_KEY, JSON.stringify(sessionData));
 }
 
 export function clearArenaSession() {
-sessionStorage.removeItem(ARENA_SESSION_KEY);
+removeStorage(ARENA_SESSION_KEY);
 }
 
 export async function signInWithAccessCode({ loginCode, secret }) {
@@ -50,7 +68,7 @@ throw new Error("Identifiant ou code d'accès invalide.");
 const sessionObj = {
 account_id: account.account_id,
 login_code: account.login_code,
-role: account.role,
+role: account.role || "admin",
 player_id: account.player_id || null,
 label: account.label || account.login_code
 };
