@@ -4,58 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arena Manager — Console Tournoi</title>
+  <link rel="icon" type="image/png" href="/assets/logo_icon.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { background: #090d16; color: #f8fafc; padding: 16px; min-height: 100vh; }
+    body { background: #f3f6fb; color: #0f172a; padding: 16px; min-height: 100vh; }
     .wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 14px; }
-    .topbar, .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 16px; }
+    .topbar, .card {
+      background: #ffffff;
+      border: 1px solid #dce4ef;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .btn { padding: 10px 14px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 13px; color: #fff; background: #2563eb; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-ghost { background: #1f2937; }
-    .btn-ok { background: #16a34a; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-pill { background: #0f172a; border-radius: 10px; padding: 6px 8px; display: inline-flex; }
+    .logo-pill img { height: 28px; width: auto; display: block; }
+    .btn { padding: 10px 14px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 13px; color: #fff; background: #1d4ed8; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-ghost { background: #eef2f7; color: #0f172a; }
+    .btn-ok { background: #15803d; }
     .btn-warn { background: #d97706; }
-    .btn-purple { background: #7c3aed; }
+    .btn-purple { background: #6d28d9; }
     .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; align-items: start; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    select { padding: 9px 10px; border-radius: 9px; background: #0f172a; color: #fff; border: 1px solid #334155; font-size: 13px; }
-    .match { background: #0b1220; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: grid; gap: 10px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select { padding: 9px 10px; border-radius: 9px; background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; font-size: 13px; }
+    .match { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: grid; gap: 10px; }
     .match-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #1d4ed8; color: #eff6ff; }
+    .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; }
     .score-pad { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .step-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
-    .score-num { min-width: 34px; text-align: center; font-size: 18px; font-weight: 800; }
+    .step-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-weight: 800; font-size: 16px; cursor: pointer; }
+    .score-num { min-width: 34px; text-align: center; font-size: 19px; font-weight: 800; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-    th, td { padding: 7px; border-bottom: 1px solid #1e293b; text-align: left; }
-    .alert { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(217,119,6,0.16); color: #fcd34d; font-size: 13px; }
-    .queue-item { background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-
-    /* Mode Affichage salle / TV (lecture seule) */
+    th, td { padding: 7px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    .alert { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fef3c7; color: #92400e; font-size: 13px; font-weight: 600; }
+    .queue-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
     body.tv-mode .no-tv { display: none !important; }
     body.tv-mode .grid { grid-template-columns: 1fr 1fr; }
-    body.tv-mode .match-top strong { font-size: 17px; }
-    body.tv-mode .score-num { font-size: 22px; }
-
-    /* Mode Impression / PDF propre */
     @media print {
-      body { background: #ffffff; color: #000000; padding: 0; }
-      .topbar, .card, .match, .queue-item { background: #ffffff; color: #000000; border: 1px solid #cccccc; box-shadow: none; }
-      .no-print, .controls, .score-pad .step-btn, .save-btn, .undo-btn, #diag-box { display: none !important; }
-      th, td { border-bottom: 1px solid #dddddd; color: #000000; }
-      .pill { background: #eeeeee; color: #000000; border: 1px solid #cccccc; }
+      body { background: #fff; color: #000; padding: 0; }
+      .topbar, .card, .match, .queue-item { background: #fff; color: #000; border: 1px solid #ccc; box-shadow: none; }
+      .no-print, .controls, .step-btn, .save-btn, .undo-btn, #diag-box { display: none !important; }
     }
-
     @media (max-width: 960px) { .grid, body.tv-mode .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <div>
-        <h1 id="title">Console Tournoi</h1>
-        <div id="subtitle" style="color:#94a3b8;font-size:13px;">Chargement...</div>
+      <div class="brand">
+        <div class="logo-pill">
+          <img src="/assets/logo_icon.png" alt="Arena Manager">
+        </div>
+        <div>
+          <h1 id="title" style="font-size:19px;">Console Tournoi</h1>
+          <div id="subtitle" style="color:#64748b;font-size:13px;">Chargement...</div>
+        </div>
       </div>
       <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="dashboard.html" class="btn btn-ghost">← Direct Tournoi</a>
+        <a href="dashboard.html" class="btn btn-ghost">← Accueil</a>
         <button id="tv-btn" class="btn btn-ghost" type="button">Affichage salle</button>
         <button id="print-btn" class="btn btn-ghost" type="button">Imprimer / PDF</button>
         <button id="export-csv-btn" class="btn btn-ghost no-tv" type="button">Export CSV</button>
@@ -75,7 +81,7 @@
           <option value="equipe">Équipe</option>
         </select>
         <select id="call-mode-select">
-          <option value="auto">Appel auto (joueurs libres &lt; 64 / secteurs &ge; 64)</option>
+          <option value="auto">Appel auto (libres &lt; 64 / secteurs &ge; 64)</option>
           <option value="free_players">Appel par joueurs/équipes libres</option>
           <option value="sectors">Secteurs &amp; cibles attitrées</option>
         </select>
@@ -86,16 +92,14 @@
 
     <div class="grid">
       <section class="card">
-        <h2 style="font-size:17px;margin-bottom:10px;">Matchs &amp; Saisie mobile rapide</h2>
+        <h2 style="font-size:17px;margin-bottom:10px;">Matchs &amp; Saisie mobile</h2>
         <div id="matches-box"></div>
       </section>
-
       <div style="display:grid;gap:14px;">
         <section class="card">
-          <h2 style="font-size:17px;margin-bottom:8px;">Appel suivant (disponibles)</h2>
+          <h2 style="font-size:17px;margin-bottom:8px;">Appel suivant</h2>
           <div id="queue-box"></div>
         </section>
-
         <section class="card">
           <h2 style="font-size:17px;margin-bottom:8px;">Poules &amp; Classement</h2>
           <div id="standings-box"></div>
@@ -105,10 +109,10 @@
               <option value="3">Top 3 / poule</option>
               <option value="all">Tous (avec BYE)</option>
             </select>
-            <button id="gen-final-btn" class="btn btn-ok" type="button">Lancer tableau final</button>
-            <button id="gen-consol-btn" class="btn btn-purple" type="button">Lancer oubliettes</button>
+            <button id="gen-final-btn" class="btn btn-ok" type="button">Tableau final</button>
+            <button id="gen-consol-btn" class="btn btn-purple" type="button">Oubliettes</button>
           </div>
-          <div id="final-msg" style="color:#93c5fd;font-size:13px;"></div>
+          <div id="final-msg" style="color:#1d4ed8;font-size:13px;font-weight:600;margin-top:8px;"></div>
         </section>
       </div>
     </div>
@@ -116,7 +120,12 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script type="module">
+    import { getArenaSession } from "./auth.js";
     import { getSupabaseClient } from "./supabase-config.js";
+
+    if (!getArenaSession()) {
+      window.location.replace("index.html");
+    }
 
     const params = new URLSearchParams(window.location.search);
     const compId = params.get("id");
@@ -147,13 +156,8 @@
       entryModeSelect.value = params.get("entry");
     }
 
-    document.getElementById("tv-btn").addEventListener("click", () => {
-      document.body.classList.toggle("tv-mode");
-    });
-
-    document.getElementById("print-btn").addEventListener("click", () => {
-      window.print();
-    });
+    document.getElementById("tv-btn").addEventListener("click", () => document.body.classList.toggle("tv-mode"));
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
 
     function pName(id) {
       const p = playersMap[id];
@@ -181,7 +185,6 @@
       regIds.forEach((id, i) => pools[i % 2].push(id));
       const stats = {};
       regIds.forEach((id) => { stats[id] = { id, name: pName(id), j: 0, g: 0, ga: 0, pts: 0 }; });
-
       matches.forEach((m) => {
         const p1 = m.player1_id || m.home_player_id;
         const p2 = m.player2_id || m.away_player_id;
@@ -194,19 +197,8 @@
         if (s1 > s2) { stats[p1].g++; stats[p1].pts++; }
         else if (s2 > s1) { stats[p2].g++; stats[p2].pts++; }
       });
-
-      const sortFn = (a, b) =>
-        b.pts - a.pts ||
-        b.ga - a.ga ||
-        b.g - a.g ||
-        h2hWinner(a.id, b.id) ||
-        a.name.localeCompare(b.name);
-
-      return pools.map((ids, idx) => ({
-        name: `Poule ${idx + 1}`,
-        target: idx + 1,
-        rows: ids.map((id) => stats[id]).sort(sortFn)
-      }));
+      const sortFn = (a, b) => b.pts - a.pts || b.ga - a.ga || b.g - a.g || h2hWinner(a.id, b.id) || a.name.localeCompare(b.name);
+      return pools.map((ids, idx) => ({ name: `Poule ${idx + 1}`, target: idx + 1, rows: ids.map((id) => stats[id]).sort(sortFn) }));
     }
 
     function getActiveCallMode() {
@@ -219,33 +211,26 @@
       matches.forEach((m) => {
         const s1 = Number(m.score1 ?? m.home_score ?? 0);
         const s2 = Number(m.score2 ?? m.away_score ?? 0);
-        const done = m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
-        if (!done) {
+        if (!(m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal)) {
           busy.add(m.player1_id || m.home_player_id);
           busy.add(m.player2_id || m.away_player_id);
         }
       });
-
       const mode = getActiveCallMode();
       const pending = matches.filter((m) => {
         const s1 = Number(m.score1 ?? m.home_score ?? 0);
         const s2 = Number(m.score2 ?? m.away_score ?? 0);
         return !(m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal);
       });
-
       const candidates = mode === "free_players"
         ? pending.filter((m) => !busy.has(m.player1_id) && !busy.has(m.player2_id))
         : pending;
-
       queueBox.innerHTML = candidates.slice(0, 5).map((m, i) => `
         <div class="queue-item">
-          <div>
-            <strong>${pName(m.player1_id)} vs ${pName(m.player2_id)}</strong>
-            <div style="font-size:12px;color:#94a3b8;">Mode : ${mode === "free_players" ? "Joueurs libres" : "Secteur / Cible"}</div>
-          </div>
-          <span class="pill">Appel #${i + 1}</span>
+          <div><strong>${pName(m.player1_id)} vs ${pName(m.player2_id)}</strong><div style="font-size:12px;color:#64748b;">${mode === "free_players" ? "Joueurs libres" : "Secteur / Cible"}</div></div>
+          <span class="pill">#${i + 1}</span>
         </div>
-      `).join("") || `<p style="color:#94a3b8;font-size:13px;">Aucun appel disponible.</p>`;
+      `).join("") || `<p style="color:#64748b;font-size:13px;">Aucun appel en attente.</p>`;
     }
 
     function renderMatches() {
@@ -254,13 +239,8 @@
         const s2 = Number(m.score2 ?? m.away_score ?? 0);
         return !(m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal);
       }).length;
-
-      if (pendingCount > 0 && !poolForced) {
-        diagBox.style.display = "block";
-        diagBox.textContent = `Validation poules en attente : ${pendingCount} match(s) non terminé(s). Utilisez "Forcer validation poules" si besoin.`;
-      } else {
-        diagBox.style.display = "none";
-      }
+      diagBox.style.display = pendingCount > 0 && !poolForced ? "block" : "none";
+      diagBox.textContent = `${pendingCount} match(s) non terminé(s). Utilisez "Forcer validation poules" si besoin.`;
 
       matchesBox.innerHTML = matches.map((m, i) => {
         const p1 = m.player1_id || m.home_player_id;
@@ -277,7 +257,7 @@
               <button class="step-btn step no-tv" data-side="1" data-d="-1" type="button">-1</button>
               <span class="score-num v1">${s1}</span>
               <button class="step-btn step no-tv" data-side="1" data-d="1" type="button">+1</button>
-              <span style="color:#64748b;">:</span>
+              <span style="color:#94a3b8;">:</span>
               <button class="step-btn step no-tv" data-side="2" data-d="-1" type="button">-1</button>
               <span class="score-num v2">${s2}</span>
               <button class="step-btn step no-tv" data-side="2" data-d="1" type="button">+1</button>
@@ -286,17 +266,15 @@
             </div>
           </div>
         `;
-      }).join("") || `<p style="color:#94a3b8;">Aucun match.</p>`;
+      }).join("") || `<p style="color:#64748b;">Aucun match.</p>`;
 
       matchesBox.querySelectorAll(".step").forEach((btn) => {
         btn.addEventListener("click", () => {
           const card = btn.closest(".match");
-          const side = btn.dataset.side;
-          const d = Number(btn.dataset.d);
-          const key = side === "1" ? "s1" : "s2";
-          const nextVal = Math.max(0, Number(card.dataset[key]) + d);
+          const key = btn.dataset.side === "1" ? "s1" : "s2";
+          const nextVal = Math.max(0, Number(card.dataset[key]) + Number(btn.dataset.d));
           card.dataset[key] = String(nextVal);
-          card.querySelector(side === "1" ? ".v1" : ".v2").textContent = String(nextVal);
+          card.querySelector(btn.dataset.side === "1" ? ".v1" : ".v2").textContent = String(nextVal);
         });
       });
 
@@ -306,8 +284,7 @@
           const id = card.dataset.id;
           const prev = matches.find((x) => x.id === id);
           if (prev) undoStack.push({ id, score1: prev.score1, score2: prev.score2, status: prev.status });
-          const v1 = Number(card.dataset.s1);
-          const v2 = Number(card.dataset.s2);
+          const v1 = Number(card.dataset.s1), v2 = Number(card.dataset.s2);
           const status = (v1 >= legsGoal || v2 >= legsGoal) ? "completed" : "pending";
           const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status }).eq("id", id);
           if (!error) await loadData();
@@ -336,10 +313,7 @@
           <table>
             <thead><tr><th>#</th><th>Joueur</th><th>J</th><th>G</th><th>GA</th><th>Pts</th></tr></thead>
             <tbody>
-              ${p.rows.map((r, i) => {
-                const qual = qVal === "all" || i < Number(qVal);
-                return `<tr><td>${i + 1}</td><td>${r.name} ${qual ? "✓" : ""}</td><td>${r.j}</td><td>${r.g}</td><td>${r.ga}</td><td><strong>${r.pts}</strong></td></tr>`;
-              }).join("")}
+              ${p.rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.name} ${qVal === "all" || i < Number(qVal) ? "✓" : ""}</td><td>${r.j}</td><td>${r.g}</td><td>${r.ga}</td><td><strong>${r.pts}</strong></td></tr>`).join("")}
             </tbody>
           </table>
         </div>
@@ -348,14 +322,12 @@
 
     document.getElementById("force-validate-btn").addEventListener("click", async () => {
       poolForced = true;
-      if (compId) {
-        await sb.from("competitions").update({ pool_snapshot: lastPools }).eq("id", compId);
-      }
+      if (compId) await sb.from("competitions").update({ pool_snapshot: lastPools }).eq("id", compId);
       renderMatches();
-      finalMsg.textContent = "Poules validées (instantané enregistré).";
+      finalMsg.textContent = "Poules validées.";
     });
 
-    async function insertBracketMatches(lists, label) {
+    async function insertBracket(lists, label) {
       const seeded = [];
       const maxLen = Math.max(...lists.map((l) => l.length), 0);
       for (let i = 0; i < maxLen; i++) {
@@ -371,35 +343,24 @@
         await sb.from("matches").insert(rows);
         finalMsg.textContent = `${rows.length} match(s) créés (${label}).`;
         await loadData();
-      } else {
-        finalMsg.textContent = `Pas assez de joueurs pour ${label}.`;
       }
     }
 
     document.getElementById("gen-final-btn").addEventListener("click", async () => {
       const pendingCount = matches.filter((m) => m.status !== "completed").length;
-      if (pendingCount > 0 && !poolForced) {
-        finalMsg.textContent = "Validez ou forcez d'abord les poules.";
-        return;
-      }
+      if (pendingCount > 0 && !poolForced) { finalMsg.textContent = "Validez ou forcez d'abord les poules."; return; }
       const qVal = qualSelect.value;
       const qualLists = lastPools.map((p) => (qVal === "all" ? p.rows : p.rows.slice(0, Number(qVal))).map((r) => r.id));
-      await insertBracketMatches(qualLists, "tableau final");
+      await insertBracket(qualLists, "tableau final");
     });
 
     document.getElementById("gen-consol-btn").addEventListener("click", async () => {
       const pendingCount = matches.filter((m) => m.status !== "completed").length;
-      if (pendingCount > 0 && !poolForced) {
-        finalMsg.textContent = "Validez ou forcez d'abord les poules.";
-        return;
-      }
+      if (pendingCount > 0 && !poolForced) { finalMsg.textContent = "Validez ou forcez d'abord les poules."; return; }
       const qVal = qualSelect.value;
-      if (qVal === "all") {
-        finalMsg.textContent = "Tous les joueurs sont déjà dans le tableau principal.";
-        return;
-      }
+      if (qVal === "all") { finalMsg.textContent = "Tout le monde est déjà qualifié."; return; }
       const consolLists = lastPools.map((p) => p.rows.slice(Number(qVal)).map((r) => r.id));
-      await insertBracketMatches(consolLists, "oubliettes / consolante");
+      await insertBracket(consolLists, "oubliettes");
     });
 
     document.getElementById("export-csv-btn").addEventListener("click", () => {
@@ -412,10 +373,7 @@
       URL.revokeObjectURL(url);
     });
 
-    [modeSelect, entryModeSelect, callModeSelect, qualSelect].forEach((el) => el.addEventListener("change", () => {
-      renderQueue();
-      renderStandings();
-    }));
+    [modeSelect, entryModeSelect, callModeSelect, qualSelect].forEach((el) => el.addEventListener("change", () => { renderQueue(); renderStandings(); }));
     document.getElementById("refresh-btn").addEventListener("click", loadData);
 
     async function loadData() {
@@ -432,9 +390,7 @@
       regIds = [...new Set((regs || []).map((r) => r.player_id).filter(Boolean))];
       const { data: mData } = await sb.from("matches").select("*").eq("competition_id", compId);
       matches = mData || [];
-      renderMatches();
-      renderQueue();
-      renderStandings();
+      renderMatches(); renderQueue(); renderStandings();
     }
 
     loadData();
