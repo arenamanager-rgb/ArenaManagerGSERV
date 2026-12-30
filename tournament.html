@@ -14,6 +14,7 @@
     .btn-ghost { background: #1f2937; }
     .btn-ok { background: #16a34a; }
     .btn-warn { background: #d97706; }
+    .btn-purple { background: #7c3aed; }
     .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; align-items: start; }
     .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
     select { padding: 9px 10px; border-radius: 9px; background: #0f172a; color: #fff; border: 1px solid #334155; font-size: 13px; }
@@ -27,7 +28,23 @@
     th, td { padding: 7px; border-bottom: 1px solid #1e293b; text-align: left; }
     .alert { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(217,119,6,0.16); color: #fcd34d; font-size: 13px; }
     .queue-item { background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+    /* Mode Affichage salle / TV (lecture seule) */
+    body.tv-mode .no-tv { display: none !important; }
+    body.tv-mode .grid { grid-template-columns: 1fr 1fr; }
+    body.tv-mode .match-top strong { font-size: 17px; }
+    body.tv-mode .score-num { font-size: 22px; }
+
+    /* Mode Impression / PDF propre */
+    @media print {
+      body { background: #ffffff; color: #000000; padding: 0; }
+      .topbar, .card, .match, .queue-item { background: #ffffff; color: #000000; border: 1px solid #cccccc; box-shadow: none; }
+      .no-print, .controls, .score-pad .step-btn, .save-btn, .undo-btn, #diag-box { display: none !important; }
+      th, td { border-bottom: 1px solid #dddddd; color: #000000; }
+      .pill { background: #eeeeee; color: #000000; border: 1px solid #cccccc; }
+    }
+
+    @media (max-width: 960px) { .grid, body.tv-mode .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -37,14 +54,16 @@
         <h1 id="title">Console Tournoi</h1>
         <div id="subtitle" style="color:#94a3b8;font-size:13px;">Chargement...</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
         <a href="dashboard.html" class="btn btn-ghost">← Direct Tournoi</a>
-        <button id="export-csv-btn" class="btn btn-ghost" type="button">Export CSV</button>
+        <button id="tv-btn" class="btn btn-ghost" type="button">Affichage salle</button>
+        <button id="print-btn" class="btn btn-ghost" type="button">Imprimer / PDF</button>
+        <button id="export-csv-btn" class="btn btn-ghost no-tv" type="button">Export CSV</button>
         <button id="refresh-btn" class="btn" type="button">↻ Actualiser</button>
       </div>
     </header>
 
-    <section class="card">
+    <section class="card no-tv no-print">
       <div class="controls">
         <select id="mode-select">
           <option value="trad">Traditionnel (avec scoreur)</option>
@@ -80,13 +99,14 @@
         <section class="card">
           <h2 style="font-size:17px;margin-bottom:8px;">Poules &amp; Classement</h2>
           <div id="standings-box"></div>
-          <div class="controls" style="margin-top:12px;">
+          <div class="controls no-tv no-print" style="margin-top:12px;">
             <select id="qual-select">
               <option value="2">Top 2 / poule</option>
               <option value="3">Top 3 / poule</option>
               <option value="all">Tous (avec BYE)</option>
             </select>
             <button id="gen-final-btn" class="btn btn-ok" type="button">Lancer tableau final</button>
+            <button id="gen-consol-btn" class="btn btn-purple" type="button">Lancer oubliettes</button>
           </div>
           <div id="final-msg" style="color:#93c5fd;font-size:13px;"></div>
         </section>
@@ -126,6 +146,14 @@
     if (["indiv", "double", "equipe"].includes(params.get("entry"))) {
       entryModeSelect.value = params.get("entry");
     }
+
+    document.getElementById("tv-btn").addEventListener("click", () => {
+      document.body.classList.toggle("tv-mode");
+    });
+
+    document.getElementById("print-btn").addEventListener("click", () => {
+      window.print();
+    });
 
     function pName(id) {
       const p = playersMap[id];
@@ -246,15 +274,15 @@
               <span class="pill">${m.status === "completed" ? "Terminé" : "En cours"}</span>
             </div>
             <div class="score-pad">
-              <button class="step-btn step" data-side="1" data-d="-1" type="button">-1</button>
+              <button class="step-btn step no-tv" data-side="1" data-d="-1" type="button">-1</button>
               <span class="score-num v1">${s1}</span>
-              <button class="step-btn step" data-side="1" data-d="1" type="button">+1</button>
+              <button class="step-btn step no-tv" data-side="1" data-d="1" type="button">+1</button>
               <span style="color:#64748b;">:</span>
-              <button class="step-btn step" data-side="2" data-d="-1" type="button">-1</button>
+              <button class="step-btn step no-tv" data-side="2" data-d="-1" type="button">-1</button>
               <span class="score-num v2">${s2}</span>
-              <button class="step-btn step" data-side="2" data-d="1" type="button">+1</button>
-              <button class="btn btn-ok save-btn" type="button">Valider</button>
-              <button class="btn btn-ghost undo-btn" type="button">Annuler</button>
+              <button class="step-btn step no-tv" data-side="2" data-d="1" type="button">+1</button>
+              <button class="btn btn-ok save-btn no-tv" type="button">Valider</button>
+              <button class="btn btn-ghost undo-btn no-tv" type="button">Annuler</button>
             </div>
           </div>
         `;
@@ -327,19 +355,12 @@
       finalMsg.textContent = "Poules validées (instantané enregistré).";
     });
 
-    document.getElementById("gen-final-btn").addEventListener("click", async () => {
-      const pendingCount = matches.filter((m) => m.status !== "completed").length;
-      if (pendingCount > 0 && !poolForced) {
-        finalMsg.textContent = "Validez ou forcez d'abord les poules.";
-        return;
-      }
-      const qVal = qualSelect.value;
-      const qualLists = lastPools.map((p) => (qVal === "all" ? p.rows : p.rows.slice(0, Number(qVal))).map((r) => r.id));
+    async function insertBracketMatches(lists, label) {
       const seeded = [];
-      const maxLen = Math.max(...qualLists.map((l) => l.length), 0);
+      const maxLen = Math.max(...lists.map((l) => l.length), 0);
       for (let i = 0; i < maxLen; i++) {
-        if (qualLists[0]?.[i]) seeded.push(qualLists[0][i]);
-        if (qualLists[1]?.[maxLen - 1 - i]) seeded.push(qualLists[1][maxLen - 1 - i]);
+        if (lists[0]?.[i]) seeded.push(lists[0][i]);
+        if (lists[1]?.[maxLen - 1 - i]) seeded.push(lists[1][maxLen - 1 - i]);
       }
       const uniqueSeeded = [...new Set(seeded)];
       const rows = [];
@@ -348,9 +369,37 @@
       }
       if (rows.length) {
         await sb.from("matches").insert(rows);
-        finalMsg.textContent = `${rows.length} match(s) de tableau final créés.`;
+        finalMsg.textContent = `${rows.length} match(s) créés (${label}).`;
         await loadData();
+      } else {
+        finalMsg.textContent = `Pas assez de joueurs pour ${label}.`;
       }
+    }
+
+    document.getElementById("gen-final-btn").addEventListener("click", async () => {
+      const pendingCount = matches.filter((m) => m.status !== "completed").length;
+      if (pendingCount > 0 && !poolForced) {
+        finalMsg.textContent = "Validez ou forcez d'abord les poules.";
+        return;
+      }
+      const qVal = qualSelect.value;
+      const qualLists = lastPools.map((p) => (qVal === "all" ? p.rows : p.rows.slice(0, Number(qVal))).map((r) => r.id));
+      await insertBracketMatches(qualLists, "tableau final");
+    });
+
+    document.getElementById("gen-consol-btn").addEventListener("click", async () => {
+      const pendingCount = matches.filter((m) => m.status !== "completed").length;
+      if (pendingCount > 0 && !poolForced) {
+        finalMsg.textContent = "Validez ou forcez d'abord les poules.";
+        return;
+      }
+      const qVal = qualSelect.value;
+      if (qVal === "all") {
+        finalMsg.textContent = "Tous les joueurs sont déjà dans le tableau principal.";
+        return;
+      }
+      const consolLists = lastPools.map((p) => p.rows.slice(Number(qVal)).map((r) => r.id));
+      await insertBracketMatches(consolLists, "oubliettes / consolante");
     });
 
     document.getElementById("export-csv-btn").addEventListener("click", () => {
