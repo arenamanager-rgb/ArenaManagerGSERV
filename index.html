@@ -1,360 +1,156 @@
+La pièce jointe tournoi.txt a été ajoutée.Aucun élément sélectionné
+
+Aller au contenu
+Utiliser Gmail avec un lecteur d'écran
+2 sur 4
+Index
+Boîte de réception
+
+Thomas Goujon
+15:54 (il y a 2 minutes)
+À moi
+
+Ce message semble être en anglais
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArenaManager — Accueil</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arena Manager — Connexion</title>
+  <link rel="icon" type="image/png" href="/assets/logo_icon.png">
   <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-soft: #263449;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --border: rgba(148, 163, 184, 0.18);
-      --ok: #22c55e;
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
-      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 185px;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      background: linear-gradient(180deg, #eef3fa 0%, #f8fafc 100%);
+      color: #0f172a;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid #dbe3ef;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
     }
     .brand {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-    .season-pill {
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    nav.top-nav { display: none; gap: 8px; }
-    nav.top-nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      transition: 0.15s;
-    }
-    nav.top-nav a.active, nav.top-nav a:hover {
-      color: var(--text);
-      background: var(--surface);
-    }
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 16px;
-      display: grid;
-      gap: 16px;
-    }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: grid;
-      gap: 10px;
-    }
-    .hero h1 { font-size: 1.35rem; line-height: 1.25; }
-    .hero p { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .quick-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      text-decoration: none;
-      color: var(--text);
-      display: grid;
-      gap: 6px;
-      transition: transform 0.12s, border-color 0.12s;
-    }
-    .quick-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .quick-icon { font-size: 1.4rem; }
-    .quick-title { font-weight: 700; font-size: 0.98rem; }
-    .quick-sub { font-size: 0.82rem; color: var(--muted); }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: grid;
-      gap: 12px;
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .card-header h2 { font-size: 1rem; }
-    .badge-live {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #dcfce7;
-      background: rgba(34, 197, 94, 0.2);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .event-row {
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .event-row strong { display: block; font-size: 0.94rem; }
-    .event-row span { font-size: 0.8rem; color: var(--muted); }
-    .btn {
-      background: var(--accent);
-      color: #082f49;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 8px 14px;
-      border-radius: 10px;
-      white-space: nowrap;
-    }
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px 12px;
-      z-index: 30;
-    }
-    nav.bottom-nav a {
-      display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px;
-      border-radius: 10px;
+      text-align: center;
+      gap: 10px;
+      margin-bottom: 24px;
     }
-    nav.bottom-nav a.active { color: var(--accent); }
-    nav.bottom-nav .ico { font-size: 1.15rem; }
-
-    /* Bloc connexion ADMIN-TG */
-    #arena-login-box {
-      position: fixed;
-      bottom: 76px;
-      right: 16px;
-      left: 16px;
-      z-index: 25;
+    .logo-frame {
       background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      font-family: Inter, -apple-system, sans-serif;
-      color: #f8fafc;
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
     }
-    #arena-login-form {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
+    .logo-frame img {
+      max-height: 44px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
-    #arena-login-form input {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #fff;
-      font-size: 13px;
+    h1 { font-size: 22px; font-weight: 800; color: #0f172a; }
+    p.sub { font-size: 13.5px; color: #475569; }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 15px;
+      margin-bottom: 14px;
     }
-    #arena-login-btn {
-      padding: 10px;
+    input:focus { outline: 2px solid #2563eb; border-color: #2563eb; background: #fff; }
+    button {
+      width: 100%;
+      padding: 13px;
       border: none;
-      border-radius: 8px;
-      background: #2563eb;
-      color: #fff;
+      border-radius: 12px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 15px;
       font-weight: 700;
-      font-size: 13px;
       cursor: pointer;
     }
-
-    @media (min-width: 768px) {
-      body { padding-bottom: 24px; }
-      nav.top-nav { display: flex; }
-      nav.bottom-nav { display: none; }
-      .quick-grid { grid-template-columns: repeat(4, 1fr); }
-      #arena-login-box {
-        bottom: 20px;
-        right: 20px;
-        left: auto;
-        width: 300px;
-      }
+    button:hover { background: #1e40af; }
+    .err {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 13px;
+      display: none;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand"><span class="brand-dot"></span> ArenaManager</div>
-    <nav class="top-nav">
-      <a href="index.html" class="active">Accueil</a>
-      <a href="classements.html">Classements</a>
-      <a href="players.html">Joueurs & Clubs</a>
-      <a href="tournoi.html">Tournoi</a>
-    </nav>
-    <span class="season-pill">Saison 2026-2027</span>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Tout l'essentiel, sans scroller</h1>
-      <p>Interface pensée pour la salle et le téléphone : 4 pages dédiées, contraste renforcé et accès direct aux classements, joueurs et formats de tournoi.</p>
-    </section>
-
-    <section class="quick-grid">
-      <a class="quick-card" href="classements.html">
-        <span class="quick-icon">🏆</span>
-        <span class="quick-title">Classements</span>
-        <span class="quick-sub">Masculin, Féminines, Juniors, Équipes</span>
-      </a>
-      <a class="quick-card" href="players.html">
-        <span class="quick-icon">🎯</span>
-        <span class="quick-title">Joueurs & Clubs</span>
-        <span class="quick-sub">Fiches, clubs & ajout rapide</span>
-      </a>
-      <a class="quick-card" href="tournoi.html">
-        <span class="quick-icon">⚡</span>
-        <span class="quick-title">Tournoi (Orga)</span>
-        <span class="quick-sub">3 formats guidés + têtes de série</span>
-      </a>
-      <a class="quick-card" href="classements.html#championnat">
-        <span class="quick-icon">🛡️</span>
-        <span class="quick-title">Championnat</span>
-        <span class="quick-sub">Poules Ouest & Est (VDC 1 & 2)</span>
-      </a>
-    </section>
-
-    <section class="card">
-      <div class="card-header">
-        <h2>Épreuves de la saison 2026-2027</h2>
-        <span class="badge-live">EN COURS</span>
+  <main class="login-card">
+    <div class="brand">
+      <div class="logo-frame">
+        <img src="/assets/logo.png" alt="Arena Manager GServ" onerror="this.onerror=null;this.src='/assets/logo_icon.png';">
       </div>
-      <div class="event-row">
-        <div>
-          <strong>Prochain tournoi / Test orga</strong>
-          <span>Assistant de format : 3 propositions + réglage libre</span>
-        </div>
-        <a class="btn" href="tournoi.html">Ouvrir</a>
-      </div>
-      <div class="event-row">
-        <div>
-          <strong>Classements par catégorie</strong>
-          <span>Séparation stricte sans cumul entre saisons</span>
-        </div>
-        <a class="btn" href="classements.html">Voir</a>
-      </div>
-    </section>
-  </main>
+      <h1>Connexion</h1>
+      <p class="sub">Accès réservé aux membres autorisés</p>
+    </div>
 
-  <nav class="bottom-nav">
-    <a href="index.html" class="active"><span class="ico">🏠</span>Accueil</a>
-    <a href="classements.html"><span class="ico">🏆</span>Classements</a>
-    <a href="players.html"><span class="ico">🎯</span>Joueurs</a>
-    <a href="tournoi.html"><span class="ico">⚡</span>Tournoi</a>
-  </nav>
+    <form id="login-form">
+      <label for="login-code">Identifiant</label>
+      <input id="login-code" type="text" autocomplete="username" placeholder="Ex. ADMIN-TG" required>
 
-  <!-- Bloc de connexion ADMIN-TG -->
-  <div id="arena-login-box">
-    <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Connexion Orga (ADMIN)</div>
-    <form id="arena-login-form">
-      <input type="text" id="arena-login-code" placeholder="Identifiant (ex: ADMIN-TG)" value="ADMIN-TG" required />
-      <input type="password" id="arena-login-secret" placeholder="Code d'accès" required />
-      <button type="submit" id="arena-login-btn">Se connecter</button>
+      <label for="login-secret">Code d'accès</label>
+      <input id="login-secret" type="password" autocomplete="current-password" placeholder="••••••••" required>
+
+      <button id="login-btn" type="submit">Se connecter</button>
+      <div id="login-err" class="err"></div>
     </form>
-    <div id="arena-login-msg" style="margin-top:8px;font-size:12px;display:none;"></div>
-  </div>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script type="module">
-    import { signInWithAccessCode } from "./auth.js";
+    import { signInWithAccessCode, getArenaSession } from "./auth.js";
 
-    const form = document.getElementById("arena-login-form");
-    const codeInput = document.getElementById("arena-login-code");
-    const secretInput = document.getElementById("arena-login-secret");
-    const btn = document.getElementById("arena-login-btn");
-    const msg = document.getElementById("arena-login-msg");
+    if (getArenaSession()) {
+      window.location.replace("dashboard.html");
+    }
+
+    const form = document.getElementById("login-form");
+    const codeEl = document.getElementById("login-code");
+    const secretEl = document.getElementById("login-secret");
+    const errEl = document.getElementById("login-err");
+    const btnEl = document.getElementById("login-btn");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      msg.style.display = "none";
-      btn.disabled = true;
-      btn.textContent = "Connexion...";
-
+      errEl.style.display = "none";
+      btnEl.disabled = true;
+      btnEl.textContent = "Connexion...";
       try {
         await signInWithAccessCode({
-          loginCode: codeInput.value,
-          secret: secretInput.value
+          loginCode: codeEl.value,
+          secret: secretEl.value
         });
-        msg.style.display = "block";
-        msg.style.color = "#4ade80";
-        msg.textContent = "Connecté ! Redirection...";
-        setTimeout(() => {
-          window.location.href = "dashboard.html";
-        }, 600);
+        window.location.replace("dashboard.html");
       } catch (err) {
-        msg.style.display = "block";
-        msg.style.color = "#f87171";
-        msg.textContent = err.message || "Erreur de connexion.";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Se connecter";
+        errEl.textContent = err && err.message ? err.message : "Connexion impossible.";
+        errEl.style.display = "block";
+        btnEl.disabled = false;
+        btnEl.textContent = "Se connecter";
       }
     });
   </script>
