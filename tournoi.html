@@ -3,849 +3,392 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arena Manager — Tournoi</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo_icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/logo_icon.png">
-  <link rel="apple-touch-icon" href="/assets/logo_icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>Arena Manager — Console Tournoi</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    :root {
-      --bg-page: #090d16;
-      --bg-surface: #111827;
-      --bg-card-alt: #0b1220;
-      --bg-input: #0f172a;
-      --border: #1f2937;
-      --border-soft: #1e293b;
-      --border-input: #334155;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --primary-border: rgba(59, 130, 246, 0.35);
-      --success: #16a34a;
-      --success-hover: #15803d;
-      --warning: #d97706;
-      --danger: #dc2626;
-    }
-
-    body {
-      background: var(--bg-page);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 24px;
-      line-height: 1.5;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 22px;
-      margin-bottom: 20px;
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand-left img {
-      width: 36px;
-      height: 36px;
-      object-fit: contain;
-    }
-
-    .role-badge {
-      background: var(--primary-soft);
-      color: #93c5fd;
-      border: 1px solid var(--primary-border);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn {
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: none;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-ghost {
-      background: #1f2937;
-      color: var(--text-main);
-    }
-
-    .btn-ghost:hover {
-      background: #2b384c;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-ok {
-      background: var(--success);
-      color: #ffffff;
-    }
-
-    .btn-ok:hover {
-      background: var(--success-hover);
-    }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .stat-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .stat-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .stat-val {
-      font-size: 20px;
-      font-weight: 800;
-      margin-top: 4px;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 18px;
-    }
-
-    .card-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .match-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 13px 15px;
-      border-radius: 12px;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 10px;
-    }
-
-    .match-title {
-      font-size: 14.5px;
-      font-weight: 700;
-    }
-
-    .match-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 5px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .target-pill {
-      background: #1d4ed8;
-      color: #eff6ff;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .call-badge {
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .call-waiting {
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
-    }
-
-    .call-called {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-    }
-
-    .call-playing {
-      background: rgba(59, 130, 246, 0.22);
-      color: #93c5fd;
-    }
-
-    .call-done {
-      background: rgba(22, 163, 74, 0.2);
-      color: #86efac;
-    }
-
-    .score-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    input[type="number"] {
-      width: 52px;
-      padding: 6px;
-      border-radius: 8px;
-      border: 1px solid var(--border-input);
-      background: var(--bg-input);
-      color: #ffffff;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    select {
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-input);
-      background: var(--bg-input);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 500;
-    }
-
-    .pool-card {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 13px 15px;
-      margin-bottom: 14px;
-    }
-
-    .pool-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 6px;
-    }
-
-    th, td {
-      padding: 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    th {
-      color: var(--text-muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .qual-chip {
-      background: rgba(22, 163, 74, 0.2);
-      color: #86efac;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      margin-left: 6px;
-    }
-
-    .hidden-by-role {
-      display: none !important;
-    }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    @media (max-width: 1024px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .stats-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 14px;
-      }
-      .stats-strip {
-        grid-template-columns: 1fr;
-      }
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: #090d16; color: #f8fafc; padding: 16px; min-height: 100vh; }
+    .wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 14px; }
+    .topbar, .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 16px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn { padding: 10px 14px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 13px; color: #fff; background: #2563eb; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-ghost { background: #1f2937; }
+    .btn-ok { background: #16a34a; }
+    .btn-warn { background: #d97706; }
+    .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; align-items: start; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    select { padding: 9px 10px; border-radius: 9px; background: #0f172a; color: #fff; border: 1px solid #334155; font-size: 13px; }
+    .match { background: #0b1220; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: grid; gap: 10px; }
+    .match-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #1d4ed8; color: #eff6ff; }
+    .score-pad { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .step-btn { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .score-num { min-width: 34px; text-align: center; font-size: 18px; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { padding: 7px; border-bottom: 1px solid #1e293b; text-align: left; }
+    .alert { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(217,119,6,0.16); color: #fcd34d; font-size: 13px; }
+    .queue-item { background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header class="topbar">
-      <div class="brand-left">
-        <img src="/assets/logo_icon_blanc.png" alt="Arena Manager" onerror="this.onerror=null;this.src='/assets/logo_icon.png';">
-        <div>
-          <h1 id="comp-title" style="font-size:20px;">Tournoi</h1>
-          <div id="comp-subtitle" class="muted">Chargement...</div>
-        </div>
-        <span id="role-badge" class="role-badge">Rôle</span>
+      <div>
+        <h1 id="title">Console Tournoi</h1>
+        <div id="subtitle" style="color:#94a3b8;font-size:13px;">Chargement...</div>
       </div>
-      <div class="header-actions">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a href="dashboard.html" class="btn btn-ghost">← Direct Tournoi</a>
-        <button type="button" id="refresh-btn" class="btn btn-ghost">↻ Actualiser</button>
-        <button type="button" id="logout-btn" class="btn btn-primary">Déconnexion</button>
+        <button id="export-csv-btn" class="btn btn-ghost" type="button">Export CSV</button>
+        <button id="refresh-btn" class="btn" type="button">↻ Actualiser</button>
       </div>
     </header>
 
-    <section class="stats-strip">
-      <div class="stat-box">
-        <div class="stat-label">Inscrits</div>
-        <div class="stat-val" id="t-stat-players">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Matchs terminés</div>
-        <div class="stat-val" id="t-stat-matches">0 / 0</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Leader provisoire</div>
-        <div class="stat-val" id="t-stat-leader">—</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Timing poule (4 joueurs)</div>
-        <div class="stat-val" id="t-stat-timing">1h12</div>
-      </div>
-    </section>
-
     <section class="card">
-      <div class="card-header-row" style="margin-bottom:0;">
-        <div>
-          <h2 style="font-size:16px;">Paramètres de séance &amp; cibles</h2>
-          <p id="mode-summary" class="muted">Fléchettes traditionnelles · 1 poule = 1 cible · Roulement complet</p>
-        </div>
-        <div class="role-staff-only" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="t-darts-mode" aria-label="Type de fléchettes">
-            <option value="trad">Traditionnelles (avec scoreur)</option>
-            <option value="electro">Électroniques (sans scoreur)</option>
-          </select>
-          <select id="t-duration" aria-label="Durée par match">
-            <option value="12">12 min / match (~1h12 / poule)</option>
-            <option value="15">15 min / match (~1h30 / poule)</option>
-            <option value="20">20 min / match (~2h00 / poule)</option>
-          </select>
-        </div>
+      <div class="controls">
+        <select id="mode-select">
+          <option value="trad">Traditionnel (avec scoreur)</option>
+          <option value="electro">Électronique</option>
+        </select>
+        <select id="entry-mode-select">
+          <option value="indiv">Individuel</option>
+          <option value="double">Doublette</option>
+          <option value="equipe">Équipe</option>
+        </select>
+        <select id="call-mode-select">
+          <option value="auto">Appel auto (joueurs libres &lt; 64 / secteurs &ge; 64)</option>
+          <option value="free_players">Appel par joueurs/équipes libres</option>
+          <option value="sectors">Secteurs &amp; cibles attitrées</option>
+        </select>
+        <button id="force-validate-btn" class="btn btn-warn" type="button">Forcer validation poules</button>
       </div>
+      <div id="diag-box" class="alert" style="display:none;"></div>
     </section>
 
-    <div class="grid-2">
+    <div class="grid">
       <section class="card">
-        <div class="card-header-row">
-          <div>
-            <h2 style="font-size:16px;">Matchs &amp; Appel sur cible</h2>
-            <p class="muted">Ordre de passage, affectation cible, scoreur et saisie des manches</p>
-          </div>
-        </div>
-        <div id="matches-list"><p class="muted">Chargement des matchs...</p></div>
+        <h2 style="font-size:17px;margin-bottom:10px;">Matchs &amp; Saisie mobile rapide</h2>
+        <div id="matches-box"></div>
       </section>
 
-      <section class="card">
-        <div class="card-header-row">
-          <div>
-            <h2 style="font-size:16px;">Poules &amp; Classements</h2>
-            <p class="muted">1 poule = 1 cible · Goal-average manches gagnées - perdues</p>
-          </div>
-        </div>
-        <div id="pools-standings"><p class="muted">Chargement des classements...</p></div>
+      <div style="display:grid;gap:14px;">
+        <section class="card">
+          <h2 style="font-size:17px;margin-bottom:8px;">Appel suivant (disponibles)</h2>
+          <div id="queue-box"></div>
+        </section>
 
-        <div class="role-staff-only" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="qual-limit" aria-label="Critère de qualification">
-            <option value="2">Top 2 par poule</option>
-            <option value="3">Top 3 par poule</option>
-            <option value="all">Tous qualifiés (avec BYE)</option>
-          </select>
-          <button type="button" id="gen-ko-btn" class="btn btn-primary">Générer tour suivant</button>
-        </div>
-        <div id="ko-msg" class="muted" style="margin-top:8px;"></div>
-      </section>
+        <section class="card">
+          <h2 style="font-size:17px;margin-bottom:8px;">Poules &amp; Classement</h2>
+          <div id="standings-box"></div>
+          <div class="controls" style="margin-top:12px;">
+            <select id="qual-select">
+              <option value="2">Top 2 / poule</option>
+              <option value="3">Top 3 / poule</option>
+              <option value="all">Tous (avec BYE)</option>
+            </select>
+            <button id="gen-final-btn" class="btn btn-ok" type="button">Lancer tableau final</button>
+          </div>
+          <div id="final-msg" style="color:#93c5fd;font-size:13px;"></div>
+        </section>
+      </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script type="module">
-    import { getArenaSession, getCurrentSession, signOutUser } from "./auth.js";
+    import { getSupabaseClient } from "./supabase-config.js";
 
     const params = new URLSearchParams(window.location.search);
     const compId = params.get("id");
     const legsGoal = Number(params.get("legs") || 3);
-    const formatMode = params.get("mode") || "pools_2";
+    const sb = getSupabaseClient();
 
-    const compTitle = document.getElementById("comp-title");
-    const compSubtitle = document.getElementById("comp-subtitle");
-    const roleBadge = document.getElementById("role-badge");
-    const logoutBtn = document.getElementById("logout-btn");
-    const refreshBtn = document.getElementById("refresh-btn");
-    const matchesListEl = document.getElementById("matches-list");
-    const poolsStandingsEl = document.getElementById("pools-standings");
-    const qualLimitEl = document.getElementById("qual-limit");
-    const genKoBtn = document.getElementById("gen-ko-btn");
-    const koMsg = document.getElementById("ko-msg");
-    const tDartsMode = document.getElementById("t-darts-mode");
-    const tDuration = document.getElementById("t-duration");
-    const modeSummary = document.getElementById("mode-summary");
+    const titleEl = document.getElementById("title");
+    const subtitleEl = document.getElementById("subtitle");
+    const modeSelect = document.getElementById("mode-select");
+    const entryModeSelect = document.getElementById("entry-mode-select");
+    const callModeSelect = document.getElementById("call-mode-select");
+    const diagBox = document.getElementById("diag-box");
+    const matchesBox = document.getElementById("matches-box");
+    const queueBox = document.getElementById("queue-box");
+    const standingsBox = document.getElementById("standings-box");
+    const qualSelect = document.getElementById("qual-select");
+    const finalMsg = document.getElementById("final-msg");
 
-    tDartsMode.value = params.get("darts") === "electro" ? "electro" : "trad";
-    tDuration.value = String(Number(params.get("dur") || 12));
-
-    const POOL_OF_4_ROTATION = [
-      { aIdx: 0, bIdx: 2, refIdx: 1 },
-      { aIdx: 1, bIdx: 3, refIdx: 0 },
-      { aIdx: 0, bIdx: 3, refIdx: 2 },
-      { aIdx: 1, bIdx: 2, refIdx: 3 },
-      { aIdx: 0, bIdx: 1, refIdx: 2 },
-      { aIdx: 2, bIdx: 3, refIdx: 0 }
-    ];
-
-    let sb = null;
-    let currentRole = "guest";
     let playersMap = {};
     let regIds = [];
-    let matchesData = [];
-    let callState = {};
-    let lastPoolA = [];
-    let lastPoolB = [];
+    let matches = [];
+    let lastPools = [];
+    let undoStack = [];
+    let poolForced = false;
 
-    logoutBtn.addEventListener("click", () => signOutUser("index.html"));
-    refreshBtn.addEventListener("click", () => loadData());
-
-    async function initClient() {
-      let cfg = {};
-      try { cfg = await import("./supabase-config.js"); } catch (_) {}
-      try {
-        const authMod = await import("./auth.js");
-        if (typeof authMod.getSupabaseClient === "function") {
-          const c = authMod.getSupabaseClient();
-          if (c) return c;
-        }
-      } catch (_) {}
-      const url = cfg.SUPABASE_URL || "https://zawmnidaesvspegsjwov.supabase.co";
-      const key = cfg.SUPABASE_ANON_KEY || "sb_publishable_ci43FWKN312DiNd0TwZAuQ_N1dXo7Bs";
-      return window.supabase.createClient(url, key);
-    }
-
-    function applyRoleUI() {
-      const isStaff = currentRole === "admin" || currentRole === "organizer";
-      roleBadge.textContent = currentRole === "admin"
-        ? "Admin"
-        : currentRole === "organizer"
-          ? "Organisateur"
-          : currentRole === "player"
-            ? "Joueur"
-            : "Invité";
-
-      document.querySelectorAll(".role-staff-only").forEach((el) => {
-        el.classList.toggle("hidden-by-role", !isStaff);
-      });
+    modeSelect.value = params.get("darts") === "electro" ? "electro" : "trad";
+    if (["indiv", "double", "equipe"].includes(params.get("entry"))) {
+      entryModeSelect.value = params.get("entry");
     }
 
     function pName(id) {
       const p = playersMap[id];
-      return p ? (`${p.first_name || ""} ${p.last_name || ""}`.trim() || "Joueur") : "Joueur";
+      return p ? `${p.first_name || ""} ${p.last_name || ""}`.trim() : "Joueur";
     }
 
-    function getPools(ids) {
-      const poolA = [];
-      const poolB = [];
-      ids.forEach((id, idx) => (idx % 2 === 0 ? poolA : poolB).push(id));
-      return { poolA, poolB };
+    function h2hWinner(a, b) {
+      let winsA = 0, winsB = 0;
+      matches.forEach((m) => {
+        const p1 = m.player1_id || m.home_player_id;
+        const p2 = m.player2_id || m.away_player_id;
+        const s1 = Number(m.score1 ?? m.home_score ?? 0);
+        const s2 = Number(m.score2 ?? m.away_score ?? 0);
+        if (m.status !== "completed" && s1 < legsGoal && s2 < legsGoal) return;
+        if (p1 === a && p2 === b) { if (s1 > s2) winsA++; else if (s2 > s1) winsB++; }
+        if (p1 === b && p2 === a) { if (s2 > s1) winsA++; else if (s1 > s2) winsB++; }
+      });
+      if (winsA > winsB) return -1;
+      if (winsB > winsA) return 1;
+      return 0;
     }
 
-    function formatPoolDuration(minsPerMatch) {
-      const pool4Mins = minsPerMatch * 6;
-      const h = Math.floor(pool4Mins / 60);
-      const m = pool4Mins % 60;
-      return h > 0 ? `${h}h${String(m).padStart(2, "0")}` : `${m} min`;
-    }
+    function computePools() {
+      const pools = [[], []];
+      regIds.forEach((id, i) => pools[i % 2].push(id));
+      const stats = {};
+      regIds.forEach((id) => { stats[id] = { id, name: pName(id), j: 0, g: 0, ga: 0, pts: 0 }; });
 
-    function updateSummary() {
-      const isTrad = tDartsMode.value === "trad";
-      const mins = Number(tDuration.value || 12);
-      const poolLabel = formatPoolDuration(mins);
-      document.getElementById("t-stat-timing").textContent = poolLabel;
-      modeSummary.textContent = `${isTrad ? "Fléchettes traditionnelles (avec scoreur)" : "Fléchettes électroniques (sans scoreur)"} · 1 poule = 1 cible · ${mins} min/match (~${poolLabel} / poule de 4)`;
-    }
-
-    function renderAll() {
-      updateSummary();
-      const isTrad = tDartsMode.value === "trad";
-      const mins = Number(tDuration.value || 12);
-      const canEdit = currentRole === "admin" || currentRole === "organizer";
-      const canScore = canEdit || (currentRole === "player" && isTrad);
-
-      document.getElementById("t-stat-players").textContent = String(regIds.length);
-
-      const { poolA, poolB } = getPools(regIds);
-      const setA = new Set(poolA);
-      const setB = new Set(poolB);
-
-      const table = {};
-      regIds.forEach((id) => {
-        table[id] = { id, name: pName(id), played: 0, wins: 0, ga: 0, pts: 0 };
+      matches.forEach((m) => {
+        const p1 = m.player1_id || m.home_player_id;
+        const p2 = m.player2_id || m.away_player_id;
+        const s1 = Number(m.score1 ?? m.home_score ?? 0);
+        const s2 = Number(m.score2 ?? m.away_score ?? 0);
+        const done = m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
+        if (!done || !stats[p1] || !stats[p2]) return;
+        stats[p1].j++; stats[p2].j++;
+        stats[p1].ga += s1 - s2; stats[p2].ga += s2 - s1;
+        if (s1 > s2) { stats[p1].g++; stats[p1].pts++; }
+        else if (s2 > s1) { stats[p2].g++; stats[p2].pts++; }
       });
 
-      let idxA = 0;
-      let idxB = 0;
-      let idxG = 0;
-      let completedCount = 0;
+      const sortFn = (a, b) =>
+        b.pts - a.pts ||
+        b.ga - a.ga ||
+        b.g - a.g ||
+        h2hWinner(a.id, b.id) ||
+        a.name.localeCompare(b.name);
 
-      const callLabels = {
-        waiting: { text: "En attente", cls: "call-waiting" },
-        called: { text: "Appelé", cls: "call-called" },
-        playing: { text: "En cours", cls: "call-playing" },
-        done: { text: "Terminé", cls: "call-done" }
-      };
+      return pools.map((ids, idx) => ({
+        name: `Poule ${idx + 1}`,
+        target: idx + 1,
+        rows: ids.map((id) => stats[id]).sort(sortFn)
+      }));
+    }
 
-      if (!matchesData.length) {
-        matchesListEl.innerHTML = `<p class="muted">Aucun match trouvé pour ce tournoi.</p>`;
-        document.getElementById("t-stat-matches").textContent = "0 / 0";
-        document.getElementById("t-stat-leader").textContent = "—";
+    function getActiveCallMode() {
+      if (callModeSelect.value !== "auto") return callModeSelect.value;
+      return regIds.length >= 64 ? "sectors" : "free_players";
+    }
+
+    function renderQueue() {
+      const busy = new Set();
+      matches.forEach((m) => {
+        const s1 = Number(m.score1 ?? m.home_score ?? 0);
+        const s2 = Number(m.score2 ?? m.away_score ?? 0);
+        const done = m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal;
+        if (!done) {
+          busy.add(m.player1_id || m.home_player_id);
+          busy.add(m.player2_id || m.away_player_id);
+        }
+      });
+
+      const mode = getActiveCallMode();
+      const pending = matches.filter((m) => {
+        const s1 = Number(m.score1 ?? m.home_score ?? 0);
+        const s2 = Number(m.score2 ?? m.away_score ?? 0);
+        return !(m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal);
+      });
+
+      const candidates = mode === "free_players"
+        ? pending.filter((m) => !busy.has(m.player1_id) && !busy.has(m.player2_id))
+        : pending;
+
+      queueBox.innerHTML = candidates.slice(0, 5).map((m, i) => `
+        <div class="queue-item">
+          <div>
+            <strong>${pName(m.player1_id)} vs ${pName(m.player2_id)}</strong>
+            <div style="font-size:12px;color:#94a3b8;">Mode : ${mode === "free_players" ? "Joueurs libres" : "Secteur / Cible"}</div>
+          </div>
+          <span class="pill">Appel #${i + 1}</span>
+        </div>
+      `).join("") || `<p style="color:#94a3b8;font-size:13px;">Aucun appel disponible.</p>`;
+    }
+
+    function renderMatches() {
+      const pendingCount = matches.filter((m) => {
+        const s1 = Number(m.score1 ?? m.home_score ?? 0);
+        const s2 = Number(m.score2 ?? m.away_score ?? 0);
+        return !(m.status === "completed" || s1 >= legsGoal || s2 >= legsGoal);
+      }).length;
+
+      if (pendingCount > 0 && !poolForced) {
+        diagBox.style.display = "block";
+        diagBox.textContent = `Validation poules en attente : ${pendingCount} match(s) non terminé(s). Utilisez "Forcer validation poules" si besoin.`;
       } else {
-        matchesListEl.innerHTML = matchesData.map((m, idx) => {
-          const p1 = m.player1_id || m.home_player_id;
-          const p2 = m.player2_id || m.away_player_id;
-          const s1 = Number(m.score1 ?? m.home_score ?? 0);
-          const s2 = Number(m.score2 ?? m.away_score ?? 0);
-
-          let poolLabel = "Tableau";
-          let targetNum = 1;
-          let step = idxG;
-          let poolArr = regIds;
-
-          if (formatMode === "pools_2" && setA.has(p1) && setA.has(p2)) {
-            poolLabel = "Poule 1";
-            targetNum = 1;
-            step = idxA++;
-            poolArr = poolA;
-          } else if (formatMode === "pools_2" && setB.has(p1) && setB.has(p2)) {
-            poolLabel = "Poule 2";
-            targetNum = 2;
-            step = idxB++;
-            poolArr = poolB;
-          } else {
-            targetNum = (idxG % 4) + 1;
-            step = idxG++;
-          }
-
-          let refId = null;
-          if (poolArr.length === 4 && step < POOL_OF_4_ROTATION.length) {
-            refId = poolArr[POOL_OF_4_ROTATION[step].refIdx] || null;
-          } else {
-            const others = regIds.filter((id) => id !== p1 && id !== p2);
-            if (others.length) refId = others[idx % others.length];
-          }
-
-          const isDone = (s1 >= legsGoal || s2 >= legsGoal) || m.status === "completed";
-          if (isDone) completedCount++;
-
-          if (isDone && table[p1] && table[p2]) {
-            table[p1].played++;
-            table[p2].played++;
-            table[p1].ga += (s1 - s2);
-            table[p2].ga += (s2 - s1);
-            if (s1 > s2) {
-              table[p1].wins++;
-              table[p1].pts += 1;
-            } else if (s2 > s1) {
-              table[p2].wins++;
-              table[p2].pts += 1;
-            }
-          }
-
-          const st = callState[m.id] || (isDone ? "done" : "waiting");
-          const stInfo = callLabels[st] || callLabels.waiting;
-          const refText = isTrad && refId ? `<span>· <strong>Scoreur :</strong> ${pName(refId)}</span>` : "";
-          const etaText = `<span>· +${step * mins} min</span>`;
-
-          const callControl = canEdit
-            ? `<select class="t-call-sel" data-id="${m.id}" aria-label="Statut d'appel">
-                <option value="waiting" ${st === "waiting" ? "selected" : ""}>En attente</option>
-                <option value="called" ${st === "called" ? "selected" : ""}>Appelé</option>
-                <option value="playing" ${st === "playing" ? "selected" : ""}>En cours</option>
-                <option value="done" ${st === "done" ? "selected" : ""}>Terminé</option>
-              </select>`
-            : `<span class="call-badge ${stInfo.cls}">${stInfo.text}</span>`;
-
-          const scoreArea = canScore
-            ? `<div class="score-group">
-                 ${callControl}
-                 <input type="number" min="0" max="9" class="ts1" value="${s1}" aria-label="Score joueur 1">
-                 <span>:</span>
-                 <input type="number" min="0" max="9" class="ts2" value="${s2}" aria-label="Score joueur 2">
-                 <button type="button" class="btn btn-ok save-m" data-id="${m.id}">OK</button>
-               </div>`
-            : `<div class="score-group">
-                 <span class="call-badge ${stInfo.cls}">${stInfo.text}</span>
-                 <span class="muted" style="font-weight:700;color:#e2e8f0;">${s1} : ${s2}</span>
-               </div>`;
-
-          return `
-            <div class="match-row" data-id="${m.id}">
-              <div>
-                <div class="match-title">#${idx + 1} ${pName(p1)} vs ${pName(p2)}</div>
-                <div class="match-sub">
-                  <span class="target-pill">Cible ${targetNum}</span>
-                  <span>${poolLabel}</span>
-                  ${refText}
-                  ${etaText}
-                </div>
-              </div>
-              ${scoreArea}
-            </div>
-          `;
-        }).join("");
-
-        document.getElementById("t-stat-matches").textContent = `${completedCount} / ${matchesData.length}`;
-        const overallSorted = Object.values(table).sort((a, b) => b.pts - a.pts || b.ga - a.ga || b.wins - a.wins);
-        document.getElementById("t-stat-leader").textContent = overallSorted[0] ? overallSorted[0].name : "—";
-
-        if (canEdit) {
-          document.querySelectorAll(".t-call-sel").forEach((sel) => {
-            sel.addEventListener("change", () => {
-              callState[sel.getAttribute("data-id")] = sel.value;
-              renderAll();
-            });
-          });
-        }
-
-        if (canScore) {
-          document.querySelectorAll(".save-m").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const id = btn.getAttribute("data-id");
-              const row = btn.closest(".match-row");
-              const v1 = Number(row.querySelector(".ts1").value || 0);
-              const v2 = Number(row.querySelector(".ts2").value || 0);
-              const status = (v1 >= legsGoal || v2 >= legsGoal) ? "completed" : "pending";
-              btn.disabled = true;
-              try {
-                const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status }).eq("id", id);
-                if (error) throw error;
-                await loadData();
-              } finally {
-                btn.disabled = false;
-              }
-            });
-          });
-        }
+        diagBox.style.display = "none";
       }
 
-      const sortRows = (a, b) => b.pts - a.pts || b.ga - a.ga || b.wins - a.wins;
-      const rowsA = poolA.map((id) => table[id]).filter(Boolean).sort(sortRows);
-      const rowsB = poolB.map((id) => table[id]).filter(Boolean).sort(sortRows);
-      lastPoolA = rowsA;
-      lastPoolB = rowsB;
-
-      const qLimit = qualLimitEl.value === "all" ? "all" : Number(qualLimitEl.value || 2);
-      const makePoolHtml = (label, targetNum, rows) => `
-        <div class="pool-card">
-          <div class="pool-head">
-            <strong>${label}</strong>
-            <span class="target-pill">Cible ${targetNum}</span>
+      matchesBox.innerHTML = matches.map((m, i) => {
+        const p1 = m.player1_id || m.home_player_id;
+        const p2 = m.player2_id || m.away_player_id;
+        const s1 = Number(m.score1 ?? m.home_score ?? 0);
+        const s2 = Number(m.score2 ?? m.away_score ?? 0);
+        return `
+          <div class="match" data-id="${m.id}" data-s1="${s1}" data-s2="${s2}">
+            <div class="match-top">
+              <strong>#${i + 1} ${pName(p1)} vs ${pName(p2)}</strong>
+              <span class="pill">${m.status === "completed" ? "Terminé" : "En cours"}</span>
+            </div>
+            <div class="score-pad">
+              <button class="step-btn step" data-side="1" data-d="-1" type="button">-1</button>
+              <span class="score-num v1">${s1}</span>
+              <button class="step-btn step" data-side="1" data-d="1" type="button">+1</button>
+              <span style="color:#64748b;">:</span>
+              <button class="step-btn step" data-side="2" data-d="-1" type="button">-1</button>
+              <span class="score-num v2">${s2}</span>
+              <button class="step-btn step" data-side="2" data-d="1" type="button">+1</button>
+              <button class="btn btn-ok save-btn" type="button">Valider</button>
+              <button class="btn btn-ghost undo-btn" type="button">Annuler</button>
+            </div>
           </div>
+        `;
+      }).join("") || `<p style="color:#94a3b8;">Aucun match.</p>`;
+
+      matchesBox.querySelectorAll(".step").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".match");
+          const side = btn.dataset.side;
+          const d = Number(btn.dataset.d);
+          const key = side === "1" ? "s1" : "s2";
+          const nextVal = Math.max(0, Number(card.dataset[key]) + d);
+          card.dataset[key] = String(nextVal);
+          card.querySelector(side === "1" ? ".v1" : ".v2").textContent = String(nextVal);
+        });
+      });
+
+      matchesBox.querySelectorAll(".save-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".match");
+          const id = card.dataset.id;
+          const prev = matches.find((x) => x.id === id);
+          if (prev) undoStack.push({ id, score1: prev.score1, score2: prev.score2, status: prev.status });
+          const v1 = Number(card.dataset.s1);
+          const v2 = Number(card.dataset.s2);
+          const status = (v1 >= legsGoal || v2 >= legsGoal) ? "completed" : "pending";
+          const { error } = await sb.from("matches").update({ score1: v1, score2: v2, status }).eq("id", id);
+          if (!error) await loadData();
+        });
+      });
+
+      matchesBox.querySelectorAll(".undo-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const card = btn.closest(".match");
+          const id = card.dataset.id;
+          const idx = [...undoStack].reverse().findIndex((x) => x.id === id);
+          if (idx === -1) return;
+          const snap = undoStack.splice(undoStack.length - 1 - idx, 1)[0];
+          await sb.from("matches").update({ score1: snap.score1, score2: snap.score2, status: snap.status }).eq("id", id);
+          await loadData();
+        });
+      });
+    }
+
+    function renderStandings() {
+      lastPools = computePools();
+      const qVal = qualSelect.value;
+      standingsBox.innerHTML = lastPools.map((p) => `
+        <div style="margin-bottom:12px;">
+          <strong>${p.name} · Cible ${p.target}</strong>
           <table>
             <thead><tr><th>#</th><th>Joueur</th><th>J</th><th>G</th><th>GA</th><th>Pts</th></tr></thead>
             <tbody>
-              ${rows.map((r, i) => {
-                const qual = qLimit === "all" || i < qLimit;
-                const gaStr = r.ga > 0 ? `+${r.ga}` : `${r.ga}`;
-                return `<tr><td>${i + 1}</td><td>${r.name}${qual ? `<span class="qual-chip">Qualifié</span>` : ""}</td><td>${r.played}</td><td>${r.wins}</td><td>${gaStr}</td><td><strong>${r.pts}</strong></td></tr>`;
+              ${p.rows.map((r, i) => {
+                const qual = qVal === "all" || i < Number(qVal);
+                return `<tr><td>${i + 1}</td><td>${r.name} ${qual ? "✓" : ""}</td><td>${r.j}</td><td>${r.g}</td><td>${r.ga}</td><td><strong>${r.pts}</strong></td></tr>`;
               }).join("")}
             </tbody>
           </table>
         </div>
-      `;
-
-      if (!regIds.length) {
-        poolsStandingsEl.innerHTML = `<p class="muted">Aucun joueur inscrit sur ce tournoi.</p>`;
-      } else if (formatMode === "pools_2" && regIds.length >= 4) {
-        poolsStandingsEl.innerHTML = makePoolHtml("Poule 1", 1, rowsA) + makePoolHtml("Poule 2", 2, rowsB);
-      } else {
-        poolsStandingsEl.innerHTML = makePoolHtml("Classement", 1, Object.values(table).sort(sortRows));
-      }
+      `).join("");
     }
 
-    tDartsMode.addEventListener("change", renderAll);
-    tDuration.addEventListener("change", renderAll);
-    qualLimitEl.addEventListener("change", renderAll);
-
-    genKoBtn.addEventListener("click", async () => {
-      if (currentRole !== "admin" && currentRole !== "organizer") return;
-      const qLimit = qualLimitEl.value === "all" ? "all" : Number(qualLimitEl.value || 2);
-      const qA = (qLimit === "all" ? lastPoolA : lastPoolA.slice(0, qLimit)).map((r) => r.id);
-      const qB = (qLimit === "all" ? lastPoolB : lastPoolB.slice(0, qLimit)).map((r) => r.id);
-      const ordered = [];
-      const maxL = Math.max(qA.length, qB.length);
-      for (let i = 0; i < maxL; i++) {
-        if (qA[i]) ordered.push(qA[i]);
-        if (qB[i]) ordered.push(qB[i]);
+    document.getElementById("force-validate-btn").addEventListener("click", async () => {
+      poolForced = true;
+      if (compId) {
+        await sb.from("competitions").update({ pool_snapshot: lastPools }).eq("id", compId);
       }
-      if (ordered.length < 2) {
-        koMsg.textContent = "Pas assez de qualifiés pour générer le tour suivant.";
+      renderMatches();
+      finalMsg.textContent = "Poules validées (instantané enregistré).";
+    });
+
+    document.getElementById("gen-final-btn").addEventListener("click", async () => {
+      const pendingCount = matches.filter((m) => m.status !== "completed").length;
+      if (pendingCount > 0 && !poolForced) {
+        finalMsg.textContent = "Validez ou forcez d'abord les poules.";
         return;
       }
-      genKoBtn.disabled = true;
-      try {
-        const newRows = [];
-        for (let i = 0; i + 1 < ordered.length; i += 2) {
-          newRows.push({
-            competition_id: compId,
-            player1_id: ordered[i],
-            player2_id: ordered[i + 1],
-            score1: 0,
-            score2: 0,
-            status: "pending"
-          });
-        }
-        if (newRows.length) {
-          const { error } = await sb.from("matches").insert(newRows);
-          if (error) {
-            koMsg.textContent = error.message;
-            return;
-          }
-        }
-        koMsg.textContent = ordered.length % 2 === 1
-          ? `${newRows.length} match(s) créés · ${pName(ordered[ordered.length - 1])} exempt (BYE).`
-          : `${newRows.length} match(s) créés.`;
+      const qVal = qualSelect.value;
+      const qualLists = lastPools.map((p) => (qVal === "all" ? p.rows : p.rows.slice(0, Number(qVal))).map((r) => r.id));
+      const seeded = [];
+      const maxLen = Math.max(...qualLists.map((l) => l.length), 0);
+      for (let i = 0; i < maxLen; i++) {
+        if (qualLists[0]?.[i]) seeded.push(qualLists[0][i]);
+        if (qualLists[1]?.[maxLen - 1 - i]) seeded.push(qualLists[1][maxLen - 1 - i]);
+      }
+      const uniqueSeeded = [...new Set(seeded)];
+      const rows = [];
+      for (let i = 0; i + 1 < uniqueSeeded.length; i += 2) {
+        rows.push({ competition_id: compId, player1_id: uniqueSeeded[i], player2_id: uniqueSeeded[i + 1], score1: 0, score2: 0, status: "pending" });
+      }
+      if (rows.length) {
+        await sb.from("matches").insert(rows);
+        finalMsg.textContent = `${rows.length} match(s) de tableau final créés.`;
         await loadData();
-      } finally {
-        genKoBtn.disabled = false;
       }
     });
 
-    async function loadData() {
-      if (!compId) {
-        compSubtitle.textContent = "Aucun tournoi sélectionné.";
-        matchesListEl.innerHTML = `<p class="muted">Sélectionnez un tournoi depuis le tableau de bord.</p>`;
-        poolsStandingsEl.innerHTML = `<p class="muted">Aucun classement disponible.</p>`;
-        return;
-      }
+    document.getElementById("export-csv-btn").addEventListener("click", () => {
+      const lines = ["match_id,joueur_1,joueur_2,score_1,score_2,statut"];
+      matches.forEach((m) => lines.push(`${m.id},"${pName(m.player1_id)}","${pName(m.player2_id)}",${m.score1 ?? 0},${m.score2 ?? 0},${m.status || "pending"}`));
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "tournoi-export.csv"; a.click();
+      URL.revokeObjectURL(url);
+    });
 
+    [modeSelect, entryModeSelect, callModeSelect, qualSelect].forEach((el) => el.addEventListener("change", () => {
+      renderQueue();
+      renderStandings();
+    }));
+    document.getElementById("refresh-btn").addEventListener("click", loadData);
+
+    async function loadData() {
+      if (!compId) { subtitleEl.textContent = "Aucun tournoi sélectionné."; return; }
       const { data: comp } = await sb.from("competitions").select("name, competition_date").eq("id", compId).single();
       if (comp) {
-        compTitle.textContent = comp.name || "Tournoi";
-        compSubtitle.textContent = `${comp.competition_date || ""} · ${legsGoal} manche(s) gagnante(s)`;
+        titleEl.textContent = comp.name || "Tournoi";
+        subtitleEl.textContent = `${comp.competition_date || ""} · ${legsGoal} manche(s) gagnante(s)`;
       }
-
-      const { data: pList } = await sb.from("players").select("id, first_name, last_name");
+      const { data: players } = await sb.from("players").select("id, first_name, last_name");
       playersMap = {};
-      (pList || []).forEach((p) => { playersMap[p.id] = p; });
-
+      (players || []).forEach((p) => { playersMap[p.id] = p; });
       const { data: regs } = await sb.from("registrations").select("player_id").eq("competition_id", compId);
-      regIds = Array.from(new Set((regs || []).map((r) => r.player_id).filter(Boolean)));
-
-      const { data: mList } = await sb.from("matches").select("*").eq("competition_id", compId);
-      matchesData = mList || [];
-
-      renderAll();
+      regIds = [...new Set((regs || []).map((r) => r.player_id).filter(Boolean))];
+      const { data: mData } = await sb.from("matches").select("*").eq("competition_id", compId);
+      matches = mData || [];
+      renderMatches();
+      renderQueue();
+      renderStandings();
     }
 
-    (async () => {
-      sb = await initClient();
-      const arenaSession = getArenaSession();
-      const supaSession = await getCurrentSession();
-      if (arenaSession) currentRole = arenaSession.role || "organizer";
-      else if (supaSession && supaSession.user) currentRole = "player";
-      applyRoleUI();
-      await loadData();
-    })();
+    loadData();
   </script>
 </body>
 </html>
